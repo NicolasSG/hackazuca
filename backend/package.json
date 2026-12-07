@@ -1,0 +1,25 @@
+{
+  "name": "hackathons-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds hackathons with AI web search, verifies them against their source pages and stores them for manual review",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "experiment": "node --env-file=.env ../experiments/compare-searches.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "joi": "^18.3.2",
+    "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.32.0"
+  }
+}

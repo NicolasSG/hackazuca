@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables: API keys and database URL
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

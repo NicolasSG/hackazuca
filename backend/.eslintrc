@@ -1,0 +1,25 @@
+{
+  "root": true,
+  "extends": "airbnb-base",
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "script"
+  },
+  "rules": {
+    "no-underscore-dangle": "off",
+    "no-console": "off",
+    "linebreak-style": "warn",
+    "quotes": "off",
+    "no-unused-vars": ["error", { "argsIgnorePattern": "next" }],
+    "max-len": "off",
+    "implicit-arrow-linebreak": "off",
+    "no-useless-escape": "off",
+    "object-curly-newline": "off",
+    "no-await-in-loop": "off",
+    "no-restricted-syntax": "off"
+  }
+}
