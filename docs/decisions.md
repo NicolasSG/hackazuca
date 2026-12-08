@@ -8,8 +8,8 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 |---|---|
 | 1. Repository and base | done |
 | 2. Models (`Hackathon`, `CollectionRun`) | done |
-| 3. Duplicate detection | in progress |
-| 4. Source page and AI verification | todo |
+| 3. Duplicate detection | done |
+| 4. Source page and AI verification | in progress |
 | 5. Orchestration (`npm run collect`) | todo |
 | 6. Evals | todo |
 | 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | todo |
@@ -31,3 +31,6 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **Unique `dedupeKey` index** is the last guard against saving one event twice, even if the duplicate logic has a bug.
 - **Links must be public `https`** (no localhost, IPs or credentials): they come from AI answers and the collector will fetch them.
 - **Model tests use `validate()`**, which needs no database, so `npm test` runs even with MongoDB off.
+- **Duplicate rules were tuned on the 2026-12-03 data** (8 of 11 repeated pairs caught, 3 left as `unsure`, 1 false alarm, no wrong merge). Watch them on new runs before trusting them more.
+- **The same link alone is not enough for `duplicate`:** listing pages (e.g. `submitly.com.br/eventos`) hold several events, so the names must share at least one word.
+- **Years separate editions when there are no dates to compare:** "Smart Agro 2027" and "Smart Agro 2028" are different events even without dates.
