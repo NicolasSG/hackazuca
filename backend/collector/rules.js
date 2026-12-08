@@ -32,4 +32,10 @@ function isPublicHttpsUrl(value) {
   return true;
 }
 
-module.exports = { isIsoDate, isPublicHttpsUrl };
+// Today's date in São Paulo as YYYY-MM-DD (the "sv-SE" locale writes dates in that format).
+// Using the server's UTC date would turn 21:00 in São Paulo into "tomorrow".
+function todayInSaoPaulo(now = new Date()) {
+  return now.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+}
+
+module.exports = { isIsoDate, isPublicHttpsUrl, todayInSaoPaulo };

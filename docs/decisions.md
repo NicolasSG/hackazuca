@@ -9,7 +9,7 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 | 1. Repository and base | done |
 | 2. Models (`Hackathon`, `CollectionRun`) | done |
 | 3. Duplicate detection | done |
-| 4. Source page and AI verification | in progress |
+| 4. Source page and AI verification | done |
 | 5. Orchestration (`npm run collect`) | todo |
 | 6. Evals | todo |
 | 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | todo |
@@ -34,3 +34,11 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **Duplicate rules were tuned on the 2026-12-03 data** (8 of 11 repeated pairs caught, 3 left as `unsure`, 1 false alarm, no wrong merge). Watch them on new runs before trusting them more.
 - **The same link alone is not enough for `duplicate`:** listing pages (e.g. `submitly.com.br/eventos`) hold several events, so the names must share at least one word.
 - **Years separate editions when there are no dates to compare:** "Smart Agro 2027" and "Smart Agro 2028" are different events even without dates.
+- **`config.js` and `openrouter.js` came in step 4** (planned for step 5) because the verification already calls OpenRouter.
+- **Redirects are followed by hand** and every hop is checked (public https, not in `NO_DIRECT_FETCH`): a link could redirect to devpost.com or to the local network.
+- **JSON-LD times in UTC are shown in São Paulo time** so a 21:30 event does not move to the next day. Structured data goes first in the text, so the character limit never cuts the dates.
+- **The reviewer AI does not see the search AI's dates:** it must find them in the source instead of repeating a wrong year.
+- **Code checks every quote:** it must exist in the source (ignoring case, spaces and curly quotes); a date also needs its year somewhere in the source and its day in the quote. An `approve` with any unconfirmed field, or with no confirmed registration deadline or start date, becomes `unsure`.
+- **Fake `<source>` tags in page text are removed** before the prompt is built (prompt injection).
+- **No `temperature` in the verification request:** Claude Haiku 5.5 rejects sampling parameters other than the default.
+- **News pages show today's date in the header** (seen on the Energisa page): the year in the page is not always the event's year, which is why the year check alone is not enough and the evals include that case.
