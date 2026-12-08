@@ -8,21 +8,28 @@ const SOURCE = [
   "no Parque Ney Braga, em Londrina (PR). Evento “100% presencial” para equipes.",
 ].join("\n");
 
+// Tests write the answer as { fieldName: field(value, quote) }; toAnswer turns it into the
+// schema's shape: a `fields` list with only the values the source states.
 const field = (value = null, quote = null) => ({ value, quote });
-const answer = (overrides = {}) => ({
+const FIELD_NAMES = ["name", "organizer", "format", "city", "state", "eligibility", "registrationStart", "registrationEnd", "eventStart", "eventEnd"];
+const toAnswer = (map) => ({
+  fields: FIELD_NAMES
+    .filter((name) => map[name]?.value != null)
+    .map((name) => ({ field: name, value: map[name].value, quote: map[name].quote ?? "" })),
+  reason: map.reason,
+  recommendation: map.recommendation,
+  sameEvent: map.sameEvent ?? "not_asked",
+});
+const answer = (overrides = {}) => toAnswer({
   name: field("Hackathon Smart Agro 2027", "Hackathon Smart Agro 2027"),
-  organizer: field(),
   format: field("in_person", "\"100% presencial\""), // straight quotes; the page has curly ones
   city: field("Londrina", "em Londrina (PR)"),
   state: field("PR", "Londrina (PR)"),
-  eligibility: field(),
-  registrationStart: field(),
   registrationEnd: field("2027-01-10", "inscrições vão até 10 de janeiro de 2027"),
   eventStart: field("2027-04-16", "A final será de 16 a 18 de abril"),
   eventEnd: field("2027-04-18", "de 16 a 18 de abril"),
   reason: "Hackathon com inscrições abertas até janeiro.",
   recommendation: "approve",
-  sameEvent: null,
   ...overrides,
 });
 
@@ -87,11 +94,13 @@ test("the request uses a strict schema and keeps the search dates out", () => {
 
   assert.equal(body.response_format.type, "json_schema");
   assert.equal(body.response_format.json_schema.strict, true);
+  // Anthropic refused the first schema for having 21 nullable (anyOf) values.
+  assert.doesNotMatch(JSON.stringify(body.response_format.json_schema.schema), /anyOf|"null"/);
   assert.deepEqual(body.provider, { require_parameters: true });
   assert.equal(body.temperature, undefined);
   assert.match(userMessage, /Today: 2026-12-08/);
   assert.doesNotMatch(userMessage, /2099/);
-  assert.match(userMessage, /sameEvent must be null/);
+  assert.match(userMessage, /sameEvent must be "not_asked"/);
 });
 
 test("verifyEvent builds the review and neutralizes fake <source> tags in the page", async () => {
@@ -114,7 +123,7 @@ test("verifyEvent builds the review and neutralizes fake <source> tags in the pa
 });
 
 test("verifyEvent passes sameEvent only when a possible duplicate was given", async () => {
-  const fakeChat = async () => ({ content: JSON.stringify(answer({ sameEvent: true })), costUsd: 0 });
+  const fakeChat = async () => ({ content: JSON.stringify(answer({ sameEvent: "yes" })), costUsd: 0 });
   const possibleDuplicate = { name: "Hackathon Smart Agro", link: "https://srpvalley.srp.com.br/", eventStart: "2027-04-16" };
 
   const withDuplicate = await verifyEvent({

@@ -176,14 +176,23 @@ function extractText(html) {
   ].filter(Boolean).join("\n\n");
 }
 
+// An excerpt belongs to the candidate when it comes from the candidate's page or from a page
+// below it: the search often reads twilio.devpost.com/rules or /details/dates, not the event's
+// front page. Pages above it are not used (aicommunitydays.ai/hackathon is the global event,
+// aicommunitydays.ai/hackathon/brazil the Brazilian round).
+function belongsTo(excerptUrl, links) {
+  const key = normalizeLink(excerptUrl);
+  return Boolean(key) && links.some((link) => key === link || key.startsWith(`${link}/`));
+}
+
 // Search excerpts are the `url_citation` annotations of the search answer: { url, title, content }.
 function excerptText(candidate, excerpts) {
-  const links = new Set([candidate.link, ...(candidate.alternateLinks ?? [])].map(normalizeLink).filter(Boolean));
+  const links = [candidate.link, ...(candidate.alternateLinks ?? [])].map(normalizeLink).filter(Boolean);
   const seen = new Set();
   const parts = [];
   for (const excerpt of excerpts) {
     const content = clean(excerpt.content);
-    if (links.has(normalizeLink(excerpt.url)) && content && !seen.has(content)) {
+    if (belongsTo(excerpt.url, links) && content && !seen.has(content)) {
       seen.add(content);
       parts.push(`Search excerpt from ${excerpt.url}${excerpt.title ? ` (${clean(excerpt.title)})` : ""}:\n${content}`);
     }

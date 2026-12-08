@@ -10,6 +10,7 @@
   "scripts": {
     "test": "node --test",
     "lint": "eslint .",
+    "collect": "node --env-file=.env collector/index.js",
     "experiment": "node --env-file=.env ../experiments/compare-searches.mjs"
   },
   "dependencies": {

@@ -38,4 +38,21 @@ function todayInSaoPaulo(now = new Date()) {
   return now.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 }
 
-module.exports = { isIsoDate, isPublicHttpsUrl, todayInSaoPaulo };
+const toBrazilianDate = (isoDate) => isoDate.split("-").reverse().join("/");
+
+// Why a verified event can no longer be joined, in Portuguese for the admin, or null.
+// Only dates confirmed in the source are passed here, so a wrong date from the search never
+// rejects an event by itself. YYYY-MM-DD strings compare correctly as text.
+function closedReason(confirmed, today) {
+  if (confirmed.registrationEnd) {
+    return confirmed.registrationEnd < today
+      ? `Inscrições encerradas em ${toBrazilianDate(confirmed.registrationEnd)}.`
+      : null;
+  }
+  const lastDay = confirmed.eventEnd ?? confirmed.eventStart;
+  return lastDay && lastDay < today ? `O evento já aconteceu (${toBrazilianDate(lastDay)}).` : null;
+}
+
+module.exports = {
+  isIsoDate, isPublicHttpsUrl, todayInSaoPaulo, closedReason,
+};

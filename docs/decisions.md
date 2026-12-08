@@ -10,7 +10,7 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 | 2. Models (`Hackathon`, `CollectionRun`) | done |
 | 3. Duplicate detection | done |
 | 4. Source page and AI verification | done |
-| 5. Orchestration (`npm run collect`) | todo |
+| 5. Orchestration (`npm run collect`) | in review (2 real dry runs done, 2026-12-08) |
 | 6. Evals | todo |
 | 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | todo |
 
@@ -42,3 +42,20 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **Fake `<source>` tags in page text are removed** before the prompt is built (prompt injection).
 - **No `temperature` in the verification request:** Claude Haiku 5.5 rejects sampling parameters other than the default.
 - **News pages show today's date in the header** (seen on the Energisa page): the year in the page is not always the event's year, which is why the year check alone is not enough and the evals include that case.
+- **Search answers are plain JSON in the text, not `response_format`:** that is what worked with web search on 2026-12-03; the docs do not say whether a strict schema works together with the search tool.
+- **The search prompt is in Portuguese** (JSON keys in English). An English prompt was tried in the first dry run and returned mostly international events.
+- **The pipeline receives the database, AI and fetch as parameters** (`collect.js`); `index.js` only wires them. The whole flow is tested with fakes, and the dry run uses a store that reads the real database and writes nothing (not even the `CollectionRun`).
+- **A repeated event whose search dates differ is read again**; only dates the reviewer confirmed become `suggestedChanges` (not for events rejected by the admin or created in the same run).
+- **`unsure` + reviewer says `sameEvent: true`:** the links go to the stored event and no new record is created.
+- **Rule rejection uses confirmed dates only:** registration deadline first, otherwise the event's last day.
+- **Cost limit is checked before every paid call,** so a run can pass it by the cost of one call. Candidates not processed are listed as skipped.
+- **The reviewer's schema has no union types:** Anthropic refused the first schema (21 `anyOf`/nullable fields). Fields now come as a list of `{ field, value, quote }` and `sameEvent` as `yes`/`no`/`not_asked`; a test keeps `anyOf` and `null` out of the schema.
+- **OpenRouter errors show the provider's message** (`error.metadata.raw`); without it the 400 above only said "Provider returned error".
+- **Search excerpts count for pages below the event link:** the search reads `twilio.devpost.com/rules` or `/details/dates`, not the front page. Pages above the link are not used (`/hackathon` is the global event, `/hackathon/brazil` the Brazilian round). Before this, 8 of 9 Devpost events in dry run 2 had no source.
+
+## Dry run findings (2026-12-08)
+
+- **Search costs about US$ 0.14 per run** (0.09 + 0.05), more than double the US$ 0.06 estimate. Verification costs about US$ 0.001 per event, as expected.
+- **Dry run 2:** 18 candidates, half from Devpost and mostly international. Brazilian events from 2026-12-03 found again: InovaCAR, Hack The Path, AICD.
+- **Eligibility ("open to people in Brazil?") is often unknown** in the source.
+- **Seen problems the pipeline handled:** a 2025 edition link rejected by rule (Brackeys), a startup competition rejected by the reviewer (Imagine Cup), an aggregator page left as `unsure` (Cosmo Hacks via apogee.community), a site answering HTTP 429 (Arbitrum).

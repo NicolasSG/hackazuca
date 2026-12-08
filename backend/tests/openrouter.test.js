@@ -58,3 +58,13 @@ test("fails before any request when the key is missing", async () => {
   await assert.rejects(chat({ model: "x" }, { fetch: fetchFn }), /OPENROUTER_API_KEY is not set/);
   assert.equal(fetchFn.count(), 0);
 });
+
+test("errors show the provider's own message", async () => {
+  const providerError = JSON.stringify({ type: "error", error: { type: "invalid_request_error", message: "Schemas contains too many parameters with union types" } });
+  const body = JSON.stringify({ error: { message: "Provider returned error", code: 400, metadata: { raw: providerError } } });
+  const fetchFn = sequence(() => new Response(body, { status: 400 }));
+  await assert.rejects(
+    chat({ model: "x" }, { fetch: fetchFn }),
+    { message: "HTTP 400: Provider returned error: Schemas contains too many parameters with union types" },
+  );
+});

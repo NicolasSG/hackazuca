@@ -99,6 +99,26 @@ test("devpost is never requested; its search excerpts are used instead", async (
   assert.deepEqual(fetchFn.calls, []);
 });
 
+test("excerpts from pages below the event link are used, pages above it are not", async () => {
+  const candidate = { link: "https://twilio.devpost.com/" };
+  const excerpts = [
+    { url: "https://twilio.devpost.com/rules", content: `Submissions close Jan 20, 2027. ${LONG_TEXT}` },
+    { url: "https://twilio.devpost.com/details/dates", content: "Starts Dec 15, 2026" },
+    { url: "https://devpost.com/hackathons", content: "A listing of many hackathons" },
+    { url: "https://twilio-other.devpost.com/rules", content: "A different event" },
+  ];
+  const source = await readSource(candidate, { excerpts, fetch: fakeFetch({}) });
+  assert.equal(source.source, "search_excerpt");
+  assert.match(source.text, /Jan 20, 2027/);
+  assert.match(source.text, /Dec 15, 2026/);
+  assert.doesNotMatch(source.text, /listing|different event/);
+
+  const regional = { link: "https://aicommunitydays.ai/hackathon/brazil" };
+  const global = [{ url: "https://aicommunitydays.ai/hackathon", content: `Global round. ${LONG_TEXT}` }];
+  const regionalSource = await readSource(regional, { excerpts: global, fetch: fakeFetch({}) });
+  assert.equal(regionalSource.source, "none");
+});
+
 test("a redirect to devpost or to a local address is not followed", async () => {
   const fetchFn = fakeFetch({
     "https://bit.example.com/a": redirectTo("https://cosmohacks.devpost.com/"),

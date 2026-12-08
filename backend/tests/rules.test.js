@@ -1,6 +1,8 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { isIsoDate, isPublicHttpsUrl, todayInSaoPaulo } = require("../collector/rules");
+const {
+  isIsoDate, isPublicHttpsUrl, todayInSaoPaulo, closedReason,
+} = require("../collector/rules");
 
 test("isIsoDate accepts real calendar days in YYYY-MM-DD", () => {
   assert.equal(isIsoDate("2027-01-22"), true);
@@ -43,4 +45,13 @@ test("todayInSaoPaulo uses the São Paulo calendar day, not the UTC one", () => 
   // 02:30 UTC on Dec 9 is still 23:30 on Dec 8 in São Paulo (UTC-3).
   assert.equal(todayInSaoPaulo(new Date("2026-12-09T02:30:00Z")), "2026-12-08");
   assert.equal(todayInSaoPaulo(new Date("2026-12-09T03:30:00Z")), "2026-12-09");
+});
+
+test("closedReason uses the registration deadline first, then the event dates", () => {
+  const today = "2026-12-08";
+  assert.equal(closedReason({ registrationEnd: "2026-11-30", eventStart: "2026-12-12" }, today), "Inscrições encerradas em 30/11/2026.");
+  assert.equal(closedReason({ registrationEnd: "2026-12-08" }, today), null); // the last day is still open
+  assert.equal(closedReason({ eventStart: "2026-02-07" }, today), "O evento já aconteceu (07/02/2026).");
+  assert.equal(closedReason({ eventStart: "2026-12-01", eventEnd: "2026-12-20" }, today), null); // still running
+  assert.equal(closedReason({}, today), null); // no confirmed date: the admin decides
 });

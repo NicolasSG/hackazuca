@@ -13,7 +13,27 @@ class OpenRouterError extends Error {
   }
 }
 
-async function requestOnce(body, fetchFn) {
+// OpenRouter wraps the provider's error: {"error": {"message": "Provider returned error",
+// "metadata": {"raw": "<provider JSON>"}}}. The useful part is the provider's own message.
+function describeError(text) {
+  try {
+    const { error } = JSON.parse(text);
+    let message = error?.message ?? text;
+    const raw = error?.metadata?.raw;
+    if (raw) {
+      try {
+        message += `: ${JSON.parse(raw).error?.message ?? raw}`;
+      } catch {
+        message += `: ${raw}`;
+      }
+    }
+    return message.slice(0, 600);
+  } catch {
+    return text.slice(0, 600);
+  }
+}
+
+async function requestOnce(body, fetchFn, timeoutMs) {
   let response;
   try {
     response = await fetchFn(OPENROUTER.url, {
@@ -23,7 +43,7 @@ async function requestOnce(body, fetchFn) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(OPENROUTER.timeoutMs),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (err) {
     const reason = err.name === "TimeoutError" ? "timeout" : err.message;
@@ -34,7 +54,7 @@ async function requestOnce(body, fetchFn) {
     const text = await response.text();
     // 429 (rate limit) and 5xx are temporary; 400/401/402 will fail again, so no new attempt.
     const retryable = response.status === 429 || response.status >= 500;
-    throw new OpenRouterError(`HTTP ${response.status}: ${text.slice(0, 300)}`, { status: response.status, retryable });
+    throw new OpenRouterError(`HTTP ${response.status}: ${describeError(text)}`, { status: response.status, retryable });
   }
 
   const data = await response.json();
@@ -51,7 +71,14 @@ async function requestOnce(body, fetchFn) {
 }
 
 // Sends one Chat Completions request. Returns { content, annotations, finishReason, model, costUsd }.
-async function chat(body, { fetch: fetchFn = globalThis.fetch, retries = OPENROUTER.retries, retryDelayMs = OPENROUTER.retryDelayMs } = {}) {
+// A request that timed out on our side may still be billed by OpenRouter; the cost of that
+// attempt is unknown, so the run's total can be slightly lower than the real charge.
+async function chat(body, {
+  fetch: fetchFn = globalThis.fetch,
+  retries = OPENROUTER.retries,
+  retryDelayMs = OPENROUTER.retryDelayMs,
+  timeoutMs = OPENROUTER.timeoutMs,
+} = {}) {
   if (!process.env.OPENROUTER_API_KEY) {
     throw new OpenRouterError("OPENROUTER_API_KEY is not set (run with --env-file=.env from backend/)");
   }
@@ -60,7 +87,7 @@ async function chat(body, { fetch: fetchFn = globalThis.fetch, retries = OPENROU
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     if (attempt > 0) await sleep(retryDelayMs * attempt);
     try {
-      return await requestOnce(body, fetchFn);
+      return await requestOnce(body, fetchFn, timeoutMs);
     } catch (err) {
       if (!err.retryable) throw err;
       lastError = err;
