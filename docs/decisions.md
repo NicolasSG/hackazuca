@@ -6,9 +6,9 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 
 | Step | State |
 |---|---|
-| 1. Repository and base | in review |
-| 2. Models (`Hackathon`, `CollectionRun`) | todo |
-| 3. Duplicate detection | todo |
+| 1. Repository and base | done |
+| 2. Models (`Hackathon`, `CollectionRun`) | done |
+| 3. Duplicate detection | in progress |
 | 4. Source page and AI verification | todo |
 | 5. Orchestration (`npm run collect`) | todo |
 | 6. Evals | todo |
@@ -27,3 +27,7 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **CommonJS + async/await**, same structure as `web_project_api_full`, so the future API can reuse the models.
 - **Run manually**, about once a week (`npm run collect`). Scheduling comes with the deploy.
 - **ESLint (airbnb-base):** `no-await-in-loop` and `no-restricted-syntax` are off because the collector is sequential on purpose (one request at a time, easy to read and to stop on the cost limit).
+- **`createdAt` is "first seen"** (Mongoose timestamps) and `lastSeenAt` is updated whenever a collection finds the event again.
+- **Unique `dedupeKey` index** is the last guard against saving one event twice, even if the duplicate logic has a bug.
+- **Links must be public `https`** (no localhost, IPs or credentials): they come from AI answers and the collector will fetch them.
+- **Model tests use `validate()`**, which needs no database, so `npm test` runs even with MongoDB off.
