@@ -237,6 +237,45 @@ test("one failing event is recorded and the others go on", async () => {
   assert.deepEqual(result.failures, [{ step: "process", message: "HTTP 500: provider error", link: LINKS.energisa }]);
 });
 
+test("a saved search replaces the search step: same events, only verification is paid", async () => {
+  const dryRun = await run({ store: dryRunStore(memoryStore()), dryRun: true });
+  const savedSearch = { name: "search-test.json", ...JSON.parse(JSON.stringify(dryRun.search)) };
+
+  const store = memoryStore();
+  const chat = fakeChat();
+  const result = await run({ store, chat, savedSearch });
+
+  assert.equal(chat.calls.filter((body) => body.tools).length, 0, "no search call");
+  assert.equal(result.counts.found, 6); // the invalid item was already dropped by the dry run
+  assert.equal(result.counts.saved, dryRun.counts.saved);
+  assert.deepEqual(store.saved.map((doc) => doc.name).sort(), ["Cosmo Hacks 2026", "Hack The Path", "Ideathon Energisa"]);
+  assert.equal(store.saved.find((doc) => doc.name === "Cosmo Hacks 2026").review.source, "search_excerpt");
+  assert.equal(store.saved.find((doc) => doc.name === "Cosmo Hacks 2026").foundByModel, MODEL_A);
+  assert.ok(Math.abs(result.costUsd - 0.005) < 1e-9, `cost was ${result.costUsd}`);
+  assert.equal(result.reusedSearch, "search-test.json");
+  assert.equal(store.runs[0].reusedSearch, "search-test.json");
+  assert.deepEqual(store.runs[0].searchModels, []);
+});
+
+test("a saved search is validated again before any link is fetched", async () => {
+  const fetch = fakeFetch();
+  const savedSearch = {
+    name: "edited.json",
+    candidates: [
+      { name: "Local", link: "https://127.0.0.1/admin", foundByModel: MODEL_A },
+      { name: "Plain http", link: "http://insecure.example.com/" },
+      "not an object",
+      { name: "Hack The Path 2027", link: LINKS.path, eventStart: "2027-02-20" },
+    ],
+    excerpts: [{ url: 42 }, null],
+  };
+  const result = await run({ fetch, savedSearch });
+
+  assert.deepEqual([result.counts.found, result.counts.invalid], [4, 3]);
+  assert.deepEqual(fetch.calls, [LINKS.path]);
+  assert.equal(result.status, "finished");
+});
+
 test("a dry run writes nothing but validates what it would save", async () => {
   const base = memoryStore();
   const result = await run({ store: dryRunStore(base), dryRun: true });

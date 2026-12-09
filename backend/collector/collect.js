@@ -5,7 +5,7 @@
 // checked before every paid call.
 
 const { SEARCH_MODELS, VERIFY_MODEL } = require("./config");
-const { searchWithModel } = require("./search");
+const { searchWithModel, validateCandidates } = require("./search");
 const { findMatch, linksToAdd, buildDedupeKey } = require("./duplicates");
 const { readSource } = require("./page");
 const { verifyEvent } = require("./verify");
@@ -162,6 +162,24 @@ async function searchAll(ctx) {
   return { candidates, searchesDone };
 }
 
+// A search saved by an earlier run (logs/search-*.json) instead of a new one: the real run then
+// handles exactly the events its dry run showed, and pays only for the verification.
+// The file is local, but its links will be fetched, so every candidate is validated again.
+function useSavedSearch(saved, ctx) {
+  const items = Array.isArray(saved.candidates) ? saved.candidates : [];
+  const candidates = [];
+  for (const item of items) {
+    const { candidates: [valid] } = validateCandidates([item]);
+    if (valid) candidates.push({ ...valid, foundByModel: typeof item?.foundByModel === "string" ? item.foundByModel : null });
+    else ctx.counts.invalid += 1;
+  }
+  ctx.counts.found = items.length;
+  const excerpts = Array.isArray(saved.excerpts) ? saved.excerpts : [];
+  ctx.excerpts.push(...excerpts.filter((excerpt) => typeof excerpt?.url === "string" && typeof excerpt?.content === "string"));
+  ctx.log(`Using the saved search ${saved.name}: ${candidates.length} candidates, ${ctx.excerpts.length} excerpts, no search cost`);
+  return { candidates, searchesDone: items.length > 0 ? 1 : 0 };
+}
+
 async function processAll(candidates, ctx) {
   const items = [];
   for (const [index, candidate] of candidates.entries()) {
@@ -186,9 +204,10 @@ async function processAll(candidates, ctx) {
   return items;
 }
 
-// Returns { runId, status, dryRun, costUsd, maxCostUsd, counts, failures, items }.
+// Returns { runId, status, dryRun, costUsd, maxCostUsd, counts, failures, items, search }.
+// savedSearch: { name, candidates, excerpts } from an earlier run's log; skips the search step.
 async function runCollection({
-  store, today, maxCostUsd, dryRun = false, chat, fetch, log = () => {},
+  store, today, maxCostUsd, dryRun = false, savedSearch = null, chat, fetch, log = () => {},
 }) {
   const ctx = {
     store,
@@ -215,12 +234,17 @@ async function runCollection({
   };
 
   const run = await store.startRun({
-    startedAt: new Date(), status: "running", dryRun, searchModels: SEARCH_MODELS, verifyModel: VERIFY_MODEL,
+    startedAt: new Date(),
+    status: "running",
+    dryRun,
+    searchModels: savedSearch ? [] : SEARCH_MODELS,
+    reusedSearch: savedSearch?.name ?? null,
+    verifyModel: VERIFY_MODEL,
   });
   ctx.runId = run._id;
 
   try {
-    const { candidates, searchesDone } = await searchAll(ctx);
+    const { candidates, searchesDone } = savedSearch ? useSavedSearch(savedSearch, ctx) : await searchAll(ctx);
     ctx.known = await store.findAllEvents();
     const items = await processAll(candidates, ctx);
 
@@ -240,6 +264,7 @@ async function runCollection({
       counts: ctx.counts,
       failures: ctx.failures,
       items,
+      reusedSearch: savedSearch?.name ?? null,
       search: { candidates, excerpts: ctx.excerpts }, // saved to logs/ by index.js
     };
   } catch (err) {

@@ -17,8 +17,10 @@ Max cost: use `$ARGUMENTS` as US$ if it is a number, otherwise 0.25.
    - cost and the counts line;
    - each event that would be saved: name, recommendation (approve, reject, unsure), source (page, search_excerpt, none) and the reviewer's reason in one line;
    - anything odd: Devpost events with no excerpt, HTTP errors, failures, the cost limit reached.
-3. Ask whether to save. Say that the real run searches again: it costs about the same again, and its results can differ a little from the dry run.
-4. Only after an explicit yes: `npm --prefix backend run collect -- --max-cost=<max cost>`, then summarize what was saved and what was only marked as seen again.
+3. Ask whether to save these events.
+4. Only after an explicit yes, save them by reusing the dry run's search (the path it printed after "Search results saved to"), so no new search is paid and the same events are handled:
+   `npm --prefix backend run collect -- --from-search=<that path> --max-cost=<max cost>`
+   The reviewer AI reads each event again (about US$ 0.001 each), so a recommendation can still differ a little from the dry run; point out any that did. Then summarize what was saved and what was only marked as seen again.
 
 Rules:
 - Never read, print or change `backend/.env`.

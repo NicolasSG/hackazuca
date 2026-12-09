@@ -35,6 +35,8 @@ const collectionRunSchema = new mongoose.Schema({
   },
   dryRun: { type: Boolean, default: false },
   searchModels: { type: [String], default: [] },
+  // Log file of the earlier search this run reused (--from-search); null when it searched itself.
+  reusedSearch: { type: String, default: null },
   verifyModel: { type: String, default: null },
   costUsd: { type: Number, default: 0 },
   counts: { type: countsSchema, default: () => ({}) },
