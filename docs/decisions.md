@@ -12,7 +12,7 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 | 4. Source page and AI verification | done |
 | 5. Orchestration (`npm run collect`) | done |
 | 6. Evals (`npm run eval`) | done (goal met: Haiku 14/15, 2026-12-08) |
-| 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | in review (MongoDB MCP not started yet) |
+| 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | done (first real collection saved, 2026-12-09) |
 
 ## Decisions
 
@@ -81,3 +81,15 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **The real run reuses the dry run's search** (`--from-search=logs/search-....json`, asked for by Nicolas on 2026-12-09): it saves the same events Nicolas saw and pays only for the verification (about US$ 0.02 instead of another US$ 0.14 search). The saved candidates are validated again before any link is fetched, and the `CollectionRun` records which file was reused.
 - **`/run-evals` defaults to Haiku only** (about US$ 0.02) and compares with the previous run through `npm run eval:compare`, a free script, so the comparison is the same every time.
 - **MongoDB MCP server is read-only and pinned** (`mongodb-mcp-server@3.4.0`, `--readOnly`, telemetry off, local database only). It runs through `cmd /c npx` because this is native Windows. Claude Code asks for approval the first time it loads.
+- **The first MCP start can time out** (30 s) while `npx` downloads the package. Once it is cached, reconnecting with `/mcp` works.
+
+## First real collection (2026-12-09)
+
+- **Cost:** dry run US$ 0.128 (search 0.114, reviewer 0.014), save with `--from-search` US$ 0.014. **US$ 0.142 in all.**
+- **12 events saved, all `pending`:** 9 `approve`, 2 `unsure` (MACHINE AGE, Maratona de Empreendedorismo UFRGS), 1 `reject` (TICNES AI, only for students from African Portuguese-speaking countries). The save gave the same recommendations as the dry run.
+- **More Brazilian than dry run 2:** 7 of 12 events are in Brazil, 4 come from Devpost, and every Devpost event had excerpts.
+- **Second run with the same saved search:** 12 repeated, 0 new, 0 reviewer calls, US$ 0. `lastSeenAt` changed on all 12 and no record was created. The test with a new search comes with the next weekly collection.
+- **The stored name is the one confirmed in the source**, so it can differ from the search's (`Hack The Path` became `Hack The Path 2027`, `Hackathon Smart Agro 2027` became `Hackathon Smart Agro – ExpoLondrina 2027`). Both were still found as repeated, by link and shared name words.
+- **To watch:**
+  - The Ocean Game Jam page (globalgamejam.org, not blocked) was not used: the fetch failed or had almost no text, and the reviewer read the search excerpts instead. The summary does not print why (`note`).
+  - The InnovArt link is a listing page (`boranatech.com.br/eventos`), not the event's own page.
