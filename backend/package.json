@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "collect": "node --env-file=.env collector/index.js",
     "eval": "node --env-file=.env evals/run.js",
+    "eval:compare": "node evals/compare.js",
     "experiment": "node --env-file=.env ../experiments/compare-searches.mjs"
   },
   "dependencies": {

@@ -4,6 +4,7 @@ const { cases } = require("../evals/cases.json");
 const {
   scoreCase, summarizeByGroup, meetsGoal,
 } = require("../evals/score");
+const { compareRuns, formatComparison } = require("../evals/compare");
 const { isIsoDate } = require("../collector/rules");
 const { isNoDirectFetch } = require("../collector/page");
 
@@ -74,6 +75,25 @@ test("summaries are split by group and check the goal on the pages", () => {
 
   const approvedProblem = scoreCase(energisa, { recommendation: "approve" });
   assert.equal(meetsGoal(summarizeByGroup([...pagesRight, approvedProblem])), false);
+});
+
+test("compareRuns lists the cases whose answer changed, per model", () => {
+  const run = (model, answers) => {
+    const scored = answers.map(([id, got]) => scoreCase({ ...good, id }, { recommendation: got }));
+    return { model, byGroup: summarizeByGroup(scored), scored };
+  };
+  const before = { runs: [run("haiku", [["a", "approve"], ["b", "unsure"]])] };
+  const after = { runs: [run("haiku", [["a", "approve"], ["b", "approve"]]), run("luna", [["a", "reject"]])] };
+
+  const [haiku, luna] = compareRuns(before, after);
+  assert.deepEqual(haiku.changed, [{
+    id: "b", expected: "approve", before: "unsure", after: "approve", correct: true,
+  }]);
+  assert.equal(haiku.previous.pages.correct, 1);
+  assert.equal(haiku.current.pages.correct, 2);
+  assert.equal(luna.previous, null);
+  assert.match(formatComparison([haiku, luna]), /changed b: unsure → approve/);
+  assert.match(formatComparison([haiku, luna]), /luna \(no previous result\)/);
 });
 
 test("cases.json is complete and consistent", () => {

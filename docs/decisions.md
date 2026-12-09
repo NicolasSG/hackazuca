@@ -11,8 +11,8 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 | 3. Duplicate detection | done |
 | 4. Source page and AI verification | done |
 | 5. Orchestration (`npm run collect`) | done |
-| 6. Evals (`npm run eval`) | in review (goal met: Haiku 14/15, 2026-12-08) |
-| 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | todo |
+| 6. Evals (`npm run eval`) | done (goal met: Haiku 14/15, 2026-12-08) |
+| 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | in review (MongoDB MCP not started yet) |
 
 ## Decisions
 
@@ -71,3 +71,12 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **What the site lists (decided by Nicolas on 2026-12-08):** open innovation challenges that take solutions from people or teams (e.g. InovaCAR) count, and so do events whose registration opens later (e.g. Hack The Path). The reviewer prompt says both.
 - **First eval (2026-12-08, US$ 0.069 for 3 models x 24 cases):** no model approved a problem case and no wrong date passed the checks; all three got the Energisa trap right. Haiku 12/15 (100% quotes and dates, 6 s per case), GPT-6 Luna 12/15 (rejected InovaCAR), DeepSeek v4.1 Flash 13/15 (but 2 answers cut by the token limit, slowest and most expensive). Most misses were the two decisions above. **Haiku stays the reviewer.**
 - **Second eval, Haiku only, with the new prompt (US$ 0.020):** goal met, 14/15 pages and 9/9 Devpost, 100% quotes and dates. InovaCAR and Hack The Path now approved; the one miss is Arbitrum (`unsure`: the page does not say people in Brazil may join), which Haiku had approved in the first run, so one run is not enough to call small differences.
+
+## Claude Code setup (step 7)
+
+- **`CLAUDE.md` stays short** (stack, commands, layout, rules); details live here and load only when needed.
+- **Hooks are small Node scripts** in `.claude/hooks/` (no `jq` on this machine, and Node handles the spaces in the folder name). After every Edit/Write of a `backend/**/*.js` file, ESLint runs and its report goes back to Claude. Before every shell command, a guard blocks anything that mentions the key file (cat, type, Get-Content, copies); `.env.example` and `--env-file` stay allowed. The Read/Edit deny rules cover the file tools.
+- **The guard is strict on purpose:** any shell command that names the key file is blocked, even an `echo` or a commit message. File edits (like this one) go through the Edit tool instead.
+- **`/collect` and `/run-evals` can only be started by Nicolas** (`disable-model-invocation`), because both spend credits. `/collect` saves only after a second yes; the real run searches again, so it costs about the same as the dry run and can find slightly different events.
+- **`/run-evals` defaults to Haiku only** (about US$ 0.02) and compares with the previous run through `npm run eval:compare`, a free script, so the comparison is the same every time.
+- **MongoDB MCP server is read-only and pinned** (`mongodb-mcp-server@3.4.0`, `--readOnly`, telemetry off, local database only). It runs through `cmd /c npx` because this is native Windows. Claude Code asks for approval the first time it loads.
