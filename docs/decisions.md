@@ -10,8 +10,8 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 | 2. Models (`Hackathon`, `CollectionRun`) | done |
 | 3. Duplicate detection | done |
 | 4. Source page and AI verification | done |
-| 5. Orchestration (`npm run collect`) | in review (2 real dry runs done, 2026-12-08) |
-| 6. Evals | todo |
+| 5. Orchestration (`npm run collect`) | done |
+| 6. Evals (`npm run eval`) | in review (goal met: Haiku 14/15, 2026-12-08) |
 | 7. Claude Code setup (CLAUDE.md, hooks, skills, MCP) | todo |
 
 ## Decisions
@@ -59,3 +59,15 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **Dry run 2:** 18 candidates, half from Devpost and mostly international. Brazilian events from 2026-12-03 found again: InovaCAR, Hack The Path, AICD.
 - **Eligibility ("open to people in Brazil?") is often unknown** in the source.
 - **Seen problems the pipeline handled:** a 2025 edition link rejected by rule (Brackeys), a startup competition rejected by the reviewer (Imagine Cup), an aggregator page left as `unsure` (Cosmo Hacks via apogee.community), a site answering HTTP 429 (Arbitrum).
+
+## Evals (step 6)
+
+- **Cases are saved sources, not live pages:** pages change (the Luma page of Hackathon São Paulo closed registration between 2026-12-03 and 2026-12-08), and an eval must give the same input every time. `today` is the capture date, 2026-12-08.
+- **Texts are the collector's own extraction, whole:** the model sees what it would see in a real run, menus and page headers included (the Energisa header with today's date is the trap). People's names were replaced by `[nome]`/`[name]`.
+- **Two groups:** `pages` are the 15 events checked by hand on 2026-12-03 (8 approve, 7 problems; the goal counts only these). `devpost` are 9 cases built from the dry run 2 search excerpts; they mainly test dates, because the schedule tables have no year.
+- **Online events whose source does not say whether Brazil may join** expect `unsure`, with `approve` also accepted, since the admin opens the link before approving anyway.
+- **Scoring uses the final recommendation** (after the quote checks) and only confirmed dates. A wrong date that passed the checks is reported apart: it is the mistake that would reach the site.
+- **The eval calls the same `verifyEvent` as the collector,** so a prompt change is measured exactly as it will run.
+- **What the site lists (decided by Nicolas on 2026-12-08):** open innovation challenges that take solutions from people or teams (e.g. InovaCAR) count, and so do events whose registration opens later (e.g. Hack The Path). The reviewer prompt says both.
+- **First eval (2026-12-08, US$ 0.069 for 3 models x 24 cases):** no model approved a problem case and no wrong date passed the checks; all three got the Energisa trap right. Haiku 12/15 (100% quotes and dates, 6 s per case), GPT-6 Luna 12/15 (rejected InovaCAR), DeepSeek v4.1 Flash 13/15 (but 2 answers cut by the token limit, slowest and most expensive). Most misses were the two decisions above. **Haiku stays the reviewer.**
+- **Second eval, Haiku only, with the new prompt (US$ 0.020):** goal met, 14/15 pages and 9/9 Devpost, 100% quotes and dates. InovaCAR and Hack The Path now approved; the one miss is Arbitrum (`unsure`: the page does not say people in Brazil may join), which Haiku had approved in the first run, so one run is not enough to call small differences.

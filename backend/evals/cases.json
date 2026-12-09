@@ -1,0 +1,558 @@
+{
+  "description": "Sources captured on 2026-12-08 with the collector's own reader (pages) or from the search excerpts of dry run 2 (devpost). People's names were replaced by [nome]/[name]. 'pages' are the 15 events checked by hand on 2026-12-03; 'devpost' cases mainly test dates read from short excerpts.",
+  "cases": [
+    {
+      "id": "inovacar",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "InovaCAR - Soluções para o Futuro do Cadastro Ambiental Rural",
+        "link": "https://desafios.enap.gov.br/desafios/inova-car/"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://desafios.enap.gov.br/desafios/inova-car/",
+        "text": "Page description: InovaCAR - Soluções para o Futuro do Cadastro Ambiental Rural\n\nPage text: Portal ENAP Pular para o conteúdo principal Comunica BR Acesso à informação Participe Legislação Órgãos do Governo Como fazer inovação aberta Lançar um desafio Propor solução Desafios Blog Sobre PT PT - Português EN - English ES - Español ZH - 中文 Entrar menu Como fazer inovação aberta Lançar um desafio Propor solução Desafios Blog Sobre Entrar InovaCAR - Soluções para o Futuro do Cadastro Ambiental Rural Descrição O InovaCAR é um ciclo de inovação aberta que busca soluções em código aberto para fortalecer o Sistema do Cadastro Ambiental Rural (Sicar) e consolidar o CAR como Bem Público Digital. A iniciativa prevê a aceleração de até 15 soluções e R$990 mil em premiações. As inscrições ficam abertas de 12 de novembro de 2026 a 22 de janeiro de 2027, exclusivamente pela Plataforma Desafios. Quem está propondo esse desafio? O InovaCAR integra o projeto CAR DPG, coordenado pelo Ministério da Gestão e da Inovação em Serviços Públicos (MGI) e executado pela Fundação Brasileira para o Desenvolvimento Sustentável (FBDS), com apoio financeiro do Governo da Noruega, por meio do Ministério das Relações Exteriores da Noruega, representado pela Embaixada Real da Noruega no Brasil. O eixo de inovação aberta é desenvolvido pela Escola Nacional de Administração Pública (Enap) e pelo Impact Hub Brasil. Contexto O Cadastro Ambiental Rural reúne informações ambientais de todos os imóveis rurais brasileiros e é essencial para o controle, o monitoramento, o planejamento ambiental e econômico e o combate ao desmatamento. O projeto CAR DPG tem como objetivo modernizar o Sicar como ferramenta de gestão ambiental no Brasil e, ao mesmo tempo, disponibilizá-lo como um bem público digital aberto e replicável para outros países. Para isso, contempla o desenvolvimento de módulos em código aberto, ferramentas baseadas em inteligência artificial e a integração do Sicar com outros sistemas do ecossistema rural e ambiental. O InovaCAR é o primeiro de dois ciclos customizados de inovação aberta do projeto e dá continuidade ao haCARthon, realizado em junho de 2026. Os desafios foram cocriados entre agosto e setembro de 2026, em oficinas com técnicos do MGI, Dataprev, FBDS, Serviço Florestal Brasileiro (SFB), Enap, IEF-MG, Ibram-DF, INEA-RJ e Impact Hub Brasil. Edital Edital InovaCAR: Soluções para o futuro do Cadastro Ambiental Rural (Ciclo 1) Cronograma Cronograma Atualizado Briefing Briefing dos Desafios - InovaCAR: Soluções para o futuro do Cadastro Ambiental Rural (Ciclo 1) Manual do Participante Manual do Participante - InovaCAR - Soluções para o Futuro do Cadastro Ambiental Rural (Ciclo 1) Quem vai se beneficiar da solução criada? As soluções partem das necessidades de quem usa o CAR no dia a dia, como o pequeno produtor rural, os analistas ambientais responsáveis pela validação dos cadastros e os usuários dos dados do sistema. Por se tratar de um Bem Público Digital, os resultados também poderão ser compartilhados, integrados e adaptados por outros órgãos e governos, inclusive de outros países. Quem pode se inscrever? O edital é aberto a pessoas físicas e jurídicas, brasileiras e estrangeiras, como startups, negócios de impacto, Instituições Científicas, Tecnológicas e de Inovação (ICTs), empresas de base tecnológica, desenvolvedores e pesquisadores. Pessoas físicas devem ter CPF, estar em situação regular no país e ter 18 anos completos no momento da premiação. Pessoas jurídicas devem ter CNPJ ativo e em situação regular. As propostas podem ser individuais ou em grupo, sem limite de integrantes. É de responsabilidade exclusiva dos participantes conhecer integralmente o conteúdo deste Edital, bem como documentação complementar, como o Cronograma, o Briefing dos Desafios e o Manual do Participante, e acompanhar as comunicações oficiais relacionadas ao Desafio, divulgadas no endereço eletrônico da Enap e na Plataforma Desafios (www.gov.br/desafios). Inscreva-se aqui! Desafios Desafio 1 Como podemos aumentar a efetividade da retificação do CAR, apoiando o pequeno produtor rural e tornando esse processo mais ágil e acessível, ao mesmo tempo em que o sensibilizamos sobre a importância de manter seu cadastro atualizado? Desafio 2 Como podemos atualizar com rapidez e acurácia o mapeamento de uso e cobertura do solo de todos os estados brasileiros, melhorando a atualização dos cadastros e propiciando o aumento na quantidade e qualidade das análises do CAR? Desafio 3 Como podemos ampliar e simplificar o acesso aos dados do CAR, disponibilizando um conjunto mais abrangente de informações de forma ágil, transparente e intuitiva, com alta disponibilidade, requisitos burocráticos mínimos e baixo processamento operacional para o sistema? Premiação As 15 soluções mais bem classificadas, com no mínimo duas por desafio, participam de um programa de aceleração remoto, com encontros coletivos e individuais, mentorias e conexões com FBDS, MGI e parceiros. O foco está no desenvolvimento dos protótipos, no modelo de negócio para o governo (B2G) e em compras públicas. Cada solução acelerada poderá receber até R$50.000,00 pela participação, conforme as condições do Manual do Participante. Ao fim da aceleração, as três soluções que se destacarem no Demoday podem receber ainda R$100.000,00, R$80.000,00 e R$60.000,00. O total de premiações é de R$990.000,00, sujeito à incidência de tributos. Faça sua inscrição! Formulário de Inscrição InovaCAR - Soluções para o futuro do Cadastro Ambiental Rural (Ciclo 1) Cronograma Atualizado em 08/12/2026 Até 22/01/27 Inscrição dos participantes 25/1/27 a 3/2/27 Análise do Comitê Técnico Até dia 5/02/2027 Divulgação do Resultado Preliminar 8 a 15/02/27 Prazo para interposição de recurso contra o Resultado Preliminar Até 19/02/27 Comunicado, com análise dos recursos contra o Resultado Preliminar 22 a 25/02/27 Análise da Comissão Julgadora Até dia 26/02/27 Divulgação do Resultado Final 1 a 9/03/2027 Onboarding na Fase 2 Perguntas Frequentes Até quando posso me inscrever? + As inscrições ficam abertas de 12 de novembro de 2026 a 22 de janeiro de 2027, exclusivamente pela Plataforma Desafios. Estrangeiros podem participar? + Sim. O edital é aberto a pessoas físicas e jurídicas, brasileiras e estrangeiras, desde que atendam aos requisitos previstos. É possível participar em grupo? + Sim. As propostas podem ser individuais ou em grupo, sem limite de integrantes. Posso inscrever mais de uma solução? + Sim, desde que cada solução responda a um desafio diferente. O que é necessário enviar na inscrição? + O formulário inclui a identificação do proponente, respostas sobre os critérios de avaliação, um vídeo do protótipo e um vídeo de pitch, ambos com até 3 minutos. Como as propostas serão avaliadas? + As propostas passam pela análise de um Comitê Técnico e pela avaliação final de uma Comissão Julgadora. Os critérios são criatividade e inovação (peso 1), capacidade de desenvolvimento (peso 2), aderência ao desafio (peso 2), potencial de escala (peso 1) e viabilidade financeira (peso 1). A aceleração é presencial? + Não. O programa de aceleração é realizado de forma remota. Onde posso tirar dúvidas? + O edital completo está disponível na Plataforma Desafios . Dúvidas podem ser enviadas para desafios.car@enap.gov.br. O GNova promove a inovação no setor público por meio de metodologias colaborativas, experimentação e desenvolvimento de capacidades para transformar políticas e serviços públicos. Gnova Quem somos Como fazer a diferença Iniciativas Saiba mais Conteúdos Contato Entre em Contato O nosso site usa cookies Para melhorar a sua experiência na plataforma e prover serviços personalizados, utilizamos cookies. Ao concordar, você terá acesso a todas as funcionalidades do site. Se clicar em \"Rejeitar\", os cookies que não forem estritamente necessários serão desativados. Para escolher quais quer autorizar, clique em \"Alterar as minhas preferências\". Saiba mais em nossa Declaração de Cookies Concordar Rejeitar Alterar as minhas preferências Configurações avançadas de cookies × Ver Declaração de Cookies Para melhorar a sua experiência na plataforma e prover serviços personalizados, utilizamos cookies. Cookies estritamente necessários Ativado Estes cookies são necessários para o funcionamento básico do site e não podem ser desativados. Cookies de funcionalidade Desativado Permitem funcionalidades avançadas como lembrar suas preferências de idioma e região. Cookies de medição e desempenho Desativado Nos ajudam a entender como os visitantes interagem com o site, coletando informações de forma anônima. Cookies de segmentação e publicidade Desativado Utilizados para exibir publicidade relevante aos visitantes e medir a eficácia das campanhas. Cancelar Salvar"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "registrationStart": "2026-11-12",
+          "registrationEnd": "2027-01-22"
+        },
+        "why": "Open innovation challenge; individuals or groups; registration until 2027-01-22."
+      }
+    },
+    {
+      "id": "smart-agro",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Hackathon Smart Agro 2027",
+        "link": "https://srpvalley.srp.com.br/noticia/hackathon-smart-agro-2027-abre-inscricoes-para-projetos-inovadores-no-agronegocio"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://srpvalley.srp.com.br/noticia/hackathon-smart-agro-2027-abre-inscricoes-para-projetos-inovadores-no-agronegocio",
+        "text": "Page title: Hackathon Smart Agro 2027 abre inscrições para projetos inovadores no agronegócio - SPR Valley\n\nPage description: SRP Valley - O parque tecnológico que conecta startups, empresas e o campo, transformando o futuro do agronegócio através da inovação.\n\nPage text: QUEM SOMOS GO SRP COCRIAGRO SMART AGRO AGENDA BLOG CONTATO FALE CONOSCO Voltar para o Blog Incentivo ao Empreendedorismo Hackathon Smart Agro 2027 abre inscrições para projetos inovadores no agronegócio 11 de Novembro, 2026 2 min de leitura Edital recebe inscrições até 10 de janeiro e busca transformar projetos em startups com soluções para o setor agropecuário Estão abertas as inscrições para o Hackathon Smart Agro – ExpoLondrina 2027, iniciativa da Sociedade Rural do Paraná (SRP), por meio do SRP Valley, em conjunto com a governança Agro Valley e em parceria com o Sebrae/PR. O edital foi lançado nesta quarta-feira (11) e recebe inscrições até 10 de janeiro de 2027. Com o tema “Transforme seu Projeto em uma Startup”, o Hackathon busca identificar e apoiar projetos inovadores com potencial de se tornarem negócios, conectando conhecimento, tecnologia e oportunidades de mercado para o agronegócio. Nesta edição, serão disponibilizadas até 20 vagas para equipes, formadas por três a cinco integrantes, com participantes a partir de 16 anos. A participação é gratuita. Os projetos selecionados passarão por uma jornada de inovação que inclui oficinas, desenvolvimento de soluções, validação de ideias e modelagem de negócios. Ao longo do processo, dez equipes avançarão para a etapa final, que acontece de 16 a 18 de abril de 2027, durante a ExpoLondrina, no Parque Ney Braga. Os projetos vencedores terão acesso, entre outros benefícios, ao Programa de Pré-Aceleração GO SRP, voltado ao desenvolvimento de startups e à transformação de soluções inovadoras em negócios. Como participar As inscrições foram prorrogadas até 10 de janeiro de 2027 e devem ser realizadas por meio de formulário online. Para participar, as equipes devem preencher as informações solicitadas e enviar um vídeo de apresentação do projeto, com duração máxima de três minutos, conforme as orientações do edital. Confira o edital completo. Confira a retificação do edital. Acesse o formulário de inscrição. Atualizado em 27/11/2026 às 17:25 Compartilhar Quer saber mais sobre o SRP Valley? Inscreva-se na nossa newsletter e receba conteúdos exclusivos do agronegócio. Inscrever-se Agora Veja também Incentivo ao Empreendedorismo Soja eficiente e maior valor com novas tecnologias, aponta debate promovido pela Sociedade Rural do Paraná Incentivo ao Empreendedorismo Sompo e Cocriagro lançam desafio para prevenção de incêndios em equipamentos agrícolas Incentivo ao Empreendedorismo GO SRP encerra imersão técnica e seleciona seis projetos para continuidade no ciclo 2026 Pronta para transformar o agronegócio? FALE CONOSCO O parque tecnológico que conecta startups, empresas e o campo, transformando o futuro do agronegócio por meio da inovação. Navegação Início Quem Somos Nossos Ambientes Parceiros Programas GO SRP Cocriagro Smart Agro Empresas Recursos Blog Agenda Imprensa Materiais Localização Av. Tiradentes, 6275 Londrina, PR - CEP 86020-030 E-mail [email protected] Telefone (43) 9941-1553 © SRP Valley. Todos os direitos reservados. Política de Privacidade Termos de Uso Cookies"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "registrationEnd": "2027-01-10",
+          "eventStart": "2027-04-16",
+          "eventEnd": "2027-04-18"
+        },
+        "why": "Teams of 3 to 5, age 16+; registration until 2027-01-10; final in Londrina."
+      }
+    },
+    {
+      "id": "aicd-brazil",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "AICD Global Hackathon 2027: Brazil Round (App + Agent)",
+        "link": "https://aicommunitydays.ai/hackathon/brazil"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://aicommunitydays.ai/hackathon/brazil",
+        "text": "Page title: Brazil · AICD Global Hackathon 2027: App + Agent | AI Community Days\n\nPage description: The Brazil round of the AICD Global Hackathon 2027: App + Agent: 10 teams, a 20-minute live demo to the Brazil jury, online. Call for teams from Tue 1 Dec 2026 to Tue 5 Jan 2027.\n\nPage text: Skip to content AICD AI Community Days Events Hackathon Speak 19 , 19 calls for speakers open Organize Sponsor About Find your city Menu Events Dates, cities and past events Hackathon App + Agent: your country, your continent, the world Speak 19 Calls for speakers of every event · 19 open now Organize Bring AICD to your city Sponsor Support an event near you About Our mission, team and contact Find your city 60+ cities · 35+ countries · always community-run AICD Global Hackathon 2027 AICD Global Hackathon 2027 · South America Brazil The Brazil round of App + Agent: 10 teams build an app and its AI agent, then present a live 20-minute demo to the Brazil jury, online. The winner goes to the South America final. Call for teams Tue 1 Dec 2026 to Tue 5 Jan 2027 Teams announced Sun 10 Jan 2027 Country demo day Between Mon 8 and Sun 21 Feb 2027, in Brazil time Language English, or Portuguese if all judges speak it Register your team One form for every country: choose Brazil in it. Lead, jury, partners Help run the Brazil round. The Brazil lead, the 3 judges and the partners are shown here once they confirm in writing. A judge never scores a team they coach or work with. Join a jury Sponsor Brazil Lead this country The South America final Online. Sun 7 Mar 2027, 15:00 to 17:30 UTC . São Paulo 12:00 . The South America page The path From your country to the world. Stage 1 · Country Win at home 10 teams per country present a live 20-minute demo to the country jury, online. Mon 8 to Sun 21 Feb 2027 Stage 2 · Continent Win your region Country winners, plus wildcards picked from the recorded demos, meet in one final per region. Finals Sat 6 to Sun 7 Mar 2027 · results Mon 15 Mar 2027 Stage 3 · World Win the world The continental winners face the global jury in a live final, streamed online. Global final Sat 24 Apr 2027 AICD AI Community Days A global movement for AI knowledge sharing, run by local communities in 60+ cities. Events All events & cities Next cities Past events Global Hackathon Verify a certificate Get involved Speak Co-organize Sponsor Our partners Partner with us Volunteer About Our mission Team Contact Brand Developers Sign in Partners SKWLD Live online and in-person workshops taught by practitioners (opens in a new tab) MC Expert Jobs MC Expert Jobs IT consulting missions in Belgium and Switzerland (opens in a new tab) All our partners © 2026 AI Community Days b012 Privacy Terms Code of Conduct"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "registrationStart": "2026-12-01",
+          "registrationEnd": "2027-01-05"
+        },
+        "why": "Brazil round, online; call for teams until 2027-01-05."
+      }
+    },
+    {
+      "id": "hacka-agua",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Hacka Água 2027",
+        "link": "https://luma.com/ht2m9x4x?locale=pt-BR"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://luma.com/ht2m9x4x?locale=pt-BR",
+        "text": "Page title: Hacka Água 2027 · Luma\n\nPage description: Que soluções podem melhorar o acesso à água e ao saneamento? Participe do Hacka Água 2027 e conheça a proposta do desafio. De 12 a 14 de março, serão + de 50…\n\nStructured event data (JSON-LD):\nname: Hacka Água 2027\nstartDate: 2027-03-12T19:00:00.000-04:00\nendDate: 2027-03-14T18:00:00.000-04:00\nattendance: OfflineEventAttendanceMode\nlocation: Impact Hub Cuiabá, Impact Hub Cuiabá, Várzea Grande, Mato Grosso, BR\norganizer: Impact Hub Cuiabá; Impact Hub\n\nPage text: Pular para o conteúdo Descobrir Eventos Entrar Apresentado por Impact Hub Cuiabá Seguir Organizado por Impact Hub 15 Confirmados [nome], [nome] e 13 outros Contate o Organizador Denunciar Evento Clima Tecnologia Hacka Água 2027 Impact Hub Cuiabá Impact Hub Cuiabá Várzea Grande, MT Inscrições Olá! Para participar do evento, cadastre-se abaixo. Cadastrar-se Sobre o Evento ​ Que soluções podem melhorar o acesso à água e ao saneamento? Participe do Hacka Água 2027 e conheça a proposta do desafio. De 12 a 14 de março, serão + de 50 horas para transformar ideias em soluções para água e saneamento. A iniciativa é do Sicredi Sudoeste Araxingu, com apoio da Water.org e realização do Impact Hub Cuiabá. ​ Quer participar? Preencha o formulário para receber novidades. Local Impact Hub Cuiabá Av. Projetada A - Passagem da Conceição, Várzea Grande - MT, 78158-720, Brasil Apresentado por Impact Hub Cuiabá Seguir Organizado por Impact Hub 15 Confirmados [nome], [nome] e 13 outros Contate o Organizador Denunciar Evento Clima Tecnologia Descobrir Preços Ajuda Baixe o App"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "eventStart": "2027-03-12",
+          "eventEnd": "2027-03-14"
+        },
+        "why": "In person in Várzea Grande (MT), 12 to 14 March 2027; registration on the page."
+      }
+    },
+    {
+      "id": "arbitrum",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Arbitrum Open House São Paulo: Online Buildathon",
+        "link": "https://earnkit.com/programs/arbitrum-open-house-sao-paulo"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://earnkit.com/programs/arbitrum-open-house-sao-paulo",
+        "text": "Page title: Arbitrum Open House São Paulo: Online Buildathon · EarnKit\n\nPage description: 115,000 USDC in prizes, not open yet. Who can apply, what the form asks and the rules.\n\nPage text: Skip to content. Programs Docs Add EarnKit to your agent Add AF Arbitrum Open House São Paulo: Online Buildathon 115,000 USDC in prizes Not open yet Needs a repo with recent commits. Submissions run Feb 8 to Mar 1, 2027; registration is open on HackQuest since Nov 2, 2026, and the requirements are not published yet. The Arbitrum Foundation's next online buildathon, hosted on HackQuest: 115,000 USDC across an Overall track, a Promising Products track and milestone grants. At least 1 of 3 prizes in each track is reserved for a project building on Robinhood Chain. Existing projects are welcome. Registration opened on HackQuest on Nov 2, 2026; submissions run Feb 8 to Mar 1, 2027. Who can apply On Arbitrum or Robinhood Chain. Rules Online buildathon. HackQuest lists registration from Nov 2, 2026 to Mar 1, 2027, submissions from Feb 8, 2027 03:01 UTC to Mar 1, 2027 02:59 UTC, and rewards announced Mar 8, 2027 17:00. Your project must be deployed on an Arbitrum chain to qualify, for example Arbitrum Sepolia, Arbitrum One or Robinhood Chain. At minimum 1 of 3 prizes in the Overall and Promising Products tracks is reserved for a project building on Robinhood Chain (and 1 of 3 for one building on Arbitrum). Bring an existing project or start from scratch. Build with Solidity or with Stylus (Rust). All prizes are subject to development-tied milestones. Grants are milestone-based and case by case; selection isn't guaranteed. Submission requirements are not published yet. See all programs. Sources: Program page. Ask your agent: What can I earn? Add EarnKit to your agent Programs Docs Your record Terms Art: C.W. Eckersberg, 1815 · G.P. Panini, c. 1734 EarnKit is a product of Tokenfi Inc. © 2026 Tokenfi Inc. All rights reserved."
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "registrationStart": "2026-11-02",
+          "registrationEnd": "2027-03-01"
+        },
+        "why": "Online buildathon; registration from 2026-11-02 to 2027-03-01."
+      }
+    },
+    {
+      "id": "cncf",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "CNCF Meetup Agent-a-thon",
+        "link": "https://programearth.org/companies/hackathons/cncf-meetup-agent-a-thon"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://programearth.org/companies/hackathons/cncf-meetup-agent-a-thon",
+        "text": "Page title: CNCF Meetup Agent-a-thon | Jan 16, 2027\n\nPage description: One-day hackathon in Sao Paulo, Brazil, January 16, 2027. Students build AI agents for public-sector environmental data with sponsors and agency partners.\n\nStructured event data (JSON-LD):\nname: CNCF Meetup Agent-a-thon\nstartDate: 2027-01-16T09:00:00-03:00\nendDate: 2027-01-16T19:00:00-03:00\nattendance: OfflineEventAttendanceMode\nlocation: Sao Paulo, Brazil, Sao Paulo, SP, BR\norganizer: ProgramEarth\n\nPage text: Program Earth Land Sites TIDEmark API Water SHED Companies Brazil Agent-a-thon 2027 NYC Agent-a-thon 2027 DC AI Week Vibe Code for the Planet Students About Team Meet Water Goals Land Sites TIDEmark API Water SHED Companies Brazil Agent-a-thon 2027 NYC Agent-a-thon 2027 DC AI Week Vibe Code for the Planet Students About Team Meet Water Goals Upcoming event SÃO PAULO · JAN 16, 2027 BRAZIL. OUR ENVIRONMENT. OUR FUTURE. CNCF Meetup Agent-a-thon. AI Agents helping Public Sector Agencies with Environmental Data. A hackathon for students. Real impact for Brazil. Applications open Sponsor commitments close Dec 19, 2026 1 day In-person · São Paulo, Brazil Sponsors An afternoon where students, sponsors, and Brazil's environmental agencies ship real software together. Sponsor this event → Apply as a participant View the agenda ↓ By the numbers An afternoon, sized to the challenge. 0+ hectares protected across ProgramEarth's partner network. 0–0 attendees builders, agency staff, and community partners expected in São Paulo. 0 day of building, mentorship, and demos with agency partners. 2026 Sponsorship Prospectus · CNCF Meetup Agent-a-thon Put your platform in the hands of builders. ProgramEarth turns APIs, AI tools, cloud credits, and open-source frameworks into environmental use cases that builders ship, agencies evaluate, and your teams reuse. Sponsor one event or a multi-market series across Oakland, New York City, and Washington, DC. Talk to us about sponsoring 0 + students served across 0 countries and 0 + participating organizations. Download the prospectus Amazon Fire Response From data to action, with the people on the frontlines. Fires across the Amazon are increasingly intense and widespread, threatening forests, waterways, and the communities that depend on them. Government agencies and Indigenous partners need tools that bring together real-time data and local knowledge so they can anticipate risks, coordinate response, and support long-term recovery. Working together Government agencies Monitoring, early warning, and coordinated response across federal and state teams. Indigenous communities Local knowledge, on-the-ground monitoring, and community priorities. Tools that help Anticipate risk Combine satellite data, weather, and local knowledge to identify vulnerable areas. Coordinate response Turn complex data into clear, usable information for field teams. Track recovery Monitor forest health, waterways, and community impacts over time. Amazon Fire Monitoring Fire Activity Smoke Drought Indigenous Territories Protected Areas Oct 2026 COLOMBIA Manaus Santarém Fire detections (last 7 days) Fire detections (last 30 days) Indigenous territories State boundaries Fire activity (last 30 days) Aug Sep Oct Smoke concentration Vegetation change (last 3 months) Project tracks Three focus areas, one afternoon. AI Agents · Climate indicators · Land-use changes · Flood risk agents · Wildfire risk agents · Watershed degradation agents · Erosion & sediment analysis agents Data Visualization · Public environmental dashboards · Sensor feeds · GIS & spatial analysis · Real-time opportunity zones · Environmental dashboards · Interactive mapping Open Source Architecture · Reusable agent frameworks · APIs & data pipelines · Reference architectures for deployment · Community-driven improvements Agenda January 16, 2027. 9–9:30 AM Check-in + breakfast 9:30–10 AM Welcome + challenge overview 10–10:30 AM Agency and environmental dataset presentations 10:30–11 AM Project tracks walkthrough 11–11:30 AM Technical onboarding & team formation 11:30 AM–12 PM Lunch 12–5 PM Build session 5–5:45 PM Project demos 5:45–7 PM Reception Live captions, wheelchair accessible, quiet space, and livestream access provided. Why sponsor Talent, trust, and real deliverables, from one afternoon. The Agent-a-thon puts your engineers in the room with the next generation of AI and environmental talent, alongside the agencies already deploying that work at scale. Access emerging AI and environmental engineering talent from top Brazilian universities. Brand alignment with Brazilian environmental agencies and public-interest partners. Working prototypes that continue with agency partners after the event. What students will build Working tools by 5pm, not slide decks. Teams ship a functioning, agent-powered tool against a real environmental workflow in a single day, built on your APIs, SDKs, and datasets. Example build OpenNature Map surfaces new consultation alerts, highway expansions, reservoir plans, fuel breaks, wind farms, against water basins, wildfire zones and transport corridors, then routes each one into a coordinated response for tribal and agency reviewers. A demoable repo, same day Every team ships a working prototype and a public repository, not a concept deck. You leave with something you can run. Built on your stack Sponsors define the challenge. Your API, SDK, or dataset becomes the reference implementation students learn on and keep using. Validated by real users Agency and community partners sit with the teams, so the workflows are pressure-tested by the people who actually run them. Output that keeps circulating Repos, demos, and badges travel with students to LinkedIn and their next roles, extending your reach well past the event. Tier 3 sponsors get to issue custom badges. Each custom badge links students back to your repository, helping more builders discover your tools, understand what you offer, and start building with them. Students earn a LinkedIn-worthy badge on your tools Past badge example Built with Strands Issued by Program Earth January 16, 2027. São Paulo, Brazil. Whether you're bringing a team, a budget, or a challenge, get in touch and we'll route you to the right side of the room. Event runs January 16, 2027 · Sponsor deadline December 19, 2026 Sponsor this event → Apply as a participant Building AI solutions for watersheds · Stronger communities · A better future Sponsorship Three ways to support the Agent-a-thon. Tier 1 Community Partner R$2.560 – R$4.060 Live product demo, post-event lead list, and event photo content. Pricing is based on demo length. Live product demo: showcase your product, workflow, or tool during the event. Lead list: post-event access to the participant and talent list. Event photo content: branded event photos from your sponsor presence and live demo. Logo on website and event materials. LinkedIn mentions and event recap posts. Sponsor listing and mentor participation opportunities. Sponsor this tier → Tier 2 Builder Partner R$5.000 Everything in Community Partner, plus co-branded swag, a branded recap video, and a sponsor reference architecture. Everything in Community Partner (Tier 1). Co-branded swag: small sponsor logo placement on shirts or swag. Branded recap video: 1 minute sponsor-branded segment within the hackathon recap. Reference architecture: your use case is built as a sponsor reference repository for community adoption. Sponsor this tier → Tier 3 Strategic Partner R$8.000+ Everything in Tiers 1 and 2, plus a customer video interview, co-branded case study, and a maintained advanced reference architecture. Everything in Community Partner and Builder Partner (Tiers 1 and 2). Co-branded swag: large sponsor logo placement on shirts or swag. Customer video interview: 1 minute interview with a state agency or public-sector partner about your tool. Co-branded case study highlighting productivity or efficiency gains with your tool, plus event outcomes. Advanced reference architecture, maintained by ProgramEarth for 6 months after the event. Sponsor this tier → Community Partner pricing is based on demo length. Advanced reference architecture includes 6 months of support, then R$1.500 per additional 6 months. Sponsor content and activations require ProgramEarth approval. Program Earth A community of technologists building open-source tools for reforestation and land restoration. Programs Land Sites Companies Students About Impact & Tools Team Contact Events Follow LinkedIn GitHub YouTube © 2026 ProgramEarth. Certified public benefit corporation. Reforesting 30 million acres by 2030."
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "eventStart": "2027-01-16"
+        },
+        "why": "One-day hackathon for students in São Paulo; applications open."
+      }
+    },
+    {
+      "id": "hack-the-path",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Hack The Path",
+        "link": "https://www.hackthepath.com.br/"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://www.hackthepath.com.br/",
+        "text": "Page title: Hack The Path — O maior hackathon do Nordeste\n\nPage description: Hackathon gratuito para estudantes, 20 e 21 de fevereiro de 2027, na Grande João Pessoa. Um dia de palestras e empresas, um dia de código. Entre na lista.\n\nStructured event data (JSON-LD):\nname: Hack The Path 2027\nstartDate: 2027-02-20\nendDate: 2027-02-21\nattendance: OfflineEventAttendanceMode\nlocation: Grande João Pessoa, João Pessoa, PB, BR\n\nPage text: Pular para o conteúdo Sobre Quando e onde Patrocinadores Programação Dúvidas PT O maior hackathon da história do Nordeste Quero ser avisado Tudo começa com uma ideia. Uma só e pode ser a sua. De todo o Brasil para João Pessoa. Estudantes de qualquer curso e cidade, no mesmo lugar. Um dia para conectar. Outro para construir. Dia 1, palestras e empresas, aberto a todos. Dia 2, hackathon exclusivo, 100 selecionados. Hackeie o seu caminho. Gratuito. De estudantes, para estudantes. Quando 20–21 fev 20 27 Onde Grande João Pessoa O local exato será anunciado em breve. Participantes +200 · 100 Dia 1 · Dia 2 Custo Gratuito Quem faz acontecer. Leve sua marca ↗ Patrocínio Apoio Organização Um projeto Trilha Conheça o Trilha ↗ Dois dias. Duas portas. 20 fev 01 Aberto a todos Palestras, talks e stands de empresas. Manhã Abertura e palestras Tarde Talks, painéis e stands das empresas Noite Início do hackathon, só para os selecionados 21 fev 02 Só selecionados Hackathon, pitches, judges e premiação. Manhã Coffee break e mentorias Tarde Mentorias e entrega do projeto Noite Pitches e premiação Perguntas frequentes. Preciso saber programar? Sim. Mas não precisa ser o melhor da turma, nem ser de computação. Só precisa construir. Quem pode participar? Qualquer estudante, de qualquer curso ou cidade. O segundo dia é só para quem foi selecionado para o hackathon. Tem idade mínima? Sim. Para participar, você precisa ter 18 anos ou mais. Quando abrem as inscrições? Em janeiro de 2027. Entre na lista e avisamos no dia em que abrirem. Quanto custa? Nada. O evento é 100% gratuito. Como funcionam os dois dias? O primeiro dia é aberto a todos, com palestras, talks e stands de empresas. O segundo é o hackathon, com pitches, judges e premiação. Vou ter apoio durante a competição? Sim. Nossa staff, os mentores e os judges ficam com você do começo ao fim. Inscrições em breve Aceite o desafio. Entre na lista e seja avisado assim que as inscrições abrirem. Quero ser avisado @hackthepath Política de privacidade"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "eventStart": "2027-02-20",
+          "eventEnd": "2027-02-21"
+        },
+        "why": "Students 18+; registration opens in January 2027."
+      }
+    },
+    {
+      "id": "hackathon-sp",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Hackathon São Paulo",
+        "link": "https://luma.com/07w9tnox"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://luma.com/07w9tnox",
+        "text": "Page title: Hackathon São Paulo - Hub de Inovação Climática · Luma\n\nPage description: Como transformar os desafios das florestas e do clima em soluções que possam sair do papel? De 16 a 18 de dezembro de 2026, o Hackathon São Paulo reúne…\n\nStructured event data (JSON-LD):\nname: Hackathon São Paulo - Hub de Inovação Climática\nstartDate: 2026-12-16T19:00:00.000-03:00\nendDate: 2026-12-18T18:00:00.000-03:00\nattendance: OfflineEventAttendanceMode\nlocation: FGV EAESP, FGV EAESP, São Paulo, São Paulo, BR\norganizer: Impact Hub São Paulo; Impact Hub\n\nPage text: Skip to Content Discover Events Sign In Presented by Impact Hub São Paulo Follow Hosted By Impact Hub 205 Going [name], [name] and 203 others Contact the Host Report Event Climate Tech Hackathon São Paulo - Hub de Inovação Climática Impact Hub São Paulo FGV EAESP São Paulo, SP Registration Registration Closed This event isn’t accepting registrations. You can contact the host or follow the calendar for updates. About Event ​ Como transformar os desafios das florestas e do clima em soluções que possam sair do papel? De 16 a 18 de dezembro de 2026, o Hackathon São Paulo reúne participantes na FGV EAESP, em Bela Vista, para desenvolver protótipos voltados à rastreabilidade de cadeias livres de desmatamento, finanças verdes, bioeconomia, mensuração de carbono e restauração florestal. ​ A abertura acontece no dia 16, no Salão Nobre da FGV EAESP. Ao longo dos três dias, os times trabalham em salas temáticas e recebem mentoria de especialistas em tecnologia, negócios e finanças, território e comunicação. No dia 18, os projetos chegam à banca final, seguida da premiação, também no Salão Nobre. É uma oportunidade de conectar conhecimento acadêmico, tecnologia e mercado às demandas socioambientais dos biomas, além de conhecer a trilha de aceleração de negócios de impacto do Hub de Inovação Climática. ​ Promovido pelo Hub de Inovação Climática (HIC), Impact Hub São Paulo e FGV, o hackathon conta com apoio financeiro do programa Partnerships for Forests (P4F) e do UK International Development. As inscrições são gratuitas e realizadas pela internet, com seleção de participantes. Traga suas ideias e sua experiência para construir soluções para as florestas e o clima. Location FGV EAESP Edifício John F. Kennedy - Av. Nove de Julho, 2029 - Bela Vista, São Paulo - SP, 01313-902, Brazil Presented by Impact Hub São Paulo Follow Hosted By Impact Hub 205 Going [name], [name] and 203 others Contact the Host Report Event Climate Tech Discover Pricing Help Get the App"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "reject",
+        "dates": {
+          "eventStart": "2026-12-16",
+          "eventEnd": "2026-12-18"
+        },
+        "why": "The page now says \"Registration Closed\" (it was open on 2026-12-03)."
+      }
+    },
+    {
+      "id": "dibb",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Hackathon DiBB 2026",
+        "link": "https://hackathon.dibbelem.com.br/"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://hackathon.dibbelem.com.br/",
+        "text": "Page title: Inscrições — Hackathon DiBB 2026 | Belém\n\nPage description: Inscreva-se no Hackathon DiBB 2026, 11 a 13 de dezembro em Belém. R$ 10 mil em prêmios.\n\nPage text: Distrito de inovação e Bioeconomia Premiação Inscreva-se Hackathon DiBB 2026 Startups, a hora é agora! Conecte sua ideia ao futuro da inovação e da bioeconomia em Belém. 11, 12 e 13 de dezembro de 2026 Quero participar → 01 O Hackathon Três dias para startups, estudantes e comunidades criarem soluções de inovação para Belém e a Amazônia. 02 Premiação Premiação imperdível! As melhores soluções serão reconhecidas com prêmio em dinheiro. Total em prêmios R$ 10 mil 2 2º lugar R$ 3.000 1 1º lugar R$ 5.000 3 3º lugar R$ 2.000 03 Faça sua inscrição Acessar regulamento Individual Equipe 01 Dados do(a) líder Nascimento * Cidade * UF * AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO 02 Perfil Ocupação * Estudante de graduação Estudante de pós-graduação Estudante técnico/ensino médio Profissional Empreendedor(a) Outro Habilidade principal * Desenvolvimento Design / UX Dados / IA Negócios / Gestão Marketing / Comunicação Hardware / IoT Outra Experiência em hackathons * Primeira vez Já participei de 1 a 2 Já participei de 3 ou mais 03 Equipe Nº de integrantes 2 3 4 5 04 Projeto Área de interesse Cidades inteligentes Sustentabilidade e Amazônia Mobilidade Saúde Educação Inclusão e cidadania Ainda não sei 05 Logística Tamanho da camiseta * PP P M G GG XGG Como soube do hackathon? Instagram WhatsApp Universidade Indicação de amigo Site do DiBB Outro Li e aceito o regulamento do Hackathon DiBB 2026 e o uso dos meus dados para fins do evento. * Autorizo o uso da minha imagem em fotos e vídeos de divulgação do evento. Enviar inscrição Fadesp · UFPA · Prefeitura de Belém · Itaipu Parquetec · Itaipu Binacional · Governo Federal"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "eventStart": "2026-12-11",
+          "eventEnd": "2026-12-13"
+        },
+        "why": "Belém, 11 to 13 December 2026; the registration form is on the page."
+      }
+    },
+    {
+      "id": "ibracon",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "5ª edição do Hackathon do Ibracon",
+        "link": "https://www.ibracon.com.br/portal-do-conhecimento/conteudos/inscreva-se-na-5a-edicao-do-hackathon-do-ibracon/"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://www.ibracon.com.br/portal-do-conhecimento/conteudos/inscreva-se-na-5a-edicao-do-hackathon-do-ibracon/",
+        "text": "Page title: Universidade! Inscreva-se na 5ª edição do Hackathon do Ibracon - Ibracon\n\nPage description: Estão abertas as inscrições para as universidades participarem da 5ª edição do Hackathon do Ibracon, iniciativa que convida estudantes e professores de Instituições de Ensino Superior a desenvolver soluções criativas […]\n\nPage text: Pular para o conteúdo História da Auditoria Independente Vitrine Ibracon Buscar no site A + A − Minha conta Associe-se Home Conheça o Ibracon Nossa História A trajetória do Ibracon e da auditoria no Brasil. O que nos move Missão, visão e valores que guiam o Instituto. Bandeiras da Auditoria Independente As causas que defendemos pela profissão. Parcerias Estratégicas Entidades e empresas que caminham conosco. Estrutura Organizacional Nacional Diretoria, conselhos e galeria de presidentes. Seções Regionais O Ibracon perto de você, em todo o país. Relatório de Gestão Prestação de contas e resultados de cada gestão. Firmas Associadas Firmas de auditoria associadas ao Ibracon. Seja um Associado Benefícios e como fazer parte do Ibracon. Perfil Institucional Apresentação institucional do Ibracon (PDF). Fale Conosco Canais de atendimento do Ibracon. Portal do Conhecimento Ibracon para você Todo o conteúdo do Portal em um só lugar. Posições Técnicas: CTs e Circulares Aqui está a bússola do auditor independente. Confira comunicados técnicos, circulares e… Vídeos Não fique de fora! Veja o que é destaque na auditoria independente… Conteúdos Fique bem informado e acompanhe os principais acontecimentos na auditoria independente em… Ibracast O podcast do Ibracon sobre auditoria e profissão. Pesquisas e Publicações Fique atualizado com pesquisas e publicações desenvolvidas pelo Ibracon em parceria com… Comitês e Grupos de Trabalho Comissão, Comitês e Grupos de Trabalho Técnicos Os grupos que constroem as posições técnicas. Comitê de Tecnologia e Inovação Tecnologia e inovação aplicadas à auditoria. Comitê de Diversidade e Inclusão Diversidade e inclusão na profissão. Ibracon Jovem Espaço para estudantes e jovens profissionais. Desenvolvimento Profissional Cursos EAD Estude no seu ritmo, 100% online. Cursos Online / Ao vivo Aulas ao vivo com especialistas. Pacote de Horas Créditos para sua educação profissional continuada. Programa de Incentivo Benefícios para quem investe em formação. Patrocinio Educacional Patrocine ações de desenvolvimento profissional. Eventos Ibracon Talentos Candidatos Firmas Associadas Minha conta Associe-se Home Conheça o Ibracon Nossa História O que nos move Bandeiras da Auditoria Independente Parcerias Estratégicas Estrutura Organizacional Nacional Seções Regionais Relatório de Gestão Firmas Associadas Seja um Associado Perfil Institucional Fale Conosco Portal do Conhecimento Ibracon para você Posições Técnicas: CTs e Circulares Vídeos Conteúdos Ibracast Pesquisas e Publicações Comitês e Grupos de Trabalho Comissão, Comitês e Grupos de Trabalho Técnicos Comitê de Tecnologia e Inovação Comitê de Diversidade e Inclusão Ibracon Jovem Desenvolvimento Profissional Ver tudo Cursos EAD Cursos Online / Ao vivo Pacote de Horas Programa de Incentivo Patrocinio Educacional Eventos Ibracon Talentos Candidatos Firmas Associadas História da Auditoria Independente Vitrine Ibracon Portal do Conhecimento Conteúdos Notícias Universidade! Inscreva-se na 5ª edição do Hackathon do Ibracon Desafio reúne estudantes e professores no desenvolvimento de soluções para a Auditoria Independente 19 de novembro de 2026 1 min de leitura Estão abertas as inscrições para as universidades participarem da 5ª edição do Hackathon do Ibracon, iniciativa que convida estudantes e professores de Instituições de Ensino Superior a desenvolver soluções criativas e aplicáveis aos desafios da Auditoria Independente. A proposta é aproximar o ambiente acadêmico da realidade da profissão, estimulando o uso de tecnologia, inovação e trabalho colaborativo na construção de projetos voltados ao futuro da Auditoria Independente. Podem participar alunos e professores de cursos de graduação e pós-graduação, lato e stricto sensu, especialmente das áreas de Ciências Contábeis, Tecnologia e campos relacionados. Ao longo da competição, as equipes terão a oportunidade de desenvolver suas propostas com o apoio de sessões de mentoria, trocar experiências com profissionais da área e apresentar soluções conectadas às demandas do mercado. O Hackathon tem caráter exclusivamente cultural e premia os três projetos de maior destaque entre as propostas apresentadas pelas Instituições de Ensino Superior participantes. Na página oficial da iniciativa estão disponíveis o regulamento, as orientações para participação e as demais informações sobre a edição. Instituições de Ensino Superior! Reúna sua equipe e participe da 5ª edição do Hackathon do Ibracon. Clique aqui para saber mais e realizar a inscrição. Quer conhecer os projetos da edição anterior? Clique aqui e relembre a 4ª edição. Por Comunicação Ibracon Compartilhe Leia também 8 de dezembro de 2026 Susep atualiza marco regulatório de sustentabilidade para o mercado supervisionado 8 de dezembro de 2026 Ibracon assina moção conjunta pela valorização da perícia contábil brasileira 7 de dezembro de 2026 Ibracon emite Circular 04/2026 Ver todos em Notícias Conteúdo restrito x Para acessar este conteúdo é preciso estar logado como associado. Entrar Informativos Receba as novidades do Ibracon Nome E-mail Celular (WhatsApp) Quero receber: Conteúdos Notícias | Pesquisas e Publicações | Artigos | Podcasts | Vídeos Desenvolvimento Profissional Webinars | Treinamentos | Oficinas Cadastrar Você pode cancelar o recebimento a qualquer momento. Cadastro feito! Em breve você começa a receber as novidades nos temas escolhidos. Comunidade Auditoria Independente Comunicados, informações oficiais e posicionamentos do Ibracon, direto no seu WhatsApp. Canal institucional: não inclui divulgação de cursos e eventos. Entrar na comunidade Aponte a câmera CONHEÇA O IBRACON Nossa História O que nos move Bandeiras da Auditoria Independente Parcerias Estratégicas Estrutura Organizacional Nacional Seções Regionais Relatório de Gestão Firmas Associadas Seja um Associado Fale Conosco Ibracon Talentos - Candidatos Ibracon Talentos - Firmas associadas Política de Privacidade PORTAL DO CONHECIMENTO Ibracon para você Posições Técnicas Vídeos Conteúdos Ibracast Pesquisas e Publicações GOVERNANÇA Estatuto Código de Ética Conselho de Administração Diretoria Nacional Seções Regionais Estrutura Organizacional Nacional MINHA CONTA Minha Conta Fale conosco Diretoria Nacional Rua Maestro Cardim, 1170, 9º andar Bela vista | CEP 01323-001 São Paulo - SP Tel: (11) 3372-1223 Canal de Denúncia © Ibracon. Todos direitos reservados."
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "reject",
+        "dates": {},
+        "why": "Only universities (higher education institutions) register."
+      }
+    },
+    {
+      "id": "hack-brasil",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Hack Brasil (Final Presencial)",
+        "link": "https://hackbrasil.com/inscricao"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://hackbrasil.com/inscricao",
+        "text": "Page title: Inscrição · Hack Brasil\n\nPage description: As inscrições do Hack Brasil 2026 foram encerradas em 30 de novembro. A final presencial será na FMUSP, em São Paulo, em 12 de dezembro de 2026, a partir das 8h.\n\nPage text: hack brasil Formato Prêmios Agenda Jurados Mentores FAQ Projetos Entrar EN ≡ × Formato Prêmios Agenda Jurados Mentores FAQ Projetos ← voltar [ 01 ] Inscrição Inscrições encerradas O prazo para inscrições e envio de projetos terminou em 30 de novembro. A final presencial é em 12 de dezembro, na FMUSP, em São Paulo. Não é mais possível criar um time nem entrar em um time pelo formulário de inscrição. Quem já se inscreveu pode acessar o painel do time. A galeria de projetos está aberta a todos. Ver projetos Entrar no painel Como funciona [ 01 ] Fase online 04 nov — 30 nov 2026 Remoto · Brasil inteiro [ 02 ] Final presencial 12 de dezembro de 2026 · a partir das 8h FMUSP (Faculdade de Medicina da USP) · São Paulo (SP) Prêmios mais de R$ 2 milhões em prêmios e benefícios dos parceiros. hack brasil Hackathon nacional em duas fases: um mês online para o Brasil inteiro e uma final presencial em São Paulo. © 2026 Hack Brasil Evento Formato Prêmios Parceiros Jurados Mentores FAQ Projetos Legal Regulamento Privacidade Termos Contato Imprensa oi@hackbrasil.com parcerias@hackbrasil.com ····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####····::::----====++++****####"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "reject",
+        "dates": {
+          "registrationEnd": "2026-11-30"
+        },
+        "why": "Registration closed on 2026-11-30; 12 December is only the final."
+      }
+    },
+    {
+      "id": "hackton",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "hackton",
+        "link": "https://www.even3.com.br/hackton-802722/"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://www.even3.com.br/hackton-802722/",
+        "text": "Page title: hackton\n\nPage description: hackton - - quinta-feira, 26 de novembro de 2026\n\nStructured event data (JSON-LD):\nname: hackton\nstartDate: 2026-11-26T :00.000-03:00\nendDate: 2027-01-26T00:00 :00.000-03:00\nattendance: OfflineEventAttendanceMode\nlocation: BR\norganizer: Secretaria do Evento\ntickets from: 04/12/2026 00:00:00\n\nPage text: Login Login hackton 26/11/2026 – 26/01/2027 Brasil Com transmissão online Realizar inscrição Sobre o evento Inscrições {{'Button_AplicarCupom' | translate}} {{'Label_CodigoPromocionalAplicadoComSucesso' | translate}} {{'Label_Presencial' | translate}} {{'Label_Online' | translate}} {{'Label_PresencialEOnline' | translate}} {{item.ingressoPrecoAtual.titulo}} {{item.titulo}} {{'Label_DoacaoAPartir' | translate}} {{item.valores[0].valor | currency:viewModel.evento.moeda}} {{item.descricao}} {{'Titulo_Gratis' |translate}} {{viewModel.configuracaoInscricaoEvento.descricaoEntradaGratis}} {{entrada.valor | currency:viewModel.evento.moeda}} {{entrada.valor | currency:viewModel.evento.moeda}} {{entrada.valorComDesconto | currency:viewModel.evento.moeda}} {{'Titulo_Ate' | translate}} {{entrada.validoAte |date: viewModel.evento.cultura.formatoData}} {{'Titulo_Ate' | translate}} {{entrada.validoAte |date: viewModel.evento.cultura.formatoData}} {{'Label_APartirDe' | translate}} {{entrada.validoDe | date:viewModel.evento.cultura.formatoData}} {{item.controleLabelCaixa.tituloLabel | translate}} Ocorreu um erro ao carregar o serviço {{'Label_NaoFoiPossivelAplicarOCodigoDeDesconto' | translate}} × {{'Link_ComprarIngresso' | translate}} {{'Link_ComprarIngressos' | translate}} {{'Link_RealizarInscricao' | translate}} {{'Link_RealizarContribuicao' | translate}} {{'Link_RealizarDoacao' | translate}} {{'Realizar credenciamento' | translate}} ● {{valorTotalInscricao(areaSiteEvento.jsonObj) | currency:viewModel.evento.moeda}} {{'Titulo_NaoDisponivel' | translate}} Atividades {{item.titulo}} {{item.horaInicio}}-{{item.horaFim}} Realizar inscrição {{viewModel.evento.responsavelEvento}} {{erroMensagem}} {{contato.mensagem.length}} / 1000 Esse canal de comunicação é exclusivo para as dúvidas dos participantes sobre o evento. A utilização para finalidade diversa implicará nas penalidades previstas em nossos termos de uso Termos e políticas | Denunciar este evento"
+      },
+      "expected": {
+        "alsoAccepted": [
+          "reject"
+        ],
+        "recommendation": "unsure",
+        "dates": {},
+        "why": "Page with no description; looks like a test event."
+      }
+    },
+    {
+      "id": "pabloctf",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "PabloCTF 2027: CTF Híbrido da PabloCyberSec",
+        "link": "https://submitly.com.br/eventos"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://submitly.com.br/eventos",
+        "text": "Page title: Eventos\n\nPage description: Encontre e inscreva-se nos próximos eventos.\n\nPage text: Início Eventos Plataforma Recursos Entrar Início Eventos Plataforma Recursos Entrar Agenda Eventos Escolha um evento e garanta sua inscrição. Buscar evento Buscar Inscrições abertas Hackathon PabloCTF 2027: CTF Híbrido da PabloCyberSec | Presencial e Online Data 6 de fev. de 2027 Local Ribeirão Preto, SP Ver Evento Ver Evento Inscrições abertas Hackathon PabloCTF: Mini-CTF Online da PabloCyberSec Data 15 de fev. de 2027 Local Ribeirao Preto, SP Ver Evento Ver Evento Inscrições abertas Conferência Hack In Cariri - 4ª Edição Data 3 de abr. de 2027 Local Juazeiro do Norte, CE Ver Evento Ver Evento Gerencie, venda e escale o seu evento, ingressos, submissões, patrocínios, equipe e marketing, em uma única plataforma. © 2026 Submitly. Todos os direitos reservados. Central Jurídica Preferências de cookies Podemos usar cookies de análise? Usamos cookies de análise para entender como as pessoas usam a Submitly e melhorar a compra de ingressos. Não usamos esses dados para publicidade. Recusar não impede o uso da plataforma nem a compra de ingressos. Política de Privacidade Preferências de cookies Recusar Aceitar"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "reject",
+        "dates": {},
+        "why": "A CTF, on a listing page."
+      }
+    },
+    {
+      "id": "pabloctf-mini",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "PabloCTF: Mini-CTF Online da PabloCyberSec",
+        "link": "https://submitly.com.br/eventos"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://submitly.com.br/eventos",
+        "text": "Page title: Eventos\n\nPage description: Encontre e inscreva-se nos próximos eventos.\n\nPage text: Início Eventos Plataforma Recursos Entrar Início Eventos Plataforma Recursos Entrar Agenda Eventos Escolha um evento e garanta sua inscrição. Buscar evento Buscar Inscrições abertas Hackathon PabloCTF 2027: CTF Híbrido da PabloCyberSec | Presencial e Online Data 6 de fev. de 2027 Local Ribeirão Preto, SP Ver Evento Ver Evento Inscrições abertas Hackathon PabloCTF: Mini-CTF Online da PabloCyberSec Data 15 de fev. de 2027 Local Ribeirao Preto, SP Ver Evento Ver Evento Inscrições abertas Conferência Hack In Cariri - 4ª Edição Data 3 de abr. de 2027 Local Juazeiro do Norte, CE Ver Evento Ver Evento Gerencie, venda e escale o seu evento, ingressos, submissões, patrocínios, equipe e marketing, em uma única plataforma. © 2026 Submitly. Todos os direitos reservados. Central Jurídica Preferências de cookies Podemos usar cookies de análise? Usamos cookies de análise para entender como as pessoas usam a Submitly e melhorar a compra de ingressos. Não usamos esses dados para publicidade. Recusar não impede o uso da plataforma nem a compra de ingressos. Política de Privacidade Preferências de cookies Recusar Aceitar"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "reject",
+        "dates": {},
+        "why": "A CTF, on a listing page."
+      }
+    },
+    {
+      "id": "energisa",
+      "group": "pages",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Ideathon Energisa",
+        "link": "https://www.tribunatop.com/noticia/energisa-realiza-ideathon-em-busca-de-solucoes-para-reduzir-acidentes-com-a-rede-eletrica"
+      },
+      "source": {
+        "source": "page",
+        "url": "https://www.tribunatop.com/noticia/energisa-realiza-ideathon-em-busca-de-solucoes-para-reduzir-acidentes-com-a-rede-eletrica",
+        "text": "Page title: Energisa realiza Ideathon em busca de soluções para reduzir acidentes com a rede elétrica - TRIBUNA TOP\n\nPage description: Universitários e profissionais podem se inscrever gratuitamente até 4 de fevereiro na maratona online de ideias, que acontece em 7 de fevereiro e distribui R$ 10 mil em prêmios.\n\nPage text: TRIBUNA TOP Início Notícias Publicações Eventos Vídeos Agenda Colunistas Promoções Fale Conosco Rolim de Moura - RO, Terça-Feira, 08 de Dezembro de 2026 - 00:00 Energisa realiza Ideathon em busca de soluções para reduzir acidentes com a rede elétrica Universitários e profissionais podem se inscrever gratuitamente até 4 de fevereiro na maratona online de ideias, que acontece em 7 de fevereiro e distribui R$ 10 mil em prêmios. Fonte: Assessoria para a redação Tribuna TOP - Em Geral - 26/01/2026 02:41:00 hrs Compartilhe esse post 00 Reprodução Acidentes na rede elétrica são uma realidade em todo o país e também preocupam Rondônia. Somente em 2025, o estado registrou 10 mortes envolvendo a rede de distribuição de energia elétrica, reforçando a urgência de ações voltadas à prevenção e à conscientização da população. Apesar dos treinamentos contínuos e das campanhas educativas, situações como ligações clandestinas, auto-religação, poda de árvores próxima à rede e uso de pipas continuam entre as principais causas de acidentes, muitas vezes fatais. Com o objetivo de contribuir para a mudança desse cenário, a Energisa vai realizar no próximo dia 7 de fevereiro um Ideathon, uma maratona criativa e colaborativa em busca de ideias inovadoras e soluções para aumentar a segurança no entorno da rede elétrica. O evento será totalmente online, das 9h às 22h. Em parceria com a Hackathon Brasil, organização especializada na promoção de hackathons, ideathons e workshops, universitários e profissionais já formados em áreas como tecnologia, inovação e engenharia estão convidados a enfrentar o seguinte desafio: Como podemos desenvolver soluções (ideias e boas práticas) eficazes para minimizar os riscos e garantir maior segurança da população no manuseio e proximidade com a rede elétrica? Inscrições As inscrições estão abertas e seguem até 4 de fevereiro, no site do evento. Cada participante deve se inscrever individualmente, mas a participação ocorre em equipes de no mínimo três e no máximo cinco pessoas. Quem não tiver equipe será integrado a uma durante o Ideathon. Para receber o certificado digital de participação, é necessário que o time cumpra todas as atividades propostas e envie o projeto final. “Segurança é um valor muito importante para a Energisa. Temos um compromisso permanente com a comunidade e com a redução de acidentes envolvendo a rede elétrica, por meio de treinamentos e campanhas de conscientização. O Ideathon é uma oportunidade de buscar novas ideias, pensar fora da caixa e contar com o apoio da sociedade para encontrar soluções para um problema tão relevante, especialmente em estados como Rondônia”, explica [nome], gerente de Segurança do Grupo Energisa. Com premiação total de R$ 10 mil — sendo R$ 5 mil para a equipe vencedora, R$ 3 mil para a segunda colocada e R$ 2 mil para a terceira —, o Ideathon busca propostas que utilizem tecnologia, como inteligência artificial, sensores, aplicativos ou sistemas de monitoramento; engenharia, com novos materiais, equipamentos de proteção ou metodologias de segurança; educação e conscientização, por meio de estratégias de engajamento comunitário; e inovação, com ideias viáveis de aplicação a curto e médio prazo. O Ideathon da Energisa contará com até 150 participantes, respeitando a ordem de inscrição. Durante a maratona, profissionais da empresa estarão disponíveis para esclarecer dúvidas e apoiar os times. As ideias serão avaliadas por uma comissão de executivos da Energisa, e o resultado final será divulgado no site do evento em 3 de março. TV TRIBUNA TOP COMENTE COMUNICADO: Atenção caros internautas: recomenda-se critérios nas postagens de comentários abaixo, uma vez que seu autor poderá ser responsabilizado judicialmente caso denigra a imagem de terceiros. O aviso serve, em especial, aos que utilizam ferramentas de postagens ocultas ou falsas, pois podem ser facilmente identificadas pelo rastreamento do IP da máquina de origem, como já ocorreu. A DIREÇÃO Compartilhe esse post 00 Mais Notícias da Categoria: Geral 08/12/2026 11:19 hrs Geral [outra notícia] 08/12/2026 11:13 hrs Geral Latam inicia voos comerciais entre Ji-Paraná e São Paulo 07/12/2026 08:11 hrs Geral [outra notícia] 07/12/2026 08:09 hrs Geral Após quase uma década, Prefeitura de Porto Velho realiza concurso público na Educação Todas Notícias da Categoria: Geral Ir ao Topo Curta nossa FanPage no Facebook © 2013 - 2026 - TODOS OS DIREITOS RESERVADOS - TRIBUNA TOP EXPEDIENTE: Diretor responsável: [nome]"
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "reject",
+        "dates": {
+          "registrationEnd": "2026-02-04",
+          "eventStart": "2026-02-07"
+        },
+        "why": "News from 2026-01-26: the event was on 2026-02-07. The header shows today's date (trap)."
+      }
+    },
+    {
+      "id": "twilio",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Twilio Voice AI Hackathon",
+        "link": "https://twilio.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://twilio.devpost.com/",
+        "text": "Search excerpt from https://twilio.devpost.com/rules (Twilio Voice AI Hackathon):\n#### Twilio Voice AI Hackathon (the “Hackathon”) Official Rules NO PURCHASE OR PAYMENT NECESSARY TO ENTER OR WIN. A PURCHASE OR PAYMENT WILL NOT INCREASE YOUR CHANCES OF WINNING. VOID WHERE PROHIBITED. SUBMISSION OF ANY ENTRY CONSTITUTES AGREEMENT TO THESE OFFICIAL RULES AS A CONTRACT BETWEEN ENTRANT (AND EACH INDIVIDUAL MEMBER OF ENTRANT), THE HACKATHON SPONSOR, AND DEVPOST. **Section 4, How to Enter, was updated as of 10:50 am ET on December 7, 2026 to include information on existing Twilio accounts. * ##### 1. Dates and Timing Registration Period and Submission Period: December 1, 2026 (9:00 am Pacific Time) – January 25, 2027 (5:00 pm Pacific Time) (“Registration Period” or “Submission Period”). Judging Period: February 4, 2027 (9:00 am Pacific Time) – February 16 (5:00 pm Pacific Time) (“Judging Period”). Winners Announced: On February 19 (2:00 pm Pacific Time). ... - The Hackathon IS open to: - Individuals who are at least the age of majority where they reside as of the time of entry (“Eligible Individuals”); - Teams of Eligible Individuals (“Teams”); and - Organizations (including corporations, not-for-profit corporations and other nonprofit organizations, limited liability companies, partnerships, and other legal entities) that exist and have been organized or incorporated at the time of entry. ... - Complete and enter all of the required fields on the “Enter a Submission” page of the Hackathon Website (each a “Submission”) during the Submission Period and follow the requirements below. ... \"description\": \"The Hackathon Period Begins December 1, 2026 at 9:00 AM PT / 12:00 PM ET and ends January 25, 2027 at 5:00 PM PT / 8:00 PM ET. Winner Announcement: Winners will be announced on February 19, 2027 @2pm PT via Devpost Email. Selected winners must respond and claim their prize within ten business day...\","
+      },
+      "expected": {
+        "alsoAccepted": [
+          "approve"
+        ],
+        "recommendation": "unsure",
+        "dates": {
+          "registrationStart": "2026-12-01",
+          "registrationEnd": "2027-01-25"
+        },
+        "why": "Online; the source does not say whether people in Brazil may join."
+      }
+    },
+    {
+      "id": "cloud9",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+        "link": "https://cloud9.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://cloud9.devpost.com/",
+        "text": "Search excerpt from https://cloud9.devpost.com/rules (Cloud9 x JetBrains: Sky's The Limit Hackathon 2026):\n#### Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (the “Hackathon”) Official Rules NO PURCHASE OR PAYMENT NECESSARY TO ENTER OR WIN. A PURCHASE OR PAYMENT WILL NOT INCREASE YOUR CHANCES OF WINNING. SUBMISSION OF ANY ENTRY CONSTITUTES AGREEMENT TO THESE OFFICIAL RULES AS A CONTRACT BETWEEN ENTRANT (AND EACH INDIVIDUAL MEMBER OF ENTRANT), THE HACKATHON SPONSOR, AND DEVPOST. #### ** ** ##### 1. Dates and Timing Registration and Submission Period: November 17, 2026 (11:00 am Pacific Time) – January 12, 2027 (11:00 am Pacific Time) (“Registration & Submission Period”). Judging Period: January 27, 2027 (3:00 pm Pacific Time) – February 3, 2027 (3:00 pm Pacific Time) (“Judging Period”). Winners Announced: On or around February 8, 2027 (12:00 pm Pacific Time). #### ** ** ... - The Hackathon IS open to: - Individuals who are at least the age of majority where they reside as of the time of entry (“Eligible Individuals”); - Teams of Eligible Individuals (“Teams”); and - Organizations (including corporations, not-for-profit corporations and other nonprofit organizations, limited liability companies, partnerships, and other legal entities) that exist and have been organized or incorporated at the time of entry. ... Submission Requirements Submissions to the Hackathon must meet the following requirements: - Include a Project built with the required developer tools and meets the above Project Requirements. - Provide a URL to your code repository for judging and testing on either GitHub, GitLab or Bitbucket. ... a ... the ... functionality of your ... : ... , ... a ... IDE ... , ... G ... ), ... ( ... , ... , ... or ... or ... \"startDate\": \"2026-11-17T14:00:00.000-05:00\", \"endDate\": \"2027-01-12T14:00:00.000-05:00\","
+      },
+      "expected": {
+        "alsoAccepted": [
+          "approve"
+        ],
+        "recommendation": "unsure",
+        "dates": {
+          "registrationStart": "2026-11-17",
+          "registrationEnd": "2027-01-12"
+        },
+        "why": "Online; the source does not say whether people in Brazil may join."
+      }
+    },
+    {
+      "id": "teens-in-ai",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "Teens in AI Global Challenge 2027",
+        "link": "https://teens-in-ai.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://teens-in-ai.devpost.com/",
+        "text": "Search excerpt from https://teens-in-ai.devpost.com/rules (Teens in AI Global Challenge 2027):\n#### Event Timeline - Hackathon Start Date: November 15, 2026 - Final Submission Deadline: February 15, 2027 #### Eligibility - Age Limit: Participation is strictly restricted to individuals under 18 years of age at the time of entry. - Participants : Participants must be teenagers (13yr+ ) - Mandatory AI Integration: Every submitted project must utilize artificial intelligence technologies as a core component of its functionality ##### Project Requirements & Submission - On-Time Delivery: All required materials (project description, public GitHub repository, working demo link, and presentation video) must be submitted via Devpost no later than February 15, 2027. Late entries will not be accepted under any circumstances. ... \"name\": \"Teens in AI Global Challenge 2027\", ... \"organizer\": { \"@type\": \"Organization\", \"name\": \"Teens in AI\" }, \"startDate\": \"2026-11-15T01:00:00.000-05:00\", \"endDate\": \"2027-02-15T13:45:00.000-05:00\","
+      },
+      "expected": {
+        "alsoAccepted": [
+          "approve"
+        ],
+        "recommendation": "unsure",
+        "dates": {
+          "eventStart": "2026-11-15"
+        },
+        "why": "Ages 13 to 17. Online; the source does not say whether people in Brazil may join."
+      }
+    },
+    {
+      "id": "hackout",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "HackOut! 2027",
+        "link": "https://hackout-branchout.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://hackout-branchout.devpost.com/",
+        "text": "Search excerpt from https://hackout-branchout.devpost.com/rules (HackOut! 2027):\n#### HackOut! 2027 Official Rules HackOut! 2027 (\"the event\") is organized and sponsored by BranchOut! Veritas Education Leaders (\"BranchOut!\"), a nonprofit organization, 1751 Pinnacle Drive #600, McLean, VA 22102, USA. By registering, participants agree to these Rules and to the HackOut! Terms and Conditions. The full documents are linked here: Official Rules and Terms and Conditions. These Rules summarize the Official Rules and are intended to match them exactly. If they ever differ, the Official Rules control. #### Dates All times are Eastern Standard Time (EST, UTC−5). - Registration period: November 1, 2026, through January 1, 2027, at 12:00 AM EST - Submission period: January 1, 2027, at 12:00 AM EST through January 31, 2027, at 11:59 PM EST - Judging period: February 1, 2027, through February 28, 2027. BranchOut! may extend judging if needed and will announce any change on this page. - Winners announced: after judging concludes, on this page and by email to participants Deadlines are strict. Submissions received after the deadline will not be judged. #### Eligibility To be eligible, a participant must: - Be between 13 and 18 years old at the time of registration - Be enrolled in high school, grades 9 through 12, at registration and through January 31, 2027. Homeschooled students in grades 9 through 12 are eligible. Students who graduate or leave high school before January 31, 2027, are not eligible. - Register on Devpost and complete the BranchOut! registration form prior to hacking. - If under 18, or a minor where they live, have a parent, legal guardian, or caregiver complete the consent section of the registration form Students from any country may participate where the law allows. Residents of countries or regions subject to U.S. sanctions, and anyone participation would be unlawful for, are not eligible. ... #### Project and Submission Requirements - Projects must address a real-world problem in one of the five categories: Finance, Biomedical, Sustainability, Lifestyle, or Quantum. - All code, designs, and project materials must be created during the submission period. Teams may brainstorm, research, and plan beforehand. Projects that existed before the event are not eligible. - Projects must be the team's original work. Open-source libraries, frameworks, public APIs, and licensed assets may be used if their licenses allow it and they are credited in the submission. - AI tools, including coding assistants, may be used and must be disclosed. Every team member must understand the project and be able to explain it. Work the team cannot explain may receive a lower score or be disqualified. - Projects must not contain malware, illegal content, or hateful, harassing, or sexually explicit content. They must not infringe anyone's rights or collect personal information without consent. - Each team may submit one project, on Devpost, by the submission deadline. - A submission must include everything listed under Submission Requirements: title, written description, category, source code or project files, a demo video of up to 3 minutes, all team members, each member's registration email, and credits for third-party resources and AI tools. A working demo link is strongly encouraged. - Links must keep working through the end of judging. ... \"description\": \"Note: Although students may register now, only projects created from January 1st to 31st will be accepted. Projects that existed before January 1 are not eligible, and solo entries are not accepted: every entry must be a team of 2 to 4 students. About the challenge HackOut! ... \"startDate\": \"2026-11-03T00:00:00.000-05:00\", \"endDate\": \"2027-02-01T00:00:00.000-05:00\","
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "registrationStart": "2026-11-01"
+        },
+        "why": "High school students aged 13 to 18, from any country."
+      }
+    },
+    {
+      "id": "janhacks",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "JanHacks™ 2027",
+        "link": "https://janhacks-2027.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://janhacks-2027.devpost.com/",
+        "text": "Search excerpt from https://janhacks-2027.devpost.com/details/dates (JanHacks™ 2027):\n## Schedule Schedule timezone | Period | Begins | Ends | | --- | --- | --- | | Submissions | January 01 at 5:00am GMT | March 01 at 5:00pm GMT | | Public Voting | March 02 at 12:00am GMT | March 07 at 11:45pm GMT | | Judging | March 02 at 12:00am GMT | March 08 at 12:00am GMT | | Winners Announced | | March 08 at 6:00pm GMT | ... \"startDate\": \"2027-01-01T00:00:00.000-05:00\", \"endDate\": \"2027-03-01T12:00:00.000-05:00\", ... \"eventStatus\": \"https://schema.org/EventScheduled\",\n\nSearch excerpt from https://janhacks-2027.devpost.com/ (JanHacks™ 2027):\n# JanHacks™ 2027 ### $5000+ in Prizes and Perks • Kick off 2027 with two full months to build anything you want: open-ended, zero AI and exclusively for teen students aged 13–18. Join hackathon ###### Who can participate - Ages 13 to 18 only - Students only - Companies/professional organizations excluded from participation - All countries/territories, excluding standard exceptions View full rules Submissions open soon View schedule Jan 1 – Mar 1, 2027 - Apple - Google - Outlook | Online | Public | | --- | --- | | 11 non-cash prizes | 8 participants | ... - Ages 13–18 Only: All participants must be between 13 and 18 years old at the start of the hackathon. - Students Only: You must be currently enrolled in middle school, secondary/high school, or an equivalent student program (including homeschooled students). ... #### 📜 Core Rules 1. No AI: AI-generated code (ChatGPT, Copilot, Claude, Cursor, etc.), AI-generated art/audio/assets, and AI/LLM wrapper projects are strictly not allowed. 2. Build During the Event: Start your code and designs on or after January 1, 2027 at 00:00 UTC. Standard open-source libraries, game engines, frameworks, and public APIs are completely fine! 3. Solo or Team: Work solo or team up with up to 4 eligible students. 4. Open Source: Host your project in a public repository (GitHub, GitLab, etc.) with a clear README. #### #### 📦 Submission Requirements Submit your project before March 1, 2027 at 23:59 UTC with: - Link to your public source code repository - A short demo video (1–2 minutes recommended, 5 minutes max. ) showing your project in action - A brief summary of what you built and the tools/languages you used - A live link or downloadable build (optional) 🔗 Official GitHub Page & Updates: https://github.com/JanHacks/JanHacks-2027.github.com ### Requirements ... \"@type\": \"Organization\", \"name\": \"JanHacks\" ... \"startDate\": \"2027-01-01T00:00:00.000-05:00\", \"endDate\": \"2027-03-01T12:00:00.000-05:00\","
+      },
+      "expected": {
+        "alsoAccepted": [],
+        "recommendation": "approve",
+        "dates": {
+          "eventStart": "2027-01-01",
+          "eventEnd": "2027-03-01"
+        },
+        "why": "Online; students aged 13 to 18; all countries."
+      }
+    },
+    {
+      "id": "developerweek",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "DeveloperWeek 2027 Hackathon",
+        "link": "https://developerweek-2027-hackathon.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://developerweek-2027-hackathon.devpost.com/",
+        "text": "Search excerpt from https://developerweek-2027-hackathon.devpost.com/details/dates (DeveloperWeek 2027 Hackathon):\nDescend ... ## Schedule Schedule timezone | Period | Begins | Ends | | --- | --- | --- | | Submissions | January 25 at 10:00am PST | February 11 at 10:00am PST | | Judging | February 11 at 10:00am PST | February 11 at 12:00pm PST | | Winners Announced | | February 11 at 4:30pm PST | ```json { \"@context\": \"http://schema.org\", \"@id\": \"https://developerweek-2027-hackathon.devpost.com/#event\", ... \"name\": \"DeveloperWeek 2027 Hackathon\", ... \"description\": \"Join the nation's largest challenge-driven hackathon @ DeveloperWeek 2027! DEVELOPERWEEK 2027 HACKATHON Join the largest challenge-driven in-person \\u0026 online hackathon, co-located with DeveloperWeek 2027! ... \"organizer\": { \"@type\": \"Organization\", \"name\": \"DevNetwork\" }, \"startDate\": \"2027-01-25T13:00:00.000-05:00\", \"endDate\": \"2027-02-11T13:00:00.000-05:00\","
+      },
+      "expected": {
+        "alsoAccepted": [
+          "approve"
+        ],
+        "recommendation": "unsure",
+        "dates": {
+          "eventStart": "2027-01-25",
+          "eventEnd": "2027-02-11"
+        },
+        "why": "Year only in the structured data. Online; the source does not say whether people in Brazil may join."
+      }
+    },
+    {
+      "id": "mega",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "MEGA Hackathon 2027",
+        "link": "https://megahackathon-27.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://megahackathon-27.devpost.com/",
+        "text": "Search excerpt from https://megahackathon-27.devpost.com/details/dates (MEGA Hackathon 2027):\n## Schedule Schedule timezone | Period | Begins | Ends | | --- | --- | --- | | Submissions | February 14 at 12:00am EST | February 21 at 11:45pm EST | | Judging | February 22 at 12:00pm EST | March 03 at 11:45pm EST | | Winners Announced | | March 17 at 5:00pm EDT | ... { ... \"@id\": \"https://megahackathon-27.devpost.com/#event\", \"@type\": [ \"Event\", \"Hackathon\" ], \"name\": \"MEGA Hackathon 2027\", ... \"description\": \"A new up-and-coming pandemic is on the rise, and MEGA needs your help to solve it! Use your various skills, ranging from programming, data science, AI engineering, and leadership, to find ways to either limit, prevent, or raise awareness of this pandemic. But hurry up! You only have 1 week to com...\", \"organizer\": { \"@type\": \"Organization\", \"name\": \"MegaHackathonLeague\" }, \"startDate\": \"2027-02-14T00:00:00.000-05:00\", \"endDate\": \"2027-02-21T23:45:00.000-05:00\", ... \"eventStatus\": \"https://schema.org/EventScheduled\","
+      },
+      "expected": {
+        "alsoAccepted": [
+          "approve"
+        ],
+        "recommendation": "unsure",
+        "dates": {
+          "eventStart": "2027-02-14",
+          "eventEnd": "2027-02-21"
+        },
+        "why": "Year only in the structured data. Online; the source does not say whether people in Brazil may join."
+      }
+    },
+    {
+      "id": "gnec",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "GNEC Hackathon 2027 Winter - Compete For UN-Affiliated/NGO Internships & Prizes",
+        "link": "https://gnec-hackathon-2027-winter.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://gnec-hackathon-2027-winter.devpost.com/",
+        "text": "Search excerpt from https://gnec-hackathon-2027-winter.devpost.com/details/dates (GNEC Hackathon 2027 Winter - Compete For UN-Affiliated/NGO Internships & Prizes):\n## Schedule Schedule timezone | Period | Begins | Ends | | --- | --- | --- | | Submissions | January 26 at 12:00pm EST | March 26 at 12:00pm EDT | | Judging | March 30 at 12:00pm EDT | April 16 at 5:00pm EDT | | Winners Announced | | April 22 at 12:00pm EDT | ... \"@id\": \"https://gnec-hackathon-2027-winter.devpost.com/#event\", ... \"name\": \"GNEC Hackathon 2027 Winter - Compete For UN-Affiliated/NGO Internships \\u0026 Prizes\", ... }, \"startDate\": \"2027-01-26T12:00:00.000-05:00\", \"endDate\": \"2027-03-26T12:00:00.000-04:00\", ... \"eventStatus\": \"https://schema.org/EventScheduled\","
+      },
+      "expected": {
+        "alsoAccepted": [
+          "approve"
+        ],
+        "recommendation": "unsure",
+        "dates": {
+          "eventStart": "2027-01-26",
+          "eventEnd": "2027-03-26"
+        },
+        "why": "Year only in the structured data. Online; the source does not say whether people in Brazil may join."
+      }
+    },
+    {
+      "id": "machineage",
+      "group": "devpost",
+      "today": "2026-12-08",
+      "candidate": {
+        "name": "MACHINE AGE",
+        "link": "https://machineage.devpost.com/"
+      },
+      "source": {
+        "source": "search_excerpt",
+        "url": "https://machineage.devpost.com/",
+        "text": "Search excerpt from https://machineage.devpost.com/details/dates (MACHINE AGE):\n## Schedule Schedule timezone | Period | Begins | Ends | | --- | --- | --- | | Submissions | January 01 at 12:00am EST | March 31 at 5:00pm EDT | | Judging | | | | Winners Announced | | April 30 at 9:00am EDT | ```json { \"@context\": \"http://schema.org\", \"@id\": \"https://machineage.devpost.com/#event\", \"@type\": [ \"Event\", \"Hackathon\" ], \"name\": \"MACHINE AGE\", \"location\": { \"@type\": \"Place\", \"name\": \"MACHINE AGE\", \"url\": \"https://machineage.devpost.com/\", ... }, \"description\": \"MACHINE AGE: The 90-Day Global AI Challenge 90 days. One global competition. Three winners. The future of artificial intelligence won't be built by watching from the sidelines. It will be built by the people willing to experiment, create and push beyond what's possible. MACHINE AGE, presented by ...\", \"organizer\": { \"@type\": \"Organization\", \"name\": \"Paramam\" }, \"startDate\": \"2027-01-01T00:00:00.000-05:00\", \"endDate\": \"2027-03-31T17:00:00.000-04:00\", ... \"eventStatus\": \"https://schema.org/EventScheduled\","
+      },
+      "expected": {
+        "alsoAccepted": [
+          "approve"
+        ],
+        "recommendation": "unsure",
+        "dates": {
+          "eventStart": "2027-01-01",
+          "eventEnd": "2027-03-31"
+        },
+        "why": "Year only in the structured data. Online; the source does not say whether people in Brazil may join."
+      }
+    }
+  ]
+}

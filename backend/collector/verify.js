@@ -69,7 +69,7 @@ format: "online", "in_person" or "hybrid". state: the Brazilian state abbreviati
 eligibility: who may take part when there is a restriction (age, students only, invited teams...), in Brazilian Portuguese; leave it out if anyone can join.
 
 recommendation:
-- "approve": the source describes this specific event; people build a project in it (hackathon, ideathon, buildathon, datathon, game jam); a person or team can register directly; registration has not closed before today; and it happens in Brazil, or online with people from Brazil allowed.
+- "approve": the source describes this specific event; people build a project or prototype in it (hackathon, ideathon, buildathon, datathon, game jam, or an open innovation challenge that takes solutions from people or teams); a person or team can register directly, now or when registration opens; registration has not closed before today; and it happens in Brazil, or online with people from Brazil allowed.
 - "reject": it is another kind of event (CTF, course, talk, fair...); it is over or registration has closed; only institutions can register; or the source is about a different event.
 - "unsure": the source does not say enough to decide.
 reason: one or two sentences in Brazilian Portuguese explaining the recommendation to the site admin.
@@ -189,7 +189,8 @@ function checkAnswer(answer, sourceText) {
 }
 
 // Verifies one candidate. `source` comes from page.readSource. Returns
-// { review, confirmedValues, sameEvent, costUsd }; `review` matches the Hackathon review field.
+// { review, confirmedValues, sameEvent, aiRecommendation, costUsd }; `review` matches the
+// Hackathon review field.
 async function verifyEvent({ candidate, source, today, possibleDuplicate = null }, { chat: chatFn = chat, model = VERIFY_MODEL } = {}) {
   const reviewedAt = new Date();
   const unsure = (reason, result = {}) => ({
@@ -198,6 +199,7 @@ async function verifyEvent({ candidate, source, today, possibleDuplicate = null 
     },
     confirmedValues: {},
     sameEvent: null,
+    aiRecommendation: null,
     costUsd: result.costUsd ?? 0,
   });
 
@@ -233,6 +235,8 @@ async function verifyEvent({ candidate, source, today, possibleDuplicate = null 
     },
     confirmedValues,
     sameEvent: possibleDuplicate ? (SAME_EVENT[answer.sameEvent] ?? null) : null,
+    // What the AI said before the code checked its quotes (the evals compare both).
+    aiRecommendation: answer.recommendation,
     costUsd: result.costUsd,
   };
 }

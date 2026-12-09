@@ -120,6 +120,15 @@ test("verifyEvent builds the review and neutralizes fake <source> tags in the pa
   assert.equal(result.review.model, "anthropic/claude-haiku-5.5");
   assert.equal(result.costUsd, 0.0009);
   assert.equal(result.sameEvent, null);
+  assert.equal(result.aiRecommendation, "approve");
+});
+
+test("verifyEvent reports the AI's own recommendation when the code changes it", async () => {
+  const unconfirmed = answer({ registrationEnd: field("2027-01-10", "inscrições até 10/01/2027") });
+  const fakeChat = async () => ({ content: JSON.stringify(unconfirmed), costUsd: 0 });
+  const result = await verifyEvent({ candidate, source: pageSource, today: "2026-12-08" }, { chat: fakeChat });
+  assert.equal(result.review.recommendation, "unsure");
+  assert.equal(result.aiRecommendation, "approve");
 });
 
 test("verifyEvent passes sameEvent only when a possible duplicate was given", async () => {
