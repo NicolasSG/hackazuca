@@ -1,8 +1,19 @@
 # Decisions and status
 
-Short log so any session can pick up where the last one stopped. Full plan: first delivery = collector up to the database.
+Short log so any session can pick up where the last one stopped. First delivery: the collector, up to the database (done). Second delivery: the API, checked against the TripleTen rubric in `docs/rubric.md`.
 
-## Status
+## Status: second delivery (API)
+
+| Step | State |
+|---|---|
+| 1. Rubric baseline (`_id` lint exception, no `eslint-disable` comments, rubric checklist) | in review |
+| 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts) | next |
+| 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | |
+| 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | |
+| 5. Hackathons (public list of approved events, admin routes to review the pending ones) | |
+| 6. Rubric review (a subagent checks every item of `docs/rubric.md`) | |
+
+## Status: first delivery (collector)
 
 | Step | State |
 |---|---|
@@ -82,6 +93,15 @@ Short log so any session can pick up where the last one stopped. Full plan: firs
 - **`/run-evals` defaults to Haiku only** (about US$ 0.02) and compares with the previous run through `npm run eval:compare`, a free script, so the comparison is the same every time.
 - **MongoDB MCP server is read-only and pinned** (`mongodb-mcp-server@3.4.0`, `--readOnly`, telemetry off, local database only). It runs through `cmd /c npx` because this is native Windows. Claude Code asks for approval the first time it loads.
 - **The first MCP start can time out** (30 s) while `npx` downloads the package. Once it is cached, reconnecting with `/mcp` works.
+
+## API (second delivery)
+
+- **Back end first, following the rubric, not the brief:** the TripleTen brief starts with the front end; the tutors agreed that this project starts with the back end. `docs/rubric.md` is the checklist for every step.
+- **The hackathon list is public** (`GET /api/hackathons`, approved events only, read-only), decided by Nicolas on 2026-12-18. The rubric asks for authorization on every route except `/signin` and `/signup`, but the site's home page (`/`, public in stage 3) must show the events, and here they come from our database, not from an outside API.
+- **The rubric's "saved data" are favorites:** a user saves a hackathon (`POST`), lists their saved ones (`GET`) and deletes one by `_id` (`DELETE`, 403 for another user's favorite, 409 for one already saved).
+- **Admin routes are extra:** they list the pending events and approve or reject them, and answer 403 to users without the `admin` role. The `/admin` page comes with the front end; until then the routes are the way to approve.
+- **No `eslint-disable` comments anywhere** (the rubric forbids them, and `npx eslint .` checks the collector too). The eval budget is now a closure with `add`/`isSpent`, so no function changes its parameter; the `javascript:` test URL is built from parts.
+- **`start` and `dev` come with `app.js` in step 2:** a `dev` script pointing to a missing file is one of the "rejected without review" cases.
 
 ## First real collection (2026-12-09)
 

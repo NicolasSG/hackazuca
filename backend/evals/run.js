@@ -33,14 +33,23 @@ function readOptions() {
   return { models: list(values.models) ?? DEFAULT_MODELS, cases, maxCostUsd };
 }
 
-// One model, one case at a time. Models run side by side and share the budget object, so a run
-// can pass the limit by about one call per model.
+// Models run side by side and share one budget, so a run can pass the limit by about one call
+// per model. Closures keep the total private: no caller changes it directly.
+function createBudget(maxCostUsd) {
+  let spentUsd = 0;
+  return {
+    add: (costUsd) => { spentUsd += costUsd ?? 0; },
+    isSpent: () => spentUsd >= maxCostUsd,
+    spentUsd: () => spentUsd,
+  };
+}
+
+// One model, one case at a time.
 async function runModel(model, cases, budget) {
-  /* eslint-disable no-param-reassign -- the shared budget is updated on purpose */
   const scored = [];
   for (const testCase of cases) {
     let result;
-    if (budget.spentUsd >= budget.maxCostUsd) {
+    if (budget.isSpent()) {
       result = { recommendation: "skipped" };
     } else {
       const started = Date.now();
@@ -49,7 +58,7 @@ async function runModel(model, cases, budget) {
           { candidate: testCase.candidate, source: testCase.source, today: testCase.today },
           { model },
         );
-        budget.spentUsd += out.costUsd ?? 0;
+        budget.add(out.costUsd);
         result = {
           recommendation: out.review.recommendation,
           aiRecommendation: out.aiRecommendation,
@@ -67,7 +76,6 @@ async function runModel(model, cases, budget) {
     scored.push(item);
     console.log(`${model} ${item.id}: ${item.got}${item.correct ? "" : ` (expected ${item.expected})`}`);
   }
-  /* eslint-enable no-param-reassign */
   return scored;
 }
 
@@ -122,7 +130,7 @@ async function saveResults(options, runs) {
 
 async function main() {
   const options = readOptions();
-  const budget = { spentUsd: 0, maxCostUsd: options.maxCostUsd };
+  const budget = createBudget(options.maxCostUsd);
   console.log(`${options.cases.length} cases x ${options.models.length} models, limit US$ ${options.maxCostUsd.toFixed(2)}\n`);
 
   const runs = await Promise.all(options.models.map(async (model) => {
@@ -132,7 +140,7 @@ async function main() {
 
   printReport(runs);
   await saveResults(options, runs);
-  console.log(`Total cost: US$ ${budget.spentUsd.toFixed(4)}`);
+  console.log(`Total cost: US$ ${budget.spentUsd().toFixed(4)}`);
 }
 
 main().catch((err) => {
