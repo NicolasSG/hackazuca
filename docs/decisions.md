@@ -7,8 +7,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | Step | State |
 |---|---|
 | 1. Rubric baseline (`_id` lint exception, no `eslint-disable` comments, rubric checklist) | done |
-| 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts), ready for Vercel | in review |
-| 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | |
+| 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts), ready for Vercel | done |
+| 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | in review |
 | 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | |
 | 5. Hackathons (public list of approved events, admin routes to review the pending ones) | |
 | 6. Rubric review (a subagent checks every item of `docs/rubric.md`) | |
@@ -116,8 +116,16 @@ Short log so any session can pick up where the last one stopped. First delivery:
 - **`trust proxy` is set to one hop on Vercel only:** Vercel overwrites `X-Forwarded-For` with the client's IP (anti-spoofing), so `req.ip` becomes the client and the rate limit counts each user apart. Locally there is no proxy, and trusting the header would let anyone fake their IP.
 - **The rate limit count lives in each Vercel instance's memory,** so it is approximate when several instances run. The rubric asks only that a limiter is configured; a shared store (Redis) is not worth it for this project.
 - **Atlas must accept connections from any IP** (`0.0.0.0/0` in Network Access), because Vercel functions have no fixed IP. The database user and password are what protect it.
-- **API tests run the real app on a free port with the built-in `fetch`** (no supertest) and no database. The rate limit test has its own file, because each test file runs in its own process and keeps its own request count.
+- **API tests run the real app on a free port with the built-in `fetch`** (no supertest); the step 2 tests need no database. The rate limit test has its own file, because each test file runs in its own process and keeps its own request count.
 - **`npm audit`: 4 moderate issues in `css-what`, used by cheerio,** so only the collector is affected, and it uses fixed selectors. The suggested fix would downgrade cheerio to 0.22, so it was not applied.
+- **Users (step 3):**
+  - **Every `/api` route needs a login by default.** `routes/index.js` lists the public routes first (`/signup`, `/signin`, and `GET /hackathons` in step 5), then `api.use(validateAuthHeader, auth)` protects everything below, routes added later included. Without a token an unknown `/api` path is a 401, not a 404.
+  - **Validation errors:** a missing or malformed `Authorization` header is a 401 (not logged in). A bad body is a 400 whose message names the fields (`Dados inválidos: email, password`). Unknown fields are refused, so nobody can send `role: "admin"` at signup.
+  - **Passwords:** at least 8 characters and at most 72 (bcrypt ignores the rest), hashed with bcrypt cost 10, `select: false` in the model. `toJSON` sends a fixed list of fields (`_id`, `email`, `name`, `role`), so a hash or a field added later never reaches the client.
+  - **Email:** saved in lowercase and trimmed, with a unique index; signin finds the user whatever the case. A wrong password and an unknown email get the same 401 message.
+  - **JWT:** the payload is only `{ _id }`, the algorithm is fixed to HS256 when verifying, and a token lasts 7 days. An expired token gets its own message, so the site can say the session ended. The admin check (step 5) will read the role from the database, not from the token, so a role change applies at once.
+  - **celebrate 16** is an ES module, loaded with `require()`, which Node supports from 22.12, so `engines` is now `>=22.12` (helmet 9 already needed 22). It uses the same Joi 18 as the collector.
+  - **Tests with a database:** each test file uses its own `hackathons-test-<name>` database (files run in parallel), set on its first line before the config loads. `tests/helpers/testDatabase.js` refuses any other database name, empties the collections first, and reports the tests as skipped when MongoDB is not running.
 
 ## First real collection (2026-12-09)
 

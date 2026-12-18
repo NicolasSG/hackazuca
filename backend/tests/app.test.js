@@ -3,7 +3,9 @@ const {
 } = require("node:test");
 const assert = require("node:assert/strict");
 const { once } = require("node:events");
+const jwt = require("jsonwebtoken");
 const app = require("../app");
+const { JWT_SECRET } = require("../utils/config");
 const { MESSAGES } = require("../utils/constants");
 
 // The real app on a free port, without a database: these routes do not use it.
@@ -20,11 +22,18 @@ after(() => {
   server.close();
 });
 
-test("an unknown path inside /api is a JSON 404", async () => {
-  const response = await fetch(`${baseUrl}/api/nothing-here`);
+test("an unknown path inside /api is a JSON 404 for a logged-in user", async () => {
+  const token = jwt.sign({ _id: "65a1b2c3d4e5f60718293a4b" }, JWT_SECRET);
+  const response = await fetch(`${baseUrl}/api/nothing-here`, { headers: { Authorization: `Bearer ${token}` } });
   assert.equal(response.status, 404);
   assert.match(response.headers.get("content-type"), /application\/json/);
   assert.deepEqual(await response.json(), { message: MESSAGES.ROUTE_NOT_FOUND });
+});
+
+test("without a login any other path inside /api is a 401, so routes stay protected by default", async () => {
+  const response = await fetch(`${baseUrl}/api/nothing-here`);
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { message: MESSAGES.UNAUTHORIZED });
 });
 
 test("a path outside /api is a JSON 404 too, not Express's HTML page", async () => {

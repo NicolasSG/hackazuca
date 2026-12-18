@@ -57,7 +57,7 @@ test("on Vercel the app logs to the console and trusts one proxy hop", async () 
   const script = `
     const app = require("./app");
     const server = app.listen(0, async () => {
-      const response = await fetch("http://127.0.0.1:" + server.address().port + "/api/nothing-here");
+      const response = await fetch("http://127.0.0.1:" + server.address().port + "/nothing-here");
       console.log("STATUS " + response.status + " TRUST " + app.get("trust proxy"));
       server.close();
     });`;
@@ -67,6 +67,6 @@ test("on Vercel the app logs to the console and trusts one proxy hop", async () 
   });
   const output = stdout + stderr;
   assert.match(output, /STATUS 404 TRUST 1/);
-  assert.match(output, /"message":"GET \/api\/nothing-here 404/); // request log line
-  assert.match(output, /"message":"GET \/api\/nothing-here: Rota não encontrada"/); // error log line
+  assert.match(output, /"message":"GET \/nothing-here 404/); // request log line
+  assert.match(output, /"message":"GET \/nothing-here: Rota não encontrada"/); // error log line
 });

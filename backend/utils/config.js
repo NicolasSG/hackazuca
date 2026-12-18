@@ -29,6 +29,10 @@ function buildConfig(env) {
     JWT_SECRET: env.JWT_SECRET || DEV_JWT_SECRET,
     // Requests one IP address may make per window before getting 429.
     RATE_LIMIT: { windowMs: 15 * 60 * 1000, limit: 100 },
+    // How long a login lasts before the user has to sign in again.
+    JWT_EXPIRES_IN: "7d",
+    // bcrypt cost: each +1 doubles the time to hash (and to try passwords). 10 takes ~50 ms.
+    PASSWORD_SALT_ROUNDS: 10,
   };
 }
 

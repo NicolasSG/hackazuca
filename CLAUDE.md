@@ -3,16 +3,16 @@
 Full-stack site that lists hackathons for people in Brazil. The backend collector is done: AI web search → validation → duplicate check → read the source → a second AI checks it with quotes → saved as `pending` for Nicolas to approve. Now building the API (Express), which must meet the TripleTen rubric in `docs/rubric.md`. Status and every decision: `docs/decisions.md` (read it first in a new session).
 
 ## Stack and commands (run in `backend/`)
-- Node ≥ 22, CommonJS, async/await only. Mongoose 9 on local MongoDB (`mongodb://localhost:27017/hackathons`), Joi, cheerio, OpenRouter for the AIs.
+- Node ≥ 22.12 (celebrate 16 is an ES module loaded with `require`), CommonJS, async/await only. Mongoose 9 on local MongoDB (`mongodb://localhost:27017/hackathons`), Joi, cheerio, OpenRouter for the AIs.
 - `npm run dev` (API at `http://localhost:3000/api`, restarts on changes) · `npm start` · both need the local MongoDB
-- `npm test` (node --test, no network, no database) · `npm run lint` (airbnb-base)
+- `npm test` (node --test, no network; API tests use throwaway `hackathons-test-<name>` databases and are skipped when MongoDB is off) · `npm run lint` (airbnb-base)
 - `npm run collect -- --dry-run` / `npm run collect` and `npm run eval`: **spend OpenRouter credits**. Use `/collect` and `/run-evals`.
 - `npm run eval:compare`: free, compares the last two eval results.
 
 ## Layout
 - `backend/collector/`: `search.js` (AI 1), `duplicates.js`, `page.js` (fetch + text), `verify.js` (AI 2 + quote checks), `collect.js` (pipeline, takes chat/fetch/store as parameters), `index.js` (CLI), `config.js` (models, limits, `NO_DIRECT_FETCH`).
 - `backend/models/`: `Hackathon`, `CollectionRun`. `backend/evals/`: saved cases, scoring, results.
-- API: `backend/app.js` (middleware order, startup), `routes/index.js` (every route, under `/api`), `middlewares/` (logger, limiter, errorHandler, requireDatabase), `errors/` (one class per file, all extend `HttpError`), `utils/config.js` (env and dev defaults), `utils/constants.js` (status codes, Portuguese messages), `utils/database.js` (one cached connection).
+- API: `backend/app.js` (middleware order, startup), `routes/index.js` (every route, under `/api`: public ones first, then `auth` for the rest), `controllers/`, `models/user.js`, `middlewares/` (validation with celebrate, auth, logger, limiter, errorHandler, requireDatabase), `errors/` (one class per file, all extend `HttpError`), `utils/config.js` (env and dev defaults), `utils/constants.js` (status codes, Portuguese messages), `utils/database.js` (one cached connection).
 - Deploy target: Vercel (Root Directory `backend`) with MongoDB Atlas. Vercel imports `app.js` without running `start()`, logs to the console and has a read-only filesystem.
 
 ## Rules

@@ -10,7 +10,8 @@ const { MESSAGES } = require("../utils/constants");
 test("one address gets 429 with our message after the limit", async () => {
   const server = app.listen(0);
   await once(server, "listening");
-  const url = `http://127.0.0.1:${server.address().port}/api/nothing-here`;
+  // Outside /api, so the answer is a plain 404 with no login involved.
+  const url = `http://127.0.0.1:${server.address().port}/nothing-here`;
 
   try {
     for (let i = 0; i < RATE_LIMIT.limit; i += 1) {

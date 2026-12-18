@@ -1,6 +1,19 @@
 const mongoose = require("mongoose");
+const { isCelebrateError, Segments } = require("celebrate");
 const { HttpError } = require("../errors");
 const { STATUS, MESSAGES } = require("../utils/constants");
+
+// A request that failed validation (middlewares/validation.js). A missing or malformed
+// Authorization header means "not logged in" (401); anything else is bad data (400), and the
+// message names the wrong fields, e.g. "Dados inválidos: email, password".
+function describeValidationError(err) {
+  if (err.details.has(Segments.HEADERS)) {
+    return { status: STATUS.UNAUTHORIZED, message: MESSAGES.UNAUTHORIZED };
+  }
+  const fields = [...err.details.values()]
+    .flatMap((joiError) => joiError.details.map((detail) => detail.path.join(".")));
+  return { status: STATUS.BAD_REQUEST, message: `${MESSAGES.BAD_REQUEST}: ${[...new Set(fields)].join(", ")}` };
+}
 
 // Decides what the client sees for an error. Errors the API raised on purpose (HttpError) keep
 // their status and message. Known library errors get a fitting status and our own message.
@@ -9,6 +22,9 @@ const { STATUS, MESSAGES } = require("../utils/constants");
 function describeError(err) {
   if (err instanceof HttpError) {
     return { status: err.statusCode, message: err.message };
+  }
+  if (isCelebrateError(err)) {
+    return describeValidationError(err);
   }
   // Thrown by express.json() for a body that is not valid JSON or is too large.
   if (err.type === "entity.parse.failed") {
