@@ -2,12 +2,15 @@
   "name": "hackathons-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "Finds hackathons with AI web search, verifies them against their source pages and stores them for manual review",
+  "description": "API for the hackathon site, and the collector that finds hackathons with AI web search, verifies them against their source pages and stores them for manual review",
+  "main": "app.js",
   "type": "commonjs",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
     "test": "node --test",
     "lint": "eslint .",
     "collect": "node --env-file=.env collector/index.js",
@@ -16,9 +19,17 @@
     "experiment": "node --env-file=.env ../experiments/compare-searches.mjs"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.4",
     "cheerio": "^1.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-winston": "^4.2.0",
+    "helmet": "^9.0.0",
     "joi": "^18.3.2",
-    "mongoose": "^9.13.2"
+    "mongoose": "^9.13.2",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
     "eslint": "^8.57.1",

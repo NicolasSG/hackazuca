@@ -6,8 +6,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 
 | Step | State |
 |---|---|
-| 1. Rubric baseline (`_id` lint exception, no `eslint-disable` comments, rubric checklist) | in review |
-| 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts) | next |
+| 1. Rubric baseline (`_id` lint exception, no `eslint-disable` comments, rubric checklist) | done |
+| 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts), ready for Vercel | in review |
 | 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | |
 | 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | |
 | 5. Hackathons (public list of approved events, admin routes to review the pending ones) | |
@@ -102,6 +102,22 @@ Short log so any session can pick up where the last one stopped. First delivery:
 - **Admin routes are extra:** they list the pending events and approve or reject them, and answer 403 to users without the `admin` role. The `/admin` page comes with the front end; until then the routes are the way to approve.
 - **No `eslint-disable` comments anywhere** (the rubric forbids them, and `npx eslint .` checks the collector too). The eval budget is now a closure with `add`/`isSpent`, so no function changes its parameter; the `javascript:` test URL is built from parts.
 - **`start` and `dev` come with `app.js` in step 2:** a `dev` script pointing to a missing file is one of the "rejected without review" cases.
+- **dotenv loads `backend/.env`, not Node's `--env-file`:** the Node flag stops with an error when the file is missing, and a reviewer has no `.env`. dotenv skips a missing file, and `utils/config.js` falls back to local defaults (empty values count as missing). In production, a missing `DB_URL` or `JWT_SECRET` stops the API at startup.
+- **`npm run dev` uses `node --watch`** instead of nodemon: it is built into Node and restarts on any change to a required file, with one dependency less.
+- **Locally the API connects to MongoDB before it listens.** If the database is down it prints a short message (never `DB_URL`, which holds the password in production) and exits with code 1, instead of answering 500 to every request.
+- **Error classes:** one file each, because airbnb-base allows one class per file. They all extend `HttpError`, which is how the central handler knows a message is safe to show. Database and Node.js errors get our own message; anything unknown is a generic 500.
+- **Every unknown path is a JSON 404,** inside `/api` or not, so a reviewer never sees Express's HTML error page.
+- **Logs:** `backend/request.log` and `backend/error.log`, one JSON line each, without headers or bodies (they carry the token and passwords). The error log keeps name, status, code and stack, since the library's default labels every error "uncaughtException".
+- **Rate limit:** 100 requests per IP every 15 minutes. **Left for the deploy:** CORS limited to the site's origin (today any origin is allowed).
+- **Deploy on Vercel** (decided by Nicolas on 2026-12-18, instead of a virtual machine with nginx): a Vercel project with Root Directory `backend` and MongoDB Atlas. `docs/rubric.md` keeps the rubric's text and has a "Deploy on Vercel" table with how each item is met; two differ from the text and should be confirmed with the tutors (no `.env` file on Vercel, and logs in the console instead of files).
+- **Vercel imports `app.js` and never calls `start()`**, so the database connects on the first request that needs it (`middlewares/requireDatabase.js`, before every route from step 3 on). A failed connection is not cached, so the next request tries again; `attachDatabasePool` with `maxIdleTimeMS` closes idle connections before Vercel suspends the instance. Locally `start()` uses the same `connectDatabase()`.
+- **On Vercel the development defaults are never used,** whatever `NODE_ENV` says: `VERCEL=1` counts as production. The development JWT secret is in the code, so a deploy without its own `DB_URL` and `JWT_SECRET` stops with "Missing in production" (visible in the Logs tab) instead of signing tokens with a public key.
+- **On Vercel (`VERCEL=1`, set by Vercel) the logs go to the console,** because the filesystem is read-only and creating `request.log` would crash the function. They show in the project's Logs tab.
+- **`trust proxy` is set to one hop on Vercel only:** Vercel overwrites `X-Forwarded-For` with the client's IP (anti-spoofing), so `req.ip` becomes the client and the rate limit counts each user apart. Locally there is no proxy, and trusting the header would let anyone fake their IP.
+- **The rate limit count lives in each Vercel instance's memory,** so it is approximate when several instances run. The rubric asks only that a limiter is configured; a shared store (Redis) is not worth it for this project.
+- **Atlas must accept connections from any IP** (`0.0.0.0/0` in Network Access), because Vercel functions have no fixed IP. The database user and password are what protect it.
+- **API tests run the real app on a free port with the built-in `fetch`** (no supertest) and no database. The rate limit test has its own file, because each test file runs in its own process and keeps its own request count.
+- **`npm audit`: 4 moderate issues in `css-what`, used by cheerio,** so only the collector is affected, and it uses fixed selectors. The suggested fix would downgrade cheerio to 0.22, so it was not applied.
 
 ## First real collection (2026-12-09)
 

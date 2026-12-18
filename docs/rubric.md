@@ -38,7 +38,7 @@ Checklist from the rubric Nicolas pasted on 2026-12-09, in our own words. The pr
   - Data is also validated before it is saved.
 - **Database address (7.28):** in production it comes from `process.env`.
 - **HTTPS (3.64):** the server answers over HTTPS at the domain written in `README.md`.
-- **JWT secret (7.28):**
+- **JWT secret (7.28):** (on Vercel, see "Deploy on Vercel" below)
   - In production it is in a `.env` file that is not in git.
   - In development (`NODE_ENV !== 'production'`) the app works with no `.env` file.
 
@@ -46,7 +46,7 @@ Checklist from the rubric Nicolas pasted on 2026-12-09, in our own words. The pr
 - `routes/index.js` connects all routes, and `app.js` uses it as the main route.
 - Async code uses promises or async/await.
 - Validation is in a separate module.
-- **Logging:**
+- **Logging:** (on Vercel, see "Deploy on Vercel" below)
   - Every request and response goes to `request.log`.
   - Every error goes to `error.log`.
   - Log files are not in git.
@@ -62,6 +62,21 @@ Checklist from the rubric Nicolas pasted on 2026-12-09, in our own words. The pr
   - A constants file holds the response and error messages.
 - A rate limiter caps the requests from one IP in a time window.
 - The rate limiter is in its own file, imported in `app.js`.
+
+### Deploy on Vercel (decided by Nicolas on 2026-12-18)
+
+The API runs as a Vercel function (Express, Root Directory `backend`) with MongoDB Atlas. The criteria above stay as the rubric wrote them, since they are what the reviewer checks. This is how each one that the deploy touches is met:
+
+| Criterion | On Vercel |
+|---|---|
+| Database address from `process.env` | `DB_URL` (Atlas) set in the Vercel project's Environment Variables |
+| HTTPS at the domain in `README.md` | `https://<project>.vercel.app`, HTTPS by default |
+| API under `/api` | Every route is under `/api` in the code: `https://<project>.vercel.app/api/...` |
+| Rate limiter | Configured as before. `trust proxy` is on, so each client IP has its own count. The count lives in each instance's memory, so it is approximate when Vercel runs several instances. |
+| JWT secret in a `.env` file, not in git | **Differs from the text:** a Vercel function has no `.env` file. `JWT_SECRET` is set in the Environment Variables, which are not in git, and the code reads it from `process.env` the same way. |
+| Requests in `request.log`, errors in `error.log` | **Differs from the text:** Vercel's filesystem is read-only. Locally (`npm run dev`, which a reviewer runs) the two files are written; on Vercel the same JSON lines go to the console and show in the project's Logs tab. |
+
+The two items that differ were also the setup of Nicolas's previous project (`web_project_api_full`, deployed on Vercel). It is worth confirming them with the tutors before submitting.
 
 ## Stage 3: React authorization (for later)
 
