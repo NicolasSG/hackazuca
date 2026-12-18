@@ -1,6 +1,8 @@
 const { Router } = require("express");
 const usersRouter = require("./users");
 const favoritesRouter = require("./favorites");
+const hackathonsRouter = require("./hackathons");
+const adminRouter = require("./admin");
 const { createUser, login } = require("../controllers/users");
 const { validateSignup, validateSignin, validateAuthHeader } = require("../middlewares/validation");
 const auth = require("../middlewares/auth");
@@ -15,16 +17,18 @@ const { MESSAGES } = require("../utils/constants");
 const router = Router();
 const api = Router();
 
-// Public: the only routes that work without a login. Step 5 adds GET /hackathons here.
+// Public: the only routes that work without a login. The rubric asks for /signup and /signin;
+// the hackathon list is public too, because the site's home page shows it to everyone.
 api.post("/signup", validateSignup, requireDatabase, createUser);
 api.post("/signin", validateSignin, requireDatabase, login);
+api.use("/hackathons", hackathonsRouter);
 
 // Every route below needs a valid token, including the ones added later.
 api.use(validateAuthHeader, auth);
 
 api.use("/users", usersRouter);
 api.use("/favorites", favoritesRouter);
-// Step 5 adds /admin.
+api.use("/admin", adminRouter);
 
 router.use("/api", api);
 

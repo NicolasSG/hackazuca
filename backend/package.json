@@ -11,6 +11,7 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
+    "make-admin": "node scripts/makeAdmin.js",
     "test": "node --test",
     "lint": "eslint .",
     "collect": "node --env-file=.env collector/index.js",

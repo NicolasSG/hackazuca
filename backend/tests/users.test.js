@@ -1,38 +1,18 @@
 // Its own throwaway database, set before anything loads the config (see helpers/testDatabase.js).
 process.env.DB_URL = "mongodb://127.0.0.1:27017/hackathons-test-users";
 
-const { test, before, after } = require("node:test");
+const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { once } = require("node:events");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { testWithDatabase } = require("./helpers/testDatabase");
+const { startApi } = require("./helpers/api");
 const app = require("../app");
 const User = require("../models/user");
 const { JWT_SECRET } = require("../utils/config");
 const { MESSAGES } = require("../utils/constants");
 
-let server;
-let baseUrl;
-
-before(async () => {
-  server = app.listen(0);
-  await once(server, "listening");
-  baseUrl = `http://127.0.0.1:${server.address().port}/api`;
-});
-
-after(() => {
-  server.close();
-});
-
-async function request(method, path, { body, token } = {}) {
-  const headers = {};
-  if (body) headers["Content-Type"] = "application/json";
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const response = await fetch(`${baseUrl}${path}`, { method, headers, body: body && JSON.stringify(body) });
-  const text = await response.text();
-  return { status: response.status, body: text ? JSON.parse(text) : null, text };
-}
+const request = startApi(app);
 
 const newUser = (email) => ({ email, password: "uma-senha-longa", name: "Ana Souza" });
 

@@ -9,8 +9,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 1. Rubric baseline (`_id` lint exception, no `eslint-disable` comments, rubric checklist) | done |
 | 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts), ready for Vercel | done |
 | 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | done |
-| 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | in review |
-| 5. Hackathons (public list of approved events, admin routes to review the pending ones) | |
+| 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | done |
+| 5. Hackathons (public list of approved events, admin routes to review the pending ones) | in review |
 | 6. Rubric review (a subagent checks every item of `docs/rubric.md`) | |
 
 ## Status: first delivery (collector)
@@ -134,6 +134,18 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **Status codes:** 409 for a second save (unique index on owner + hackathon), 403 for deleting another user's favorite (it stays), 404 for one that does not exist, 400 for an id that is not an ObjectId (the body's `hackathonId` and the URL's `favoriteId` are both validated). The owner always comes from the token: an `owner` field in the body is refused.
   - **`requireDatabase` sits in each route, right after the validation** (`routes/users.js` too), so an invalid request is answered without opening a database connection.
   - **Newest first, with `_id` as the tie-breaker:** two favorites saved in the same millisecond would otherwise come in any order.
+- **Hackathons and admin (step 5, decided by Nicolas on 2026-12-18):**
+  - **`GET /api/hackathons` is public** and lists approved events that have not ended, with only `PUBLIC_HACKATHON_FIELDS`. The last date known decides: the end, or else the start, or else the registration deadline; an event with no date stays, since nothing says it is over. "Today" is São Paulo time, and an event that ends today is still listed.
+  - **Order: the next date that matters,** that is, the registration deadline while it is open, then the start, then the end. Events with none of them in the future go last; ties by name. Sorted in code, not in MongoDB: a few hundred events at most, and the rule reads more clearly as a function.
+  - **No filters or pages yet:** the rubric does not ask for them, and they will be made for what the site's screens use.
+  - **Nobody becomes admin through the API:** `npm run make-admin -- <email>` changes the role in the database in `DB_URL`, so it also works on Atlas after the deploy. It prints the database name and host (never `DB_URL`, which holds the password).
+  - **`requireAdmin` reads the role from the database on every request,** so a promotion or demotion works at once with the same token. A non-admin gets 403 (`ADMIN_ONLY`); a token whose user was deleted gets 401. On the admin routes the role check comes before the validation, so a non-admin learns nothing about what they accept.
+  - **`GET /api/admin/hackathons?status=pending`** (the default; also `approved` or `rejected`) returns everything, newest first: the AI review with its quotes, the suggested changes, and the possible duplicate's name, link and status.
+  - **`PATCH /api/admin/hackathons/:hackathonId`** approves or rejects (with an optional `rejectionReason`, only allowed when rejecting) and can fix the public fields in the same request; `null` clears a field. Dates and the link go through the collector's own checks (`collector/rules.js`), and `runValidators` applies the model's rules too. The AI review, `dedupeKey` and the collector's fields cannot be changed. Rejecting sets `rejectedBy: "admin"`; approving clears the rejection.
+  - **`dedupeKey` is kept when the admin renames an event:** it is only the last guard against a second copy, and the collector's duplicate check compares the stored name and link.
+  - **Left for the `/admin` page:** accepting a suggested change with one click.
+  - **celebrate 16 writes validated values with `Object.defineProperty`,** so query validation works with Express 5, where `req.query` cannot be assigned.
+  - **Test helpers:** `tests/helpers/api.js` starts the app and returns a small `/api` client, shared by all the API test files.
 
 ## First real collection (2026-12-09)
 

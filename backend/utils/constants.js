@@ -29,6 +29,7 @@ const MESSAGES = {
   FAVORITE_FORBIDDEN: "Você só pode remover os seus próprios favoritos",
   FAVORITE_DELETED: "Favorito removido",
   FORBIDDEN: "Você não tem permissão para fazer isso",
+  ADMIN_ONLY: "Só administradores podem fazer isso",
   NOT_FOUND: "Não encontrado",
   ROUTE_NOT_FOUND: "Rota não encontrada",
   CONFLICT: "Esse registro já existe",

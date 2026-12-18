@@ -10,9 +10,14 @@ function describeValidationError(err) {
   if (err.details.has(Segments.HEADERS)) {
     return { status: STATUS.UNAUTHORIZED, message: MESSAGES.UNAUTHORIZED };
   }
+  // A rule about the whole object (an empty update, for example) has no field to name.
   const fields = [...err.details.values()]
-    .flatMap((joiError) => joiError.details.map((detail) => detail.path.join(".")));
-  return { status: STATUS.BAD_REQUEST, message: `${MESSAGES.BAD_REQUEST}: ${[...new Set(fields)].join(", ")}` };
+    .flatMap((joiError) => joiError.details.map((detail) => detail.path.join(".")))
+    .filter(Boolean);
+  const message = fields.length > 0
+    ? `${MESSAGES.BAD_REQUEST}: ${[...new Set(fields)].join(", ")}`
+    : MESSAGES.BAD_REQUEST;
+  return { status: STATUS.BAD_REQUEST, message };
 }
 
 // Decides what the client sees for an error. Errors the API raised on purpose (HttpError) keep
