@@ -24,7 +24,7 @@ Checklist from the rubric Nicolas pasted on 2026-12-09, in our own words. The pr
   - A `POST` creates a saved item from the body.
   - A `DELETE` removes a saved item by `_id`.
 - **Ownership (3.64):** users cannot delete other users' saved items.
-- **Authorization (3.64):** every route needs authorization except `/signin` and `/signup`.
+- **Authorization (3.64):** every route needs authorization except `/signin` and `/signup`. Here `GET /api/hackathons` is public too (read-only, approved events only), kept by Nicolas on 2026-12-18 and explained in `README.md`.
 - **Route files (3.64):** user routes and data routes are in separate files.
 - **Errors (7.28):**
   - The API uses status codes 400, 401, 403, 404, 409 and 500.
@@ -76,7 +76,7 @@ The API runs as a Vercel function (Express, Root Directory `backend`) with Mongo
 | JWT secret in a `.env` file, not in git | **Differs from the text:** a Vercel function has no `.env` file. `JWT_SECRET` is set in the Environment Variables, which are not in git, and the code reads it from `process.env` the same way. |
 | Requests in `request.log`, errors in `error.log` | **Differs from the text:** Vercel's filesystem is read-only. Locally (`npm run dev`, which a reviewer runs) the two files are written; on Vercel the same JSON lines go to the console and show in the project's Logs tab. |
 
-The two items that differ were also the setup of Nicolas's previous project (`web_project_api_full`, deployed on Vercel). It is worth confirming them with the tutors before submitting.
+The two items that differ were also the setup of Nicolas's previous project (`web_project_api_full`, deployed on Vercel). Nicolas accepted both on 2026-12-18.
 
 ## Stage 3: React authorization (for later)
 
@@ -96,7 +96,7 @@ The two items that differ were also the setup of Nicolas's previous project (`we
   - A logged-out user who opens it goes to `/` with the signin popup open.
   - `/` is not protected.
   - After signout the user goes to `/`.
-- **Router:** React Router v5 API (`useHistory`, `<Switch />`, `<Route />`, `<Redirect />`).
+- **Router:** React Router v5 API (`useHistory`, `<Switch />`, `<Route />`, `<Redirect />`). **Decided by Nicolas on 2026-12-18:** use the current React Router instead (`useNavigate`, `<Routes />`, `<Route />`, `<Navigate />`).
 - **JWT:**
   - It is kept in `localStorage`.
   - It is checked by a request to the server, not only read from storage.

@@ -1,0 +1,123 @@
+# Agregador de hackathons
+
+Projeto final da TripleTen: um site que reúne hackathons abertos a quem está no Brasil.
+
+Uma coleta automática procura eventos com IA na web e confere cada um na página de origem. Uma segunda IA precisa citar os trechos que comprovam nome, datas e local, e o código confere se esses trechos existem mesmo na fonte. Tudo fica salvo como **pendente**: nenhum evento entra no site sem a aprovação do administrador.
+
+Esta entrega é o **back-end**: a API REST com cadastro, login, favoritos e a revisão dos eventos coletados. O front-end em React vem na próxima etapa.
+
+## Endereço
+
+- API: `https://<a definir no deploy>.vercel.app/api` (preenchido depois do deploy na Vercel)
+
+## Tecnologias
+
+- **API:** Node.js 22.12 ou mais novo, Express 5, MongoDB com Mongoose 9
+- **Segurança:** JWT (jsonwebtoken), senhas com bcryptjs, helmet, limite de requisições (express-rate-limit), CORS
+- **Validação:** celebrate e Joi nas requisições, e os validadores do Mongoose antes de salvar
+- **Logs:** winston e express-winston
+- **Coleta:** OpenRouter (busca na web com Gemini, conferência com Claude Haiku) e cheerio para ler as páginas
+- **Qualidade:** ESLint com `airbnb-base` e testes com `node --test`
+
+## Como rodar
+
+Você vai precisar de:
+
+- **Node.js 22.12 ou mais novo.** O celebrate 16 é um módulo ES carregado com `require()`, e as versões mais antigas do Node não fazem isso.
+- **MongoDB** rodando em `localhost:27017`.
+
+```bash
+cd backend
+npm install
+npm run dev     # API em http://localhost:3000/api, reinicia a cada alteração
+```
+
+- `npm start` sobe a mesma API sem reiniciar sozinha.
+- Em desenvolvimento não é preciso ter `.env`: o `utils/config.js` usa o banco local `hackathons` e um segredo JWT de desenvolvimento.
+- Para rodar em modo produção, crie `backend/.env` a partir de `backend/.env.example`, com `NODE_ENV=production`, `DB_URL` e um `JWT_SECRET` longo. O `.env` fica fora do git. Sem `DB_URL` ou `JWT_SECRET`, a API em produção não sobe.
+
+Outros comandos, também dentro de `backend/`:
+
+| Comando | O que faz |
+|---|---|
+| `npm test` | Roda os testes. Os que usam o banco ficam como "skipped" se o MongoDB estiver desligado. |
+| `npm run lint` | ESLint em todo o back-end |
+| `npm run make-admin -- <email>` | Dá o papel de administrador a um usuário que já se cadastrou |
+
+## Rotas
+
+Todas ficam sob `/api`. As rotas com login exigem o cabeçalho `Authorization: Bearer <token>`, com o token devolvido por `/signin`.
+
+| Método e rota | Login | O que faz |
+|---|---|---|
+| `POST /signup` | não | Cria um usuário com `email`, `password` (8 a 72 caracteres) e `name` (2 a 30). Devolve `_id`, `email`, `name` e `role`, nunca a senha. |
+| `POST /signin` | não | Recebe `email` e `password` e devolve `{ token }`, válido por 7 dias |
+| `GET /hackathons` | não | Lista os hackathons aprovados que ainda não terminaram, pela próxima data importante |
+| `GET /users/me` | sim | E-mail, nome e papel do usuário logado |
+| `GET /favorites` | sim | Os favoritos do usuário, cada um com os dados públicos do hackathon, do mais recente ao mais antigo |
+| `POST /favorites` | sim | Salva um hackathon aprovado: `{ "hackathonId": "..." }` |
+| `DELETE /favorites/:favoriteId` | sim | Remove um favorito. Só o dono pode remover. |
+| `GET /admin/hackathons?status=pending` | admin | Eventos para revisar, com o parecer da IA e os trechos citados (`status` também aceita `approved` e `rejected`) |
+| `PATCH /admin/hackathons/:hackathonId` | admin | Aprova ou rejeita um evento e corrige os campos públicos, se for preciso |
+
+Todo erro responde em JSON, no formato `{ "message": "..." }`:
+
+| Código | Quando |
+|---|---|
+| 400 | Dados inválidos (a mensagem diz quais campos), JSON malformado ou id inválido |
+| 401 | Sem login, token inválido ou expirado, e-mail ou senha incorretos |
+| 403 | Apagar o favorito de outra pessoa, ou rota de admin para quem não é admin |
+| 404 | Usuário, hackathon, favorito ou rota que não existe |
+| 409 | E-mail já cadastrado ou hackathon já salvo nos favoritos |
+| 413 | Corpo grande demais |
+| 429 | Mais de 100 requisições do mesmo IP em 15 minutos |
+| 500 | Erro inesperado, com uma mensagem genérica |
+
+### Por que a lista de hackathons é pública
+
+A rubrica pede login em todas as rotas, menos `/signin` e `/signup`. A `GET /api/hackathons` também é aberta porque ela é o conteúdo da página inicial do site, e a página `/` não pode ser protegida na etapa 3. Os eventos vêm do nosso banco, não de uma API externa.
+
+Essa rota só lê: mostra apenas eventos aprovados e apenas os campos públicos. Nada de parecer da IA, status ou trechos citados. Todas as outras rotas exigem login.
+
+### Administrador
+
+Ninguém vira administrador pela API: o cadastro recusa o campo `role`. Depois de se cadastrar no site, rode `npm run make-admin -- <email>`, que muda o papel direto no banco de `DB_URL`. A permissão é lida do banco a cada requisição, então vale na hora, com o mesmo token.
+
+## Coleta de hackathons
+
+```bash
+npm run collect -- --dry-run   # busca e confere, mas não grava nada
+npm run collect                # grava os eventos como pendentes
+```
+
+- A coleta precisa de `OPENROUTER_API_KEY` em `backend/.env` e gasta créditos do OpenRouter, cerca de US$ 0,15 por coleta. A API funciona sem ela.
+- Os eventos do Devpost são conferidos só pelos trechos que a busca devolve: os termos do site proíbem acesso por script.
+
+## Deploy na Vercel
+
+A API roda como uma função da Vercel (Root Directory `backend`), com o banco no MongoDB Atlas. As variáveis `DB_URL` e `JWT_SECRET` ficam em Environment Variables, no projeto da Vercel.
+
+Dois pontos funcionam um pouco diferente do texto da rubrica, porque a função da Vercel não tem arquivo `.env` e o disco dela é somente leitura:
+
+- **Segredo do JWT:** fica nas Environment Variables da Vercel, que também ficam fora do git, e o código lê de `process.env` do mesmo jeito. Localmente, o modo produção usa o `backend/.env`.
+- **Logs:** localmente, as requisições vão para `backend/request.log` e os erros para `backend/error.log`, os dois fora do git. Na Vercel, as mesmas linhas JSON vão para o console e aparecem na aba Logs do projeto.
+
+## Estrutura
+
+```
+backend/
+  app.js            ordem dos middlewares e inicialização
+  routes/           index.js liga todas as rotas, sob /api
+  controllers/      usuários, favoritos, hackathons e admin
+  models/           user, favorite, hackathon, collectionRun
+  middlewares/      validação, auth, admin, logs, limite, erros, banco
+  errors/           uma classe por erro, todas estendem HttpError
+  utils/            config, constantes (mensagens em português), conexão com o banco
+  scripts/          make-admin
+  collector/        a coleta: busca, repetidos, leitura da fonte, conferência
+  evals/            casos salvos para medir a IA que confere os eventos
+  tests/
+docs/
+  decisions.md      todas as decisões do projeto
+  rubric.md         os critérios da TripleTen, item por item
+```

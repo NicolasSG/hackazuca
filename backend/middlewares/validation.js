@@ -4,6 +4,9 @@ const { isIsoDate, isPublicHttpsUrl } = require("../collector/rules");
 // Request schemas, checked before the controller runs. A request that does not match never
 // reaches it: the central error handler answers 400 with the wrong fields (401 for headers).
 // Unknown fields are rejected too, so nobody can send `role: "admin"` in a signup.
+// Every body schema is `.required()`: when a request has no JSON body (none at all, or another
+// Content-Type such as text/plain), Express 5 leaves req.body undefined, and an optional schema
+// would let it through to the controller.
 
 // abortEarly: false reports every wrong field at once, not only the first one.
 const validate = (rules) => celebrate(rules, { abortEarly: false });
@@ -22,7 +25,7 @@ const validateSignup = validate({
     password: Joi.string().min(8).max(72).required(),
     name: Joi.string().trim().min(2).max(30)
       .required(),
-  }),
+  }).required(),
 });
 
 // No minimum length here: signin only checks the password against the stored hash.
@@ -30,7 +33,7 @@ const validateSignin = validate({
   [Segments.BODY]: Joi.object({
     email,
     password: Joi.string().max(72).required(),
-  }),
+  }).required(),
 });
 
 // "Authorization: Bearer <JWT>", where a JWT is three base64url parts joined by dots. Other
@@ -43,7 +46,7 @@ const validateAuthHeader = validate({
 
 // Only the hackathon: the owner always comes from the token, never from the body.
 const validateFavorite = validate({
-  [Segments.BODY]: Joi.object({ hackathonId: objectId.required() }),
+  [Segments.BODY]: Joi.object({ hackathonId: objectId.required() }).required(),
 });
 
 const validateFavoriteId = validate({
@@ -85,7 +88,7 @@ const validateHackathonReview = validate({
     registrationEnd: isoDate,
     eventStart: isoDate,
     eventEnd: isoDate,
-  }).min(1),
+  }).min(1).required(),
 });
 
 module.exports = {

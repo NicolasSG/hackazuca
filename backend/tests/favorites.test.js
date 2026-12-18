@@ -72,6 +72,15 @@ test("a bad hackathon id or an extra field in the body is a 400", async () => {
   assert.equal(withOwner.body.message, `${MESSAGES.BAD_REQUEST}: owner`);
 });
 
+test("saving without a JSON body is a 400, never a 500", async () => {
+  const token = jwt.sign({ _id: SOME_ID }, JWT_SECRET);
+  for (const options of [{ token }, { token, rawBody: `hackathonId=${SOME_ID}`, contentType: "text/plain" }]) {
+    const { status, body } = await request("POST", "/favorites", options);
+    assert.equal(status, 400, options.contentType || "no body");
+    assert.deepEqual(body, { message: MESSAGES.BAD_REQUEST });
+  }
+});
+
 test("a bad favorite id in the URL is a 400", async () => {
   const token = jwt.sign({ _id: SOME_ID }, JWT_SECRET);
   const { status, body } = await request("DELETE", "/favorites/abc", { token });

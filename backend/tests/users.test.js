@@ -39,6 +39,27 @@ test("signup with invalid data is a 400 that names the wrong fields", async () =
   assert.equal(body.message, `${MESSAGES.BAD_REQUEST}: email, password, name`);
 });
 
+// Express 5 leaves req.body undefined when there is no JSON body; validation must still stop it.
+test("signup and signin without a JSON body are a 400, never a 500", async () => {
+  const cases = [
+    ["no body", {}],
+    ["text/plain, Postman's default for raw", {
+      rawBody: JSON.stringify(newUser("ana@example.com")), contentType: "text/plain",
+    }],
+    ["a form", {
+      rawBody: "email=ana%40example.com&password=uma-senha-longa&name=Ana",
+      contentType: "application/x-www-form-urlencoded",
+    }],
+  ];
+  for (const path of ["/signup", "/signin"]) {
+    for (const [label, options] of cases) {
+      const { status, body } = await request("POST", path, options);
+      assert.equal(status, 400, `${path}, ${label}`);
+      assert.deepEqual(body, { message: MESSAGES.BAD_REQUEST }, `${path}, ${label}`);
+    }
+  }
+});
+
 test("nobody can make themselves admin at signup: unknown fields are refused", async () => {
   const { status, body } = await request("POST", "/signup", { body: { ...newUser("eve@example.com"), role: "admin" } });
   assert.equal(status, 400);
@@ -117,6 +138,24 @@ testWithDatabase("a wrong password and an unknown email get the same 401", [User
     assert.equal(result.status, 401);
     assert.deepEqual(result.body, { message: MESSAGES.WRONG_CREDENTIALS });
   }
+});
+
+// Without this, an unknown email would skip bcrypt and answer faster than a wrong password, and
+// the response time would tell which emails have accounts.
+testWithDatabase("an unknown email goes through bcrypt too, with a hash of the same cost", [User], async (t) => {
+  await request("POST", "/signup", { body: newUser("timing@example.com") });
+  const compare = t.mock.method(bcrypt, "compare");
+  const signin = (email, password) => request("POST", "/signin", { body: { email, password } });
+
+  await signin("timing@example.com", "outra-senha-qualquer");
+  await signin("nobody-else@example.com", "outra-senha-qualquer");
+  assert.equal(compare.mock.callCount(), 2);
+  const [realHash, hashForNoAccount] = compare.mock.calls.map((call) => call.arguments[1]);
+  assert.equal(bcrypt.getRounds(hashForNoAccount), bcrypt.getRounds(realHash));
+
+  // That hash's password does not open anything: there is no account to open.
+  const { status } = await signin("nobody-else@example.com", "no account has this password");
+  assert.equal(status, 401);
 });
 
 testWithDatabase("/users/me returns the logged-in user's email and name", [User], async () => {

@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const validator = require("validator");
 const { UnauthorizedError } = require("../errors");
+const { PASSWORD_SALT_ROUNDS } = require("../utils/config");
 const { MESSAGES } = require("../utils/constants");
 
 const userSchema = new mongoose.Schema(
@@ -41,12 +42,21 @@ const userSchema = new mongoose.Schema(
   },
 );
 
-// One message for an unknown email and for a wrong password, so a failed signin does not tell
-// which emails have accounts.
+// A hash for no account, with the same cost as the real ones. Made once, on the first signin
+// with an unknown email.
+let hashForNoAccount = null;
+function getHashForNoAccount() {
+  hashForNoAccount = hashForNoAccount || bcrypt.hash("no account has this password", PASSWORD_SALT_ROUNDS);
+  return hashForNoAccount;
+}
+
+// A failed signin must not tell which emails have accounts: an unknown email and a wrong password
+// get the same message, and they take the same time too, because an unknown email is still
+// compared with a hash (bcrypt is what makes a signin slow).
 userSchema.statics.findUserByCredentials = async function findUserByCredentials(email, password) {
   const user = await this.findOne({ email }).select("+password");
-  const matches = user ? await bcrypt.compare(password, user.password) : false;
-  if (!matches) throw new UnauthorizedError(MESSAGES.WRONG_CREDENTIALS);
+  const matches = await bcrypt.compare(password, user ? user.password : await getHashForNoAccount());
+  if (!user || !matches) throw new UnauthorizedError(MESSAGES.WRONG_CREDENTIALS);
   return user;
 };
 

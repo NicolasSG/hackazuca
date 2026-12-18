@@ -192,6 +192,18 @@ testWithDatabase("wrong values are a 400 that names the fields, and nothing chan
   assert.equal(unchanged.link, hackathon.link);
 });
 
+testWithDatabase("a review without a JSON body is a 400, never a 500", MODELS, async () => {
+  const { admin } = await setup();
+  const hackathon = await createHackathon();
+  const path = `/admin/hackathons/${hackathon._id}`;
+  for (const options of [{}, { rawBody: "status=approved", contentType: "application/x-www-form-urlencoded" }]) {
+    const { status, body } = await request("PATCH", path, { token: admin, ...options });
+    assert.equal(status, 400, options.contentType || "no body");
+    assert.deepEqual(body, { message: MESSAGES.BAD_REQUEST });
+  }
+  assert.equal((await Hackathon.findById(hackathon._id)).status, "pending");
+});
+
 testWithDatabase("an id that does not exist is a 404, one that is not an ObjectId a 400", MODELS, async () => {
   const { admin } = await setup();
   const missing = await review(admin, SOME_ID, { status: "approved" });

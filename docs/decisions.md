@@ -10,8 +10,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts), ready for Vercel | done |
 | 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | done |
 | 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | done |
-| 5. Hackathons (public list of approved events, admin routes to review the pending ones) | in review |
-| 6. Rubric review (a subagent checks every item of `docs/rubric.md`) | |
+| 5. Hackathons (public list of approved events, admin routes to review the pending ones) | done |
+| 6. Rubric review (a subagent checks every item of `docs/rubric.md`), fixes and `README.md` | done |
 
 ## Status: first delivery (collector)
 
@@ -28,7 +28,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 ## Decisions
 
 - **Own git repository in this folder.** `C:/Users/Nicolas/projects` is another repo (remote `therian-haven`); nothing here may be committed there.
-- **Language:** code, comments, commits and technical docs in English. Site text and the AI reviewer's `reason` in Portuguese.
+- **Language:** code, comments, commits and technical docs in English. Site text, the AI reviewer's `reason` and `README.md` (read by the TripleTen reviewers) in Portuguese.
 - **Fixed pipeline, not an autonomous agent:** the steps never change, so they can be tested and the cost is predictable.
 - **Search:** `google/gemini-3.8-flash` + `google/gemini-3-flash-preview`. Together they found every valid event in the 2026-12-03 test.
 - **Verification:** `anthropic/claude-haiku-5.5` reads the source text (no tools) and must quote evidence; code checks each quote exists in the source.
@@ -109,7 +109,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 - **Every unknown path is a JSON 404,** inside `/api` or not, so a reviewer never sees Express's HTML error page.
 - **Logs:** `backend/request.log` and `backend/error.log`, one JSON line each, without headers or bodies (they carry the token and passwords). The error log keeps name, status, code and stack, since the library's default labels every error "uncaughtException".
 - **Rate limit:** 100 requests per IP every 15 minutes. **Left for the deploy:** CORS limited to the site's origin (today any origin is allowed).
-- **Deploy on Vercel** (decided by Nicolas on 2026-12-18, instead of a virtual machine with nginx): a Vercel project with Root Directory `backend` and MongoDB Atlas. `docs/rubric.md` keeps the rubric's text and has a "Deploy on Vercel" table with how each item is met; two differ from the text and should be confirmed with the tutors (no `.env` file on Vercel, and logs in the console instead of files).
+- **Deploy on Vercel** (decided by Nicolas on 2026-12-18, instead of a virtual machine with nginx): a Vercel project with Root Directory `backend` and MongoDB Atlas. `docs/rubric.md` keeps the rubric's text and has a "Deploy on Vercel" table with how each item is met; two differ from the text (no `.env` file on Vercel, and logs in the console instead of files). Nicolas accepted both on 2026-12-18.
 - **Vercel imports `app.js` and never calls `start()`**, so the database connects on the first request that needs it (`middlewares/requireDatabase.js`, before every route from step 3 on). A failed connection is not cached, so the next request tries again; `attachDatabasePool` with `maxIdleTimeMS` closes idle connections before Vercel suspends the instance. Locally `start()` uses the same `connectDatabase()`.
 - **On Vercel the development defaults are never used,** whatever `NODE_ENV` says: `VERCEL=1` counts as production. The development JWT secret is in the code, so a deploy without its own `DB_URL` and `JWT_SECRET` stops with "Missing in production" (visible in the Logs tab) instead of signing tokens with a public key.
 - **On Vercel (`VERCEL=1`, set by Vercel) the logs go to the console,** because the filesystem is read-only and creating `request.log` would crash the function. They show in the project's Logs tab.
@@ -146,6 +146,19 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **Left for the `/admin` page:** accepting a suggested change with one click.
   - **celebrate 16 writes validated values with `Object.defineProperty`,** so query validation works with Express 5, where `req.query` cannot be assigned.
   - **Test helpers:** `tests/helpers/api.js` starts the app and returns a small `/api` client, shared by all the API test files.
+- **Rubric review (step 6, 2026-12-18):** a subagent checked every item of `docs/rubric.md`. It ran the lint, the tests, both scripts and about 60 real requests, and changed nothing. 24 of 28 items passed as they were.
+  - **Every body schema is `.required()`:** when a request has no JSON body (none at all, `text/plain`, which is Postman's default for raw, or a form), Express 5 leaves `req.body` undefined. celebrate let that through to the controller, which answered 500. It is now a 400 "Dados inválidos". The rubric says a request that fails validation never reaches the controller.
+  - **An unknown email goes through bcrypt too:** it used to skip bcrypt and answer in about half the time of a wrong password, so the time told which emails have accounts. The hash it is compared with is made once, with `PASSWORD_SALT_ROUNDS`, so both cases cost the same. Its password opens nothing, because there is no account.
+  - **`README.md` is in Portuguese,** like the previous project's. It covers how to run the API (Node 22.12 or newer, no `.env` in development), the routes and status codes, why the hackathon list is public, and the two Vercel differences. The domain is filled in after the deploy.
+  - **The style rules turned off in `.eslintrc` stay off:** `quotes`, `max-len` and the others came from `web_project_api_full`, and Nicolas does not mind them (2026-12-18).
+  - **Left for later:**
+    - limiting CORS, at the deploy;
+    - the tests write to the real log files (ignored by git, about 200 KB a run);
+    - the API imports its date and link checks from `collector/rules.js`.
+  - **Questions where the rubric and the project differ, answered by Nicolas on 2026-12-18:**
+    - the hackathon list stays public;
+    - the JWT secret stays in Vercel's Environment Variables, and the logs go to the console there;
+    - stage 3 uses the current React Router, not the v5 API the rubric names.
 
 ## First real collection (2026-12-09)
 

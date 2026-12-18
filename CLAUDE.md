@@ -24,7 +24,7 @@ Full-stack site that lists hackathons for people in Brazil. The backend collecto
 - No `eslint-disable` comments of any kind (the rubric forbids them); fix the code instead. `npx eslint .` in `backend/` must be clean.
 - Every route that touches the database goes behind `requireDatabase` (after its validation): on Vercel nothing else opens the connection.
 - Users only ever see `PUBLIC_HACKATHON_FIELDS` of a hackathon (`utils/constants.js`); status, review, quotes and the rest are for the admin.
-- Code, comments, commits and technical docs in English. Chat with Nicolas, site text and the reviewer's `reason` in Brazilian Portuguese.
+- Code, comments, commits and technical docs in English. Chat with Nicolas, site text, `README.md` (read by the TripleTen reviewers) and the reviewer's `reason` in Brazilian Portuguese.
 - Work one step at a time and explain why. Nicolas reviews before every commit. No push and no GitHub repo without an explicit request.
 - `C:/Users/Nicolas/projects` is another git repo (therian-haven); never commit there.
 - Dates are `YYYY-MM-DD` strings; "today" is São Paulo time (`rules.todayInSaoPaulo`).
