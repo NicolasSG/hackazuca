@@ -8,8 +8,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 |---|---|
 | 1. Rubric baseline (`_id` lint exception, no `eslint-disable` comments, rubric checklist) | done |
 | 2. API skeleton (`app.js`, `routes/index.js` under `/api`, config, constants, helmet, rate limiter, CORS, request and error logs, error classes, central error handler, `start` and `dev` scripts), ready for Vercel | done |
-| 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | in review |
-| 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | |
+| 3. Users (model with hashed password, `/signup`, `/signin` with JWT, auth middleware, `/users/me`, celebrate validation) | done |
+| 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | in review |
 | 5. Hackathons (public list of approved events, admin routes to review the pending ones) | |
 | 6. Rubric review (a subagent checks every item of `docs/rubric.md`) | |
 
@@ -125,7 +125,15 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **Email:** saved in lowercase and trimmed, with a unique index; signin finds the user whatever the case. A wrong password and an unknown email get the same 401 message.
   - **JWT:** the payload is only `{ _id }`, the algorithm is fixed to HS256 when verifying, and a token lasts 7 days. An expired token gets its own message, so the site can say the session ended. The admin check (step 5) will read the role from the database, not from the token, so a role change applies at once.
   - **celebrate 16** is an ES module, loaded with `require()`, which Node supports from 22.12, so `engines` is now `>=22.12` (helmet 9 already needed 22). It uses the same Joi 18 as the collector.
+  - **Model names are lowercase** (`user`, `favorite`), like the collector's `hackathon` and `collectionRun`; the collections are still `users` and `favorites`.
   - **Tests with a database:** each test file uses its own `hackathons-test-<name>` database (files run in parallel), set on its first line before the config loads. `tests/helpers/testDatabase.js` refuses any other database name, empties the collections first, and reports the tests as skipped when MongoDB is not running.
+- **Favorites (step 4):**
+  - **Only approved hackathons can be saved** (decided by Nicolas on 2026-12-18). A pending, rejected or unknown id gets the same 404, so an id does not reveal that a pending event exists.
+  - **A favorite stores only the owner and the hackathon id.** The list brings the event's public fields (`PUBLIC_HACKATHON_FIELDS` in `utils/constants.js`, shared with the public list of step 5), never the status, the AI review, the quotes or the duplicate key. An edit the admin makes to an event shows in every favorite.
+  - **A favorite whose hackathon is no longer approved is left out of the list** (the admin can reject an event later). It stays in the database, so if the event is approved again the favorite shows again.
+  - **Status codes:** 409 for a second save (unique index on owner + hackathon), 403 for deleting another user's favorite (it stays), 404 for one that does not exist, 400 for an id that is not an ObjectId (the body's `hackathonId` and the URL's `favoriteId` are both validated). The owner always comes from the token: an `owner` field in the body is refused.
+  - **`requireDatabase` sits in each route, right after the validation** (`routes/users.js` too), so an invalid request is answered without opening a database connection.
+  - **Newest first, with `_id` as the tie-breaker:** two favorites saved in the same millisecond would otherwise come in any order.
 
 ## First real collection (2026-12-09)
 

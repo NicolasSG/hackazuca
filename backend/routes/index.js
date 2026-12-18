@@ -1,5 +1,6 @@
 const { Router } = require("express");
 const usersRouter = require("./users");
+const favoritesRouter = require("./favorites");
 const { createUser, login } = require("../controllers/users");
 const { validateSignup, validateSignin, validateAuthHeader } = require("../middlewares/validation");
 const auth = require("../middlewares/auth");
@@ -8,8 +9,9 @@ const { NotFoundError } = require("../errors");
 const { MESSAGES } = require("../utils/constants");
 
 // Every route is connected here, and app.js mounts this router. The API lives under /api.
-// Order inside a route: validation first (a bad request never opens a database connection),
-// then requireDatabase (needed on Vercel), then the controller.
+// Order inside every route, here and in users.js and favorites.js: validation first (a bad
+// request never opens a database connection), then requireDatabase (needed on Vercel), then
+// the controller.
 const router = Router();
 const api = Router();
 
@@ -20,8 +22,9 @@ api.post("/signin", validateSignin, requireDatabase, login);
 // Every route below needs a valid token, including the ones added later.
 api.use(validateAuthHeader, auth);
 
-api.use("/users", requireDatabase, usersRouter);
-// Step 4 adds /favorites, step 5 /admin.
+api.use("/users", usersRouter);
+api.use("/favorites", favoritesRouter);
+// Step 5 adds /admin.
 
 router.use("/api", api);
 

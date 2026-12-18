@@ -11,6 +11,9 @@ const email = Joi.string().trim().lowercase().email()
   .max(254)
   .required();
 
+// A MongoDB ObjectId: 24 hexadecimal characters.
+const objectId = Joi.string().hex().length(24);
+
 const validateSignup = validate({
   [Segments.BODY]: Joi.object({
     email,
@@ -37,4 +40,15 @@ const validateAuthHeader = validate({
   }).unknown(true),
 });
 
-module.exports = { validateSignup, validateSignin, validateAuthHeader };
+// Only the hackathon: the owner always comes from the token, never from the body.
+const validateFavorite = validate({
+  [Segments.BODY]: Joi.object({ hackathonId: objectId.required() }),
+});
+
+const validateFavoriteId = validate({
+  [Segments.PARAMS]: Joi.object({ favoriteId: objectId.required() }),
+});
+
+module.exports = {
+  validateSignup, validateSignin, validateAuthHeader, validateFavorite, validateFavoriteId,
+};

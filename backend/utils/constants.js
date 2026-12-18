@@ -23,6 +23,11 @@ const MESSAGES = {
   WRONG_CREDENTIALS: "E-mail ou senha incorretos",
   EMAIL_TAKEN: "Este e-mail já está cadastrado",
   USER_NOT_FOUND: "Usuário não encontrado",
+  HACKATHON_NOT_FOUND: "Hackathon não encontrado",
+  FAVORITE_NOT_FOUND: "Favorito não encontrado",
+  FAVORITE_EXISTS: "Esse hackathon já está nos seus favoritos",
+  FAVORITE_FORBIDDEN: "Você só pode remover os seus próprios favoritos",
+  FAVORITE_DELETED: "Favorito removido",
   FORBIDDEN: "Você não tem permissão para fazer isso",
   NOT_FOUND: "Não encontrado",
   ROUTE_NOT_FOUND: "Rota não encontrada",
@@ -31,4 +36,11 @@ const MESSAGES = {
   SERVER_ERROR: "Ocorreu um erro no servidor",
 };
 
-module.exports = { STATUS, MESSAGES };
+// The hackathon fields anyone may see. The rest (status, the AI review and its quotes, the
+// duplicate key, suggested changes) is for the admin only. Used by favorites and the public list.
+const PUBLIC_HACKATHON_FIELDS = [
+  "name", "link", "organizer", "format", "city", "state", "eligibility",
+  "registrationStart", "registrationEnd", "eventStart", "eventEnd",
+].join(" ");
+
+module.exports = { STATUS, MESSAGES, PUBLIC_HACKATHON_FIELDS };
