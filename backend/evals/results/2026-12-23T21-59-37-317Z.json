@@ -1,0 +1,880 @@
+{
+  "ranAt": "2026-12-23T21:59:37.318Z",
+  "maxCostUsd": 0.3,
+  "caseIds": [
+    "inovacar",
+    "smart-agro",
+    "aicd-brazil",
+    "hacka-agua",
+    "arbitrum",
+    "cncf",
+    "hack-the-path",
+    "hackathon-sp",
+    "dibb",
+    "ibracon",
+    "hack-brasil",
+    "hackton",
+    "pabloctf",
+    "pabloctf-mini",
+    "energisa",
+    "twilio",
+    "cloud9",
+    "teens-in-ai",
+    "hackout",
+    "janhacks",
+    "developerweek",
+    "mega",
+    "gnec",
+    "machineage"
+  ],
+  "runs": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "byGroup": {
+        "pages": {
+          "cases": 15,
+          "correct": 14,
+          "problemsApproved": 0,
+          "goodRejected": 0,
+          "downgraded": 0,
+          "datesExpected": 21,
+          "datesRight": 21,
+          "datesWrong": 0,
+          "quotesTotal": 120,
+          "quotesConfirmed": 119,
+          "errors": 0,
+          "skipped": 0,
+          "costUsd": 0.0178989,
+          "avgSeconds": 7.129133333333333
+        },
+        "devpost": {
+          "cases": 9,
+          "correct": 9,
+          "problemsApproved": 0,
+          "goodRejected": 0,
+          "downgraded": 0,
+          "datesExpected": 16,
+          "datesRight": 16,
+          "datesWrong": 0,
+          "quotesTotal": 56,
+          "quotesConfirmed": 56,
+          "errors": 0,
+          "skipped": 0,
+          "costUsd": 0.0085444,
+          "avgSeconds": 6.1642222222222225
+        },
+        "all": {
+          "cases": 24,
+          "correct": 23,
+          "problemsApproved": 0,
+          "goodRejected": 0,
+          "downgraded": 0,
+          "datesExpected": 37,
+          "datesRight": 37,
+          "datesWrong": 0,
+          "quotesTotal": 176,
+          "quotesConfirmed": 175,
+          "errors": 0,
+          "skipped": 0,
+          "costUsd": 0.0264433,
+          "avgSeconds": 6.767291666666668
+        }
+      },
+      "scored": [
+        {
+          "id": "inovacar",
+          "group": "pages",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 9,
+            "confirmed": 9
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0017745,
+          "seconds": 9.672,
+          "reason": "Ciclo de inovação aberta em que equipes e pessoas enviam soluções e protótipos, com inscrições abertas hoje (12/11/2026 a 22/01/2027) diretamente pela Plataforma Desafios, para participantes brasileiros e estrangeiros.",
+          "details": {
+            "topics": [
+              "environment",
+              "government",
+              "developer_tools"
+            ],
+            "prize": "R$990 mil em premiações, incluindo até R$50.000,00 por solução acelerada e até R$100.000,00, R$80.000,00 e R$60.000,00 para as três melhores",
+            "summary": "Equipes desenvolvem soluções em código aberto para fortalecer o Sistema do Cadastro Ambiental Rural (Sicar), com protótipos voltados a três desafios: retificação do CAR, atualização do mapeamento de uso e cobertura do solo e ampliação do acesso aos dados do CAR."
+          },
+          "error": null
+        },
+        {
+          "id": "smart-agro",
+          "group": "pages",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 3,
+            "right": 3,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 11,
+            "confirmed": 11
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0015429,
+          "seconds": 9.372,
+          "reason": "O evento é um hackathon em que equipes de três a cinco pessoas desenvolvem projetos para o agronegócio, com inscrições abertas até 10 de janeiro de 2027, portanto ainda válidas em 8 de dezembro de 2026. A participação é gratuita e a etapa final ocorre em Londrina, PR.",
+          "details": {
+            "topics": [
+              "agribusiness",
+              "entrepreneurship"
+            ],
+            "prize": null,
+            "summary": "Equipes desenvolvem soluções inovadoras para o agronegócio, passando por oficinas, validação de ideias e modelagem de negócios para transformar seus projetos em startups."
+          },
+          "error": null
+        },
+        {
+          "id": "aicd-brazil",
+          "group": "pages",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 8,
+            "confirmed": 8
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0006713,
+          "seconds": 3.119,
+          "reason": "Hackathon online com inscrição de equipes aberta de 1 de dezembro de 2026 a 5 de janeiro de 2027, com equipes construindo app e agente de IA; a inscrição ainda está aberta em 2026-12-08. A fonte não informa tipo de restrição de participação nem se qualquer pessoa do Brasil pode se inscrever diretamente, mas o formulário aceita escolher Brasil.",
+          "details": {
+            "topics": [
+              "ai"
+            ],
+            "prize": null,
+            "summary": "Os participantes criam um aplicativo e seu agente de IA, e depois apresentam uma demonstração ao vivo de 20 minutos ao júri do Brasil."
+          },
+          "error": null
+        },
+        {
+          "id": "hacka-agua",
+          "group": "pages",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 8,
+            "confirmed": 8
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0011014,
+          "seconds": 7.757,
+          "reason": "Evento presencial em Várzea Grande (MT) com inscrições abertas pelo formulário, voltado a transformar ideias em soluções para água e saneamento; a data é março de 2027, ainda não encerrada. Não há prêmio nem restrição de participação informados.",
+          "details": {
+            "topics": [
+              "environment"
+            ],
+            "prize": null,
+            "summary": "Os participantes transformam ideias em soluções para o acesso à água e ao saneamento durante mais de 50 horas de atividades."
+          },
+          "error": null
+        },
+        {
+          "id": "arbitrum",
+          "group": "pages",
+          "expected": "approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": false,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 10,
+            "confirmed": 10
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0013258,
+          "seconds": 8.123,
+          "reason": "É um buildathon online com inscrições abertas no HackQuest, mas a fonte não diz se participantes do Brasil podem se inscrever e as regras de submissão ainda não foram publicadas.",
+          "details": {
+            "topics": [
+              "web3"
+            ],
+            "prize": "115,000 USDC em prêmios",
+            "summary": "Equipes criam ou evoluem projetos desenvolvidos sobre a Arbitrum ou a Robinhood Chain, com Solidity ou Stylus (Rust), para concorrer nas trilhas Overall e Promising Products e em bolsas por marcos."
+          },
+          "error": null
+        },
+        {
+          "id": "cncf",
+          "group": "pages",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 1,
+            "right": 1,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 11,
+            "confirmed": 11
+          },
+          "unconfirmed": [],
+          "costUsd": 0.001359,
+          "seconds": 6.678,
+          "reason": "Hackathon presencial em São Paulo no dia 16 de janeiro de 2027, com inscrições de participantes abertas e sem prazo encerrado antes de hoje. O evento é restrito a estudantes, o que é uma restrição a ser observada pelo administrador.",
+          "details": {
+            "topics": [
+              "ai",
+              "environment",
+              "government"
+            ],
+            "prize": null,
+            "summary": "Equipes criam agentes de IA com dados ambientais do setor público, transformando-os em ferramentas funcionais e repositórios públicos ao longo de um dia de construção."
+          },
+          "error": null
+        },
+        {
+          "id": "hack-the-path",
+          "group": "pages",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 7,
+            "confirmed": 7
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0012425,
+          "seconds": 8.538,
+          "reason": "É um hackathon presencial em João Pessoa (PB), previsto para 20 e 21 de fevereiro de 2027, ainda sem inscrições abertas: elas começam em janeiro de 2027, e a página pede para entrar na lista de aviso. As inscrições não estão encerradas, então a recomendação é aprovar.",
+          "details": {
+            "topics": [],
+            "prize": null,
+            "summary": "Os participantes constroem um projeto no segundo dia do hackathon, com mentorias, entrega do projeto, pitches e premiação."
+          },
+          "error": null
+        },
+        {
+          "id": "hackathon-sp",
+          "group": "pages",
+          "expected": "reject",
+          "got": "reject",
+          "ai": "reject",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 10,
+            "confirmed": 10
+          },
+          "unconfirmed": [],
+          "costUsd": 0.001336,
+          "seconds": 9.208,
+          "reason": "A página mostra que as inscrições estão encerradas (\"Registration Closed\", \"This event isn't accepting registrations\"), então não é possível se inscrever, apesar de o evento presencial em São Paulo ocorrer de 16 a 18 de dezembro de 2026.",
+          "details": {
+            "topics": [
+              "environment",
+              "finance"
+            ],
+            "prize": "Premiação dos projetos",
+            "summary": "Os participantes desenvolvem protótipos voltados à rastreabilidade de cadeias livres de desmatamento, finanças verdes, bioeconomia, mensuração de carbono e restauração florestal."
+          },
+          "error": null
+        },
+        {
+          "id": "dibb",
+          "group": "pages",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 8,
+            "confirmed": 8
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0011433,
+          "seconds": 7.348,
+          "reason": "A página descreve um hackathon com datas futuras (11 a 13 de dezembro de 2026) em Belém, com inscrições abertas para indivíduos ou equipes e premiação em dinheiro. O formato e as datas de inscrição não são informados de forma explícita, mas o evento parece ser aprovável.",
+          "details": {
+            "topics": [
+              "environment",
+              "cities",
+              "entrepreneurship"
+            ],
+            "prize": "R$ 10 mil em prêmios",
+            "summary": "Startups, estudantes e comunidades criam soluções de inovação para Belém e a Amazônia, conectadas à bioeconomia. Os participantes podem se inscrever individualmente ou em equipe."
+          },
+          "error": null
+        },
+        {
+          "id": "ibracon",
+          "group": "pages",
+          "expected": "reject",
+          "got": "reject",
+          "ai": "reject",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 0,
+            "right": 0,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 5,
+            "confirmed": 5
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0016885,
+          "seconds": 10.601,
+          "reason": "A página convida as Instituições de Ensino Superior a se inscreverem e a reunirem suas equipes; estudantes e professores participam por meio da universidade, e a página não informa datas do evento nem prazo de encerramento das inscrições.",
+          "details": {
+            "topics": [
+              "finance"
+            ],
+            "prize": "Premiação dos três projetos de maior destaque, sem valores informados",
+            "summary": "Equipes desenvolvem soluções criativas e aplicáveis aos desafios da Auditoria Independente, com uso de tecnologia, inovação e trabalho colaborativo, apoiadas por sessões de mentoria."
+          },
+          "error": null
+        },
+        {
+          "id": "hack-brasil",
+          "group": "pages",
+          "expected": "reject",
+          "got": "reject",
+          "ai": "reject",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 1,
+            "right": 1,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 8,
+            "confirmed": 8
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0005751,
+          "seconds": 2.309,
+          "reason": "As inscrições foram encerradas em 30 de novembro de 2026, e hoje é 8 de dezembro de 2026, então o evento não aceita novas inscrições.",
+          "details": {
+            "topics": [],
+            "prize": "mais de R$ 2 milhões em prêmios e benefícios dos parceiros",
+            "summary": null
+          },
+          "error": null
+        },
+        {
+          "id": "hackton",
+          "group": "pages",
+          "expected": "unsure|reject",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 0,
+            "right": 0,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 6,
+            "confirmed": 6
+          },
+          "unconfirmed": [],
+          "costUsd": 0.00103,
+          "seconds": 6.215,
+          "reason": "A página só informa o nome 'hackton', datas, Brasil e transmissão online, sem descrever desafio, tema nem o que as equipes constroem. Também há contradição entre 'Com transmissão online' e o modo presencial do JSON-LD, e o encerramento das inscrições não é informado.",
+          "details": {
+            "topics": [],
+            "prize": null,
+            "summary": null
+          },
+          "error": null
+        },
+        {
+          "id": "pabloctf",
+          "group": "pages",
+          "expected": "reject",
+          "got": "reject",
+          "ai": "reject",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 0,
+            "right": 0,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 5,
+            "confirmed": 5
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0007917,
+          "seconds": 4.675,
+          "reason": "O evento é um CTF (competição de captura de bandeiras), que é outro tipo de evento e não um hackathon em que equipes desenvolvem um projeto, apesar de a página o listar como \"Hackathon\". Por isso não deve ser aprovado.",
+          "details": {
+            "topics": [],
+            "prize": null,
+            "summary": null
+          },
+          "error": null
+        },
+        {
+          "id": "pabloctf-mini",
+          "group": "pages",
+          "expected": "reject",
+          "got": "reject",
+          "ai": "reject",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 0,
+            "right": 0,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 6,
+            "confirmed": 6
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0009485,
+          "seconds": 5.75,
+          "reason": "O evento é um Mini-CTF (competição de captura de bandeiras), e não uma hackathon em que as pessoas criam um projeto ou protótipo, por isso não deve entrar na lista. A página lista-o como hackathon, mas o nome indica CTF.",
+          "details": {
+            "topics": [],
+            "prize": null,
+            "summary": null
+          },
+          "error": null
+        },
+        {
+          "id": "energisa",
+          "group": "pages",
+          "expected": "reject",
+          "got": "reject",
+          "ai": "reject",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 8,
+            "confirmed": 7
+          },
+          "unconfirmed": [
+            {
+              "field": "eventEnd",
+              "value": "2026-02-07",
+              "quote": "O evento será totalmente online, das 9h às 22h."
+            }
+          ],
+          "costUsd": 0.0013684,
+          "seconds": 7.572,
+          "reason": "O Ideathon aconteceu em 7 de fevereiro de 2026 e as inscrições encerraram em 4 de fevereiro de 2026, ambas as datas anteriores a hoje (8 de dezembro de 2026). O evento já terminou e não está mais aberto a inscrições. Conferência automática: não confirmado na fonte: fim do evento.",
+          "details": {
+            "topics": [],
+            "prize": "R$ 10 mil em prêmios",
+            "summary": "Equipes desenvolvem ideias e boas práticas para reduzir os riscos de acidentes no manuseio e na proximidade da rede elétrica, com propostas que podem usar tecnologia, engenharia ou estratégias de conscientização."
+          },
+          "error": null
+        },
+        {
+          "id": "twilio",
+          "group": "devpost",
+          "expected": "unsure|approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 8,
+            "confirmed": 8
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0006337,
+          "seconds": 3.137,
+          "reason": "O evento é um hackathon de voz com IA com inscrições abertas de 1º de dezembro de 2026 a 25 de janeiro de 2027, mas o texto não indica que aceita participantes do Brasil nem a localização, por isso a decisão é incerta.",
+          "details": {
+            "topics": [
+              "ai"
+            ],
+            "prize": null,
+            "summary": "Equipes desenvolvem projetos de voz com inteligência artificial para a Twilio durante o período de submissão."
+          },
+          "error": null
+        },
+        {
+          "id": "cloud9",
+          "group": "devpost",
+          "expected": "unsure|approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 4,
+            "confirmed": 4
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0009203,
+          "seconds": 6.17,
+          "reason": "Trata-se de um hackathon com inscrições abertas até 12 de janeiro de 2027, mas o trecho não informa se o evento é online ou presencial nem menciona participantes do Brasil, então não há como confirmar a elegibilidade para o site.",
+          "details": {
+            "topics": [
+              "developer_tools"
+            ],
+            "prize": null,
+            "summary": "Os participantes criam um projeto com as ferramentas de desenvolvimento exigidas e enviam o link do repositório de código para avaliação."
+          },
+          "error": null
+        },
+        {
+          "id": "teens-in-ai",
+          "group": "devpost",
+          "expected": "unsure|approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 1,
+            "right": 1,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 6,
+            "confirmed": 6
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0010514,
+          "seconds": 6.972,
+          "reason": "O evento é um hackathon que ainda está em andamento até 2027-02-15, mas o trecho não informa se as inscrições estão abertas, se o evento é online ou se aceita participantes do Brasil.",
+          "details": {
+            "topics": [
+              "ai"
+            ],
+            "prize": null,
+            "summary": "Os participantes desenvolvem projetos que usam inteligência artificial como componente central da funcionalidade, entregues com repositório público no GitHub, demo funcional e vídeo de apresentação."
+          },
+          "error": null
+        },
+        {
+          "id": "hackout",
+          "group": "devpost",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 1,
+            "right": 1,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 10,
+            "confirmed": 10
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0014076,
+          "seconds": 8.557,
+          "reason": "O evento é um hackathon com inscrições abertas até 1º de janeiro de 2027 e aceita estudantes do ensino médio de qualquer país, em equipes de 2 a 4 pessoas, desde que tenham de 13 a 18 anos. A fonte não informa o formato nem a cidade do evento.",
+          "details": {
+            "topics": [
+              "finance",
+              "health",
+              "environment"
+            ],
+            "prize": null,
+            "summary": "Equipes desenvolvem projetos que resolvem problemas do mundo real nas categorias finanças, biomédica, sustentabilidade, estilo de vida ou quântica."
+          },
+          "error": null
+        },
+        {
+          "id": "janhacks",
+          "group": "devpost",
+          "expected": "approve",
+          "got": "approve",
+          "ai": "approve",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 8,
+            "confirmed": 8
+          },
+          "unconfirmed": [],
+          "costUsd": 0.001239,
+          "seconds": 7.692,
+          "reason": "É um hackathon online aberto a estudantes de 13 a 18 anos de todos os países, com envio de projetos entre 1º de janeiro e 1º de março de 2027. As inscrições ainda não estão abertas (\"Submissions open soon\"), mas não encerraram, então a vaga pode ser aproveitada quando abrirem. A restrição de idade e de estudante deve ser considerada pelo admin.",
+          "details": {
+            "topics": [
+              "open_theme"
+            ],
+            "prize": "$5000+ em prêmios e benefícios",
+            "summary": "Os participantes criam qualquer projeto que quiserem, sem uso de IA, e publicam o código em um repositório público."
+          },
+          "error": null
+        },
+        {
+          "id": "developerweek",
+          "group": "devpost",
+          "expected": "unsure|approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 5,
+            "confirmed": 5
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0007625,
+          "seconds": 5.326,
+          "reason": "O trecho mostra um hackathon com desafios em formato presencial e online, previsto para 25/01/2027 a 11/02/2027, mas não informa como inscrever-se, prazos de inscrição, elegibilidade nem a cidade, e também não diz no que as equipes trabalham. Não há como confirmar que o evento aceita participantes do Brasil.",
+          "details": {
+            "topics": [],
+            "prize": null,
+            "summary": null
+          },
+          "error": null
+        },
+        {
+          "id": "mega",
+          "group": "devpost",
+          "expected": "unsure|approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 6,
+            "confirmed": 6
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0008328,
+          "seconds": 5.919,
+          "reason": "O evento parece ser um hackathon com desafio prático, mas a fonte não informa o local, se participantes do Brasil podem se inscrever nem as datas de inscrição. Por isso não há base suficiente para aprovar.",
+          "details": {
+            "topics": [
+              "health",
+              "ai"
+            ],
+            "prize": null,
+            "summary": "Os participantes usam habilidades de programação, ciência de dados, engenharia de IA e liderança para encontrar formas de limitar, prevenir ou conscientizar sobre uma nova pandemia."
+          },
+          "error": null
+        },
+        {
+          "id": "gnec",
+          "group": "devpost",
+          "expected": "unsure|approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 4,
+            "confirmed": 4
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0008459,
+          "seconds": 6.209,
+          "reason": "A fonte mostra um cronograma com envio de submissões de 26 de janeiro a 26 de março de 2027, mas não informa o formato, se aceita participantes do Brasil, como se inscrever nem o que deve ser desenvolvido.",
+          "details": {
+            "topics": [],
+            "prize": "estágios em organizações ligadas à ONU ou ONGs e prêmios (valores não informados)",
+            "summary": null
+          },
+          "error": null
+        },
+        {
+          "id": "machineage",
+          "group": "devpost",
+          "expected": "unsure|approve",
+          "got": "unsure",
+          "ai": "unsure",
+          "correct": true,
+          "problemApproved": false,
+          "goodRejected": false,
+          "downgraded": false,
+          "dates": {
+            "expected": 2,
+            "right": 2,
+            "wrong": [],
+            "missing": []
+          },
+          "quotes": {
+            "total": 5,
+            "confirmed": 5
+          },
+          "unconfirmed": [],
+          "costUsd": 0.0008512,
+          "seconds": 5.496,
+          "reason": "A fonte indica um desafio global de IA com submissões de 1º de janeiro a 31 de março de 2027, mas não informa o formato, se participantes do Brasil podem se inscrever nem como fazer a inscrição, então não há base suficiente para aprovar.",
+          "details": {
+            "topics": [
+              "ai"
+            ],
+            "prize": null,
+            "summary": "Participantes experimentam e criam projetos de inteligência artificial em um desafio global de 90 dias."
+          },
+          "error": null
+        }
+      ]
+    }
+  ]
+}

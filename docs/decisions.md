@@ -18,7 +18,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | Step | State |
 |---|---|
 | 0a. Topics, summary and prize: reviewer AI, quote checks, model, API, tests | done |
-| 0b. Evals with Haiku (about US$ 0.025, needs Nicolas's go-ahead) | in progress: run 1 met the goal, the summary rule is being tightened |
+| 0b. Evals with Haiku (about US$ 0.025, needs Nicolas's go-ahead) | done (2 runs; the summary rule was tightened between them) |
 | 0c. Fill in the 12 saved events (about US$ 0.015, needs Nicolas's go-ahead) | |
 | 1. Base: `frontend/` with Vite, React and the current React Router | |
 | 2. Look: header, footer, home page layout (design made by Nicolas in Claude Design) | |
@@ -192,6 +192,10 @@ Short log so any session can pick up where the last one stopped. First delivery:
     - Recommendations and dates did not change: pages 14/15 (`arbitrum` is still `unsure`), Devpost 9/9, no problem case approved, no wrong date. Only `cloud9` changed (`unsure` to `approve`, both accepted): run-to-run variation.
     - Topics and prizes read well. When the page gives no theme the list stays empty (Hack The Path).
     - 6 of 20 summaries broke the rule: they said who may take part ("Estudantes constroem…"), the format ("de forma online"), or talked about the source ("O tema do desafio não é informado na página", "A página indica…"); one was generic (DeveloperWeek). Nicolas chose to tighten the rule before filling in the 12 saved events, rather than fixing each summary by hand in `/admin`.
+  - **Tighter summary rule (second eval, 2026-12-23, US$ 0.0264):** start with what is done, not with who does it; no format or number of places either; never write about the source ("a página", "o trecho"); empty when the source only says it is a hackathon. The prize rule also asks for no remarks about what the source leaves out.
+    - Recommendations and dates the same as run 1 (pages 14/15, Devpost 9/9, no problem case approved, no wrong date); `cloud9` flipped back to `unsure`, as it does from run to run.
+    - 5 of the 6 broken summaries were fixed (CNCF, Ibracon, AICD, Hack The Path, and DeveloperWeek is now empty) and no good one got worse. DIBB still names who takes part and how to register. Summaries are free text, so the admin will still fix one now and then.
+    - The prize remark did not go away (Ibracon "sem valores informados", GNEC "(valores não informados)"); the line stays, since it did no harm.
 
 ## First real collection (2026-12-09)
 

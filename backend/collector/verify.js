@@ -106,12 +106,16 @@ fields: one entry for each field the source states, and none for the fields it d
 Dates are YYYY-MM-DD. If the year is not written next to the date, use the year the source makes clear (for example in the title or the publication date) and quote the passage with the day and month. If the year cannot be told, leave the date out.
 format: "online", "in_person" or "hybrid". state: the Brazilian state abbreviation, such as "SP".
 eligibility: who may take part when there is a restriction (age, students only, invited teams...), in Brazilian Portuguese; leave it out if anyone can join.
-prize: the prizes in a few words of Brazilian Portuguese, with the amounts as the source writes them (for example "US$ 50.000 em prêmios" or "R$ 10 mil para a equipe vencedora"); leave it out if the source states no prize.
+prize: the prizes in a few words of Brazilian Portuguese, with the amounts as the source writes them (for example "US$ 50.000 em prêmios" or "R$ 10 mil para a equipe vencedora"), and no remarks about what the source leaves out; leave it out if the source states no prize.
 
 topics: up to ${MAX_HACKATHON_TOPICS} topics the source shows the event is about, the main one first, each with a quote that shows it (copied like the field quotes). An empty list if the source does not make the theme clear. Only these topics:
 ${HACKATHON_TOPICS.map((topic) => `- ${topic}: ${TOPIC_HINTS[topic]}`).join("\n")}
 
-summary: one or two sentences in Brazilian Portuguese saying what the participants do in this event (the challenge or the theme), based only on the source. Leave out dates, place, who may take part and prizes, which have their own fields. An empty string if the source does not say.
+summary: one or two sentences in Brazilian Portuguese saying what the participants do in this event (the challenge, the theme or what they build), based only on the source.
+- Start with what is done, not with who does it: "Os participantes criam…" or "Equipes desenvolvem…", never "Estudantes criam…".
+- Leave out dates, place, format (online, in person), who may take part, how many are selected and prizes: they have their own fields.
+- Write only about the event, never about the source: no "a página", "o trecho", "não é informado".
+- An empty string if the source does not say what the participants do, including when it only says the event is a hackathon.
 
 recommendation:
 - "approve": the source describes this specific event; people build a project or prototype in it (hackathon, ideathon, buildathon, datathon, game jam, or an open innovation challenge that takes solutions from people or teams); a person or team can register directly, now or when registration opens; registration has not closed before today; and it happens in Brazil, or online with people from Brazil allowed.
