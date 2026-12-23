@@ -29,6 +29,17 @@ test("a minimal hackathon is valid and starts as pending", async () => {
   assert.equal(hackathon.registrationEnd, null);
   assert.equal(hackathon.format, null);
   assert.equal(hackathon.review, null);
+  assert.deepEqual([...hackathon.topics], []);
+  assert.equal(hackathon.summary, null);
+  assert.equal(hackathon.prize, null);
+});
+
+test("topics come from the site's list, at most 3 and without repeats", async () => {
+  const withTopics = (topics) => new Hackathon({ ...validHackathon(), topics });
+  assert.deepEqual(await errorPaths(withTopics(["ai", "games", "health"])), []);
+  assert.deepEqual(await errorPaths(withTopics(["ai", "space"])), ["topics.1"]);
+  assert.deepEqual(await errorPaths(withTopics(["ai", "games", "health", "web3"])), ["topics"]);
+  assert.deepEqual(await errorPaths(withTopics(["ai", "ai"])), ["topics"]);
 });
 
 test("name, link and dedupeKey are required", async () => {

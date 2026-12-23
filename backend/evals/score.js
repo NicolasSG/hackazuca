@@ -4,7 +4,7 @@
 // Goal for the 15 hand-checked pages: no problem case approved and at least 13 right.
 const GOAL = { group: "pages", minCorrect: 13, maxProblemsApproved: 0 };
 
-// result: { recommendation, aiRecommendation, confirmedValues, evidence, costUsd, seconds, error }
+// result: { recommendation, aiRecommendation, confirmedValues, evidence, summary, costUsd, seconds, error }
 // recommendation is the final one, after the code checked the quotes; "error" or "skipped" when
 // the case did not run.
 function scoreCase(testCase, result) {
@@ -41,6 +41,8 @@ function scoreCase(testCase, result) {
     costUsd: result.costUsd ?? 0,
     seconds: result.seconds ?? null,
     reason: result.reason ?? null,
+    // Not scored (cases.json has no answer key for them): kept to be read by hand.
+    details: { topics: confirmed.topics ?? [], prize: confirmed.prize ?? null, summary: result.summary ?? null },
     error: result.error ?? null,
   };
 }

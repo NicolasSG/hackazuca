@@ -31,7 +31,9 @@ async function setup() {
     ]);
     const event = (name, status) => ({ name, link: `https://example.com/${name}`, dedupeKey: name, status });
     const [open, other, pending, rejected] = await Hackathon.create([
-      { ...event("open-hack", "approved"), city: "Recife", eventStart: "2027-03-01" },
+      {
+        ...event("open-hack", "approved"), city: "Recife", eventStart: "2027-03-01", topics: ["games"], prize: "US$ 1.000",
+      },
       event("other-hack", "approved"),
       event("pending-hack", "pending"),
       event("rejected-hack", "rejected"),
@@ -97,6 +99,8 @@ testWithDatabase("saving an approved hackathon returns it with its public fields
   assert.deepEqual(Object.keys(body).sort(), ["_id", "createdAt", "hackathon"]);
   assert.equal(body.hackathon._id, open);
   assert.equal(body.hackathon.city, "Recife");
+  assert.deepEqual(body.hackathon.topics, ["games"]);
+  assert.equal(body.hackathon.prize, "US$ 1.000");
 
   const allowed = new Set(["_id", ...PUBLIC_HACKATHON_FIELDS.split(" ")]);
   const extra = Object.keys(body.hackathon).filter((key) => !allowed.has(key));

@@ -1,6 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { verifyEvent, buildRequest, checkAnswer } = require("../collector/verify");
+const { HACKATHON_TOPICS } = require("../utils/constants");
 
 const SOURCE = [
   "Page title: Hackathon Smart Agro 2027",
@@ -11,11 +12,14 @@ const SOURCE = [
 // Tests write the answer as { fieldName: field(value, quote) }; toAnswer turns it into the
 // schema's shape: a `fields` list with only the values the source states.
 const field = (value = null, quote = null) => ({ value, quote });
-const FIELD_NAMES = ["name", "organizer", "format", "city", "state", "eligibility", "registrationStart", "registrationEnd", "eventStart", "eventEnd"];
+const topic = (name, quote) => ({ topic: name, quote });
+const FIELD_NAMES = ["name", "organizer", "format", "city", "state", "eligibility", "registrationStart", "registrationEnd", "eventStart", "eventEnd", "prize"];
 const toAnswer = (map) => ({
   fields: FIELD_NAMES
     .filter((name) => map[name]?.value != null)
     .map((name) => ({ field: name, value: map[name].value, quote: map[name].quote ?? "" })),
+  topics: map.topics ?? [],
+  summary: map.summary ?? "",
   reason: map.reason,
   recommendation: map.recommendation,
   sameEvent: map.sameEvent ?? "not_asked",
@@ -85,6 +89,45 @@ test("reject and unsure are kept as the AI said", () => {
   assert.equal(checkAnswer(answer({ recommendation: "unsure" }), SOURCE).recommendation, "unsure");
 });
 
+// --- Topics, summary and prize ---
+
+const AGRO_SOURCE = `${SOURCE}\nO desafio é criar soluções para o agronegócio com dados de satélite. Prêmio de R$ 10 mil para a equipe vencedora.`;
+
+test("the prize and the topics are kept only when their quotes are in the source", () => {
+  const result = checkAnswer(answer({
+    prize: field("R$ 10 mil para a equipe vencedora", "Prêmio de R$ 10 mil para a equipe vencedora"),
+    topics: [topic("agribusiness", "soluções para o agronegócio"), topic("games", "uma game jam de 48 horas")],
+  }), AGRO_SOURCE);
+  assert.equal(result.confirmedValues.prize, "R$ 10 mil para a equipe vencedora");
+  assert.deepEqual(result.confirmedValues.topics, ["agribusiness"]);
+  const topicEvidence = result.evidence.filter((item) => item.field === "topic");
+  assert.deepEqual(topicEvidence.map((item) => [item.value, item.confirmed]), [["agribusiness", true], ["games", false]]);
+  assert.match(result.notes.join(" "), /não confirmado na fonte: tema "games"/);
+});
+
+test("an unconfirmed prize or topic is left out but does not turn approve into unsure", () => {
+  const result = checkAnswer(answer({
+    prize: field("US$ 5.000", "US$ 5.000 em prêmios"),
+    topics: [topic("ai", "inteligência artificial")],
+  }), AGRO_SOURCE);
+  assert.equal(result.recommendation, "approve");
+  assert.equal(result.confirmedValues.prize, undefined);
+  assert.equal(result.confirmedValues.topics, undefined);
+  assert.match(result.notes.join(" "), /não confirmado na fonte: premiação, tema "ai"/);
+});
+
+test("unknown and repeated topics are dropped, and at most 3 are kept, in the AI's order", () => {
+  const names = ["agribusiness", "agribusiness", "space", "environment", "ai", "health"];
+  const result = checkAnswer(answer({ topics: names.map((name) => topic(name, "soluções para o agronegócio")) }), AGRO_SOURCE);
+  assert.deepEqual(result.confirmedValues.topics, ["agribusiness", "environment", "ai"]);
+});
+
+test("the summary is kept as the AI wrote it, and an empty one means none", () => {
+  const written = checkAnswer(answer({ summary: "  Equipes criam soluções para o agronegócio.  " }), SOURCE);
+  assert.equal(written.summary, "Equipes criam soluções para o agronegócio.");
+  assert.equal(checkAnswer(answer({ summary: "" }), SOURCE).summary, null);
+});
+
 const candidate = { name: "Hackathon Smart Agro 2027", link: "https://srpvalley.srp.com.br/noticia/x", eventStart: "2099-01-01" };
 const pageSource = { source: "page", url: candidate.link, text: SOURCE, note: null };
 
@@ -101,6 +144,16 @@ test("the request uses a strict schema and keeps the search dates out", () => {
   assert.match(userMessage, /Today: 2026-12-08/);
   assert.doesNotMatch(userMessage, /2099/);
   assert.match(userMessage, /sameEvent must be "not_asked"/);
+});
+
+test("the schema allows exactly the site's topics, and the prompt explains each one", () => {
+  const body = buildRequest({ candidate, source: pageSource, today: "2026-12-08" });
+  const { schema } = body.response_format.json_schema;
+  assert.deepEqual(schema.properties.topics.items.properties.topic.enum, HACKATHON_TOPICS);
+  const prompt = body.messages[0].content;
+  for (const name of HACKATHON_TOPICS) {
+    assert.match(prompt, new RegExp(`^- ${name}: \\w`, "m"), `${name} is explained`);
+  }
 });
 
 test("verifyEvent builds the review and neutralizes fake <source> tags in the page", async () => {
@@ -121,6 +174,13 @@ test("verifyEvent builds the review and neutralizes fake <source> tags in the pa
   assert.equal(result.costUsd, 0.0009);
   assert.equal(result.sameEvent, null);
   assert.equal(result.aiRecommendation, "approve");
+});
+
+test("verifyEvent returns the summary next to the review", async () => {
+  const summary = "Equipes desenvolvem projetos para o agronegócio.";
+  const fakeChat = async () => ({ content: JSON.stringify(answer({ summary })), costUsd: 0 });
+  const result = await verifyEvent({ candidate, source: pageSource, today: "2026-12-08" }, { chat: fakeChat });
+  assert.equal(result.summary, summary);
 });
 
 test("verifyEvent reports the AI's own recommendation when the code changes it", async () => {
@@ -156,6 +216,7 @@ test("no source means no AI call and an unsure review", async () => {
   assert.equal(result.review.recommendation, "unsure");
   assert.match(result.review.reason, /HTTP 403/);
   assert.equal(result.costUsd, 0);
+  assert.equal(result.summary, null);
 });
 
 test("a cut or invalid answer becomes unsure and its cost is still counted", async () => {

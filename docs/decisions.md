@@ -1,6 +1,6 @@
 # Decisions and status
 
-Short log so any session can pick up where the last one stopped. First delivery: the collector, up to the database (done). Second delivery: the API, checked against the TripleTen rubric in `docs/rubric.md`.
+Short log so any session can pick up where the last one stopped. First delivery: the collector, up to the database (done). Second delivery: the API, checked against the TripleTen rubric in `docs/rubric.md` (done). Third delivery: the front end (stage 3 of the rubric), with the deploy at the end.
 
 ## Status: second delivery (API)
 
@@ -12,6 +12,21 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 4. Favorites (the rubric's "saved data": GET, POST, DELETE by `_id`, owner check) | done |
 | 5. Hackathons (public list of approved events, admin routes to review the pending ones) | done |
 | 6. Rubric review (a subagent checks every item of `docs/rubric.md`), fixes and `README.md` | done |
+
+## Status: third delivery (front end)
+
+| Step | State |
+|---|---|
+| 0a. Topics, summary and prize: reviewer AI, quote checks, model, API, tests | in review |
+| 0b. Evals with Haiku (about US$ 0.02, needs Nicolas's go-ahead) | |
+| 0c. Fill in the 12 saved events (about US$ 0.015, needs Nicolas's go-ahead) | |
+| 1. Base: `frontend/` with Vite, React and the current React Router | |
+| 2. Look: header, footer, home page layout (design made by Nicolas in Claude Design) | |
+| 3. Login: "Entrar" and "Cadastrar" popups, token in `localStorage` checked with `/users/me`, "Sair", `CurrentUserContext` | |
+| 4. Admin page (`/admin`): approve or reject the pending events | |
+| 5. Hackathon list on the home page | |
+| 6. Favorites: save and remove on the cards, protected `/favoritos` page | |
+| 7. Review against the stage 3 rubric (a subagent) | |
 
 ## Status: first delivery (collector)
 
@@ -159,6 +174,20 @@ Short log so any session can pick up where the last one stopped. First delivery:
     - the hackathon list stays public;
     - the JWT secret stays in Vercel's Environment Variables, and the logs go to the console there;
     - stage 3 uses the current React Router, not the v5 API the rubric names.
+
+## Front end (third delivery)
+
+- **The deploy waits until the end** (decided by Nicolas on 2026-12-23), together with the front end. Stage 3 is rejected without review if there is no pull request or no deployed app, so the GitHub repository and the deploy are part of that delivery.
+- **The current React Router, not v5** (decided by Nicolas on 2026-12-18; see `docs/rubric.md`).
+- **The design is made by Nicolas in Claude Design**, from a prompt that lists every screen the rubric needs (popups, "Entrar"/"Sair", the protected page, the admin page), real data from the 12 collected events, and what the code can do (React and plain CSS, no component libraries).
+- **No images:** the events have only text. A page's `og:image` was left out: Devpost pages are never downloaded, many images are generic logos, and showing them means loading another site's art from its server or copying it.
+- **Topics, summary and prize (step 0, decided by Nicolas on 2026-12-23):** the reviewer AI already reads the whole source, so asking for these costs little more.
+  - **Topics:** up to 3 from a fixed list of 16 (`HACKATHON_TOPICS` in `utils/constants.js`, shared by the AI's schema, the model and the admin's edits), main topic first. They are stored in English like the formats; the site shows Portuguese names. Each topic needs a quote found in the source; an unconfirmed one is left out. A fixed list makes a topic filter possible later.
+  - **Summary:** one or two sentences in Portuguese written by the AI, not a quote, so there is nothing to check. The admin reads it before approving and can fix it.
+  - **Prize:** a few words in Portuguese with the amounts as the source writes them, confirmed by a quote like the other fields; without one it stays empty.
+  - **An unconfirmed topic or prize does not turn approve into unsure** (any other unconfirmed field still does). They describe the event but do not decide whether it is listed, and a good event should not become `unsure` because of a badly quoted prize. The admin's note still lists them as not confirmed.
+  - **All three are public fields** (`PUBLIC_HACKATHON_FIELDS`). The admin can fix them in the same `PATCH`; `[]` and `null` clear them.
+  - **The evals do not score them** (`cases.json` has no answer key for them); the results keep them in `details`, to be read by hand.
 
 ## First real collection (2026-12-09)
 

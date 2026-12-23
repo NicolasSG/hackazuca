@@ -69,11 +69,13 @@ async function suggestDateChanges(candidate, stored, ctx) {
 
 function buildDocument(candidate, verification, possibleDuplicate, ctx) {
   // Values confirmed in the source win over the search answer; the rest stays as the search
-  // wrote it, and the admin sees in the review which ones were confirmed.
+  // wrote it, and the admin sees in the review which ones were confirmed. Topics and the prize
+  // come only from the reviewer, and only when confirmed.
   const values = { ...pick(candidate, EVENT_FIELDS), ...verification.confirmedValues, link: candidate.link };
   const closed = closedReason(verification.confirmedValues, ctx.today);
   return {
     ...values,
+    summary: verification.summary ?? null,
     alternateLinks: [],
     status: closed ? "rejected" : "pending", // never "approved": only the admin approves
     rejectedBy: closed ? "rule" : null,

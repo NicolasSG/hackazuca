@@ -65,6 +65,7 @@ async function runModel(model, cases, budget) {
           confirmedValues: out.confirmedValues,
           evidence: out.review.evidence,
           reason: out.review.reason,
+          summary: out.summary,
           costUsd: out.costUsd,
           seconds: (Date.now() - started) / 1000,
         };

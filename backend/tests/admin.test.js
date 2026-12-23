@@ -172,6 +172,25 @@ testWithDatabase("the admin can fix fields before approving, and the AI review s
   assert.equal(body.dedupeKey, hackathon.dedupeKey);
 });
 
+testWithDatabase("the admin can fix the topics, the summary and the prize, or clear them", MODELS, async () => {
+  const { admin } = await setup();
+  const hackathon = await createHackathon({ topics: ["games"], summary: "Resumo errado.", prize: "US$ 1" });
+
+  const fixed = await review(admin, hackathon._id, {
+    topics: ["ai", "health"], summary: "Equipes criam soluções de IA para a saúde.", prize: "R$ 5 mil",
+  });
+  assert.equal(fixed.status, 200);
+  assert.deepEqual(fixed.body.topics, ["ai", "health"]);
+  assert.equal(fixed.body.summary, "Equipes criam soluções de IA para a saúde.");
+  assert.equal(fixed.body.prize, "R$ 5 mil");
+
+  const cleared = await review(admin, hackathon._id, { topics: [], summary: null, prize: null });
+  assert.equal(cleared.status, 200);
+  assert.deepEqual(cleared.body.topics, []);
+  assert.equal(cleared.body.summary, null);
+  assert.equal(cleared.body.prize, null);
+});
+
 testWithDatabase("wrong values are a 400 that names the fields, and nothing changes", MODELS, async () => {
   const { admin } = await setup();
   const hackathon = await createHackathon();
@@ -180,6 +199,10 @@ testWithDatabase("wrong values are a 400 that names the fields, and nothing chan
     [{ rejectionReason: "Sem motivo" }, `${MESSAGES.BAD_REQUEST}: rejectionReason`], // only with status "rejected"
     [{ status: "pending" }, `${MESSAGES.BAD_REQUEST}: status`],
     [{ dedupeKey: "other" }, `${MESSAGES.BAD_REQUEST}: dedupeKey`],
+    [{ topics: ["ai", "space"] }, `${MESSAGES.BAD_REQUEST}: topics.1`], // not on the site's list
+    [{ topics: ["ai", "games", "health", "web3"] }, `${MESSAGES.BAD_REQUEST}: topics`],
+    [{ topics: ["ai", "ai"] }, `${MESSAGES.BAD_REQUEST}: topics.1`],
+    [{ summary: "a".repeat(501) }, `${MESSAGES.BAD_REQUEST}: summary`],
     [{}, MESSAGES.BAD_REQUEST],
   ];
   for (const [body, message] of cases) {

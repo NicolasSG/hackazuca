@@ -61,6 +61,9 @@ const REVIEWS = {
     city: field("João Pessoa", "em João Pessoa"),
     eventStart: field("2027-02-20", "20 e 21 de fevereiro de 2027"),
     eventEnd: field("2027-02-21", "20 e 21 de fevereiro de 2027"),
+    prize: field("Há premiação", "com mentorias e premiação"),
+    topics: [{ topic: "education", quote: "hackathon gratuito para estudantes" }],
+    summary: "Estudantes criam projetos em dois dias de evento.",
     recommendation: "approve",
   },
   [LINKS.cosmo]: {
@@ -80,8 +83,12 @@ const REVIEWS = {
 };
 
 // Turns { fieldName: field(value, quote) } into the reviewer's answer shape.
-const toAnswer = ({ recommendation, sameEvent = "not_asked", ...fields }) => ({
+const toAnswer = ({
+  recommendation, sameEvent = "not_asked", topics = [], summary = "", ...fields
+}) => ({
   fields: Object.entries(fields).map(([name, { value, quote }]) => ({ field: name, value, quote })),
+  topics,
+  summary,
   reason: "Parecer de teste.",
   recommendation,
   sameEvent,
@@ -187,6 +194,13 @@ test("a full collection saves pending and rule-rejected events, never approved o
   assert.equal(cosmo.eligibility, "estudantes a partir de 13 anos");
   assert.equal(cosmo.foundByModel, MODEL_A);
   assert.equal(cosmo.foundInRun, store.runs[0]._id);
+  assert.equal(cosmo.summary, null);
+
+  // Topics, prize and summary come only from the reviewer.
+  const path = byName["Hack The Path"];
+  assert.deepEqual(path.topics, ["education"]);
+  assert.equal(path.prize, "Há premiação");
+  assert.equal(path.summary, "Estudantes criam projetos em dois dias de evento.");
 });
 
 test("devpost pages are never downloaded", async () => {

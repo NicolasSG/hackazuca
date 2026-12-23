@@ -1,5 +1,6 @@
 const { celebrate, Joi, Segments } = require("celebrate");
 const { isIsoDate, isPublicHttpsUrl } = require("../collector/rules");
+const { HACKATHON_TOPICS, MAX_HACKATHON_TOPICS } = require("../utils/constants");
 
 // Request schemas, checked before the controller runs. A request that does not match never
 // reaches it: the central error handler answers 400 with the wrong fields (401 for headers).
@@ -84,6 +85,12 @@ const validateHackathonReview = validate({
     city: optionalText(100),
     state: optionalText(100),
     eligibility: optionalText(300),
+    // The whole list at once; [] clears it.
+    topics: Joi.array().items(Joi.string().valid(...HACKATHON_TOPICS))
+      .max(MAX_HACKATHON_TOPICS)
+      .unique(),
+    summary: optionalText(500),
+    prize: optionalText(200),
     registrationStart: isoDate,
     registrationEnd: isoDate,
     eventStart: isoDate,

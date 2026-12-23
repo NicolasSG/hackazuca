@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const { isIsoDate, isPublicHttpsUrl } = require("../collector/rules");
+const { HACKATHON_TOPICS, MAX_HACKATHON_TOPICS } = require("../utils/constants");
 
 // Dates are "YYYY-MM-DD" strings, not Date: a day without a time becomes UTC midnight
 // and shows as the previous day in São Paulo. Strings in this format also sort correctly.
@@ -66,6 +67,20 @@ const hackathonSchema = new mongoose.Schema(
     city: { type: String, default: null, trim: true },
     state: { type: String, default: null, trim: true },
     eligibility: { type: String, default: null, trim: true }, // e.g. "students aged 13 to 18"
+    // What the event is about, main topic first. The collector saves only topics whose quote it
+    // found in the source (they are in review.evidence).
+    topics: {
+      type: [{ type: String, enum: HACKATHON_TOPICS }],
+      default: [],
+      validate: {
+        validator: (list) => list.length <= MAX_HACKATHON_TOPICS && new Set(list).size === list.length,
+        message: `at most ${MAX_HACKATHON_TOPICS} different topics`,
+      },
+    },
+    // Written by the reviewer AI, in Portuguese, not quoted from the source: the admin reads it
+    // before approving and can fix it.
+    summary: { type: String, default: null, trim: true },
+    prize: { type: String, default: null, trim: true }, // in Portuguese, e.g. "US$ 50.000 em prêmios"
 
     registrationStart: dateField,
     registrationEnd: dateField,

@@ -37,11 +37,22 @@ const MESSAGES = {
   SERVER_ERROR: "Ocorreu um erro no servidor",
 };
 
+// What a hackathon can be about (Hackathon.topics), shared by the reviewer AI, the model and the
+// admin's edits. Stored in English, like the formats; the site shows them in Portuguese.
+const HACKATHON_TOPICS = [
+  "ai", "agribusiness", "health", "education", "environment", "cities", "finance", "government",
+  "social_impact", "games", "entrepreneurship", "arts_culture", "web3", "security",
+  "developer_tools", "open_theme",
+];
+const MAX_HACKATHON_TOPICS = 3;
+
 // The hackathon fields anyone may see. The rest (status, the AI review and its quotes, the
 // duplicate key, suggested changes) is for the admin only. Used by favorites and the public list.
 const PUBLIC_HACKATHON_FIELDS = [
-  "name", "link", "organizer", "format", "city", "state", "eligibility",
+  "name", "link", "organizer", "format", "city", "state", "eligibility", "topics", "summary", "prize",
   "registrationStart", "registrationEnd", "eventStart", "eventEnd",
 ].join(" ");
 
-module.exports = { STATUS, MESSAGES, PUBLIC_HACKATHON_FIELDS };
+module.exports = {
+  STATUS, MESSAGES, HACKATHON_TOPICS, MAX_HACKATHON_TOPICS, PUBLIC_HACKATHON_FIELDS,
+};

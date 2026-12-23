@@ -1,6 +1,6 @@
 # Hackathon aggregator (TripleTen final project)
 
-Full-stack site that lists hackathons for people in Brazil. The backend collector is done: AI web search → validation → duplicate check → read the source → a second AI checks it with quotes → saved as `pending` for Nicolas to approve. Now building the API (Express), which must meet the TripleTen rubric in `docs/rubric.md`. Status and every decision: `docs/decisions.md` (read it first in a new session).
+Full-stack site that lists hackathons for people in Brazil. The backend collector is done: AI web search → validation → duplicate check → read the source → a second AI checks it with quotes → saved as `pending` for Nicolas to approve. The API (Express) is done and meets stage 2 of the TripleTen rubric in `docs/rubric.md`; now building the front end (stage 3). Status and every decision: `docs/decisions.md` (read it first in a new session).
 
 ## Stack and commands (run in `backend/`)
 - Node ≥ 22.12 (celebrate 16 is an ES module loaded with `require`), CommonJS, async/await only. Mongoose 9 on local MongoDB (`mongodb://localhost:27017/hackathons`), Joi, cheerio, OpenRouter for the AIs.

@@ -55,6 +55,15 @@ test("an approve turned into unsure by the checks is a miss, and is reported", (
   assert.equal(scoreCase(good, { recommendation: "reject" }).goodRejected, true);
 });
 
+test("topics, prize and summary are kept to be read, without changing the score", () => {
+  const item = scoreCase(good, {
+    recommendation: "approve", confirmedValues: { topics: ["ai"], prize: "R$ 5 mil" }, summary: "Equipes criam soluções de IA.",
+  });
+  assert.equal(item.correct, true);
+  assert.deepEqual(item.details, { topics: ["ai"], prize: "R$ 5 mil", summary: "Equipes criam soluções de IA." });
+  assert.deepEqual(scoreCase(good, { recommendation: "approve" }).details, { topics: [], prize: null, summary: null });
+});
+
 test("summaries are split by group and check the goal on the pages", () => {
   const pagesRight = Array.from({ length: 13 }, (_, index) => scoreCase({ ...good, id: `g${index}` }, {
     recommendation: "approve", confirmedValues: { eventStart: "2026-12-11" }, costUsd: 0.001, seconds: 2,

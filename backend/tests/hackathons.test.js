@@ -24,7 +24,13 @@ let created = false;
 async function setup() {
   if (!created) {
     await Hackathon.create([
-      event("later-deadline", "approved", { registrationEnd: day(10) }),
+      event("later-deadline", "approved", {
+        registrationEnd: day(10),
+        topics: ["ai", "health"],
+        summary: "Equipes criam soluções de IA para a saúde.",
+        prize: "R$ 10 mil para a equipe vencedora",
+        review: { source: "page", recommendation: "approve", reason: "Parecer só para o admin." },
+      }),
       event("undated", "approved"),
       event("soon-deadline", "approved", { registrationEnd: day(3), eventStart: day(20) }),
       event("registration-closed", "approved", { registrationEnd: day(-5), eventStart: day(5) }),
@@ -67,4 +73,8 @@ testWithDatabase("the list shows only the public fields", [Hackathon], async () 
     const extra = Object.keys(hackathon).filter((key) => !allowed.has(key));
     assert.deepEqual(extra, [], `${hackathon.name} has no status, review or other admin field`);
   }
+  const described = body.find((hackathon) => hackathon.name === "later-deadline");
+  assert.deepEqual(described.topics, ["ai", "health"]);
+  assert.equal(described.summary, "Equipes criam soluções de IA para a saúde.");
+  assert.equal(described.prize, "R$ 10 mil para a equipe vencedora");
 });
