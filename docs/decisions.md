@@ -17,8 +17,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 
 | Step | State |
 |---|---|
-| 0a. Topics, summary and prize: reviewer AI, quote checks, model, API, tests | in review |
-| 0b. Evals with Haiku (about US$ 0.02, needs Nicolas's go-ahead) | |
+| 0a. Topics, summary and prize: reviewer AI, quote checks, model, API, tests | done |
+| 0b. Evals with Haiku (about US$ 0.025, needs Nicolas's go-ahead) | in progress: run 1 met the goal, the summary rule is being tightened |
 | 0c. Fill in the 12 saved events (about US$ 0.015, needs Nicolas's go-ahead) | |
 | 1. Base: `frontend/` with Vite, React and the current React Router | |
 | 2. Look: header, footer, home page layout (design made by Nicolas in Claude Design) | |
@@ -188,6 +188,10 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **An unconfirmed topic or prize does not turn approve into unsure** (any other unconfirmed field still does). They describe the event but do not decide whether it is listed, and a good event should not become `unsure` because of a badly quoted prize. The admin's note still lists them as not confirmed.
   - **All three are public fields** (`PUBLIC_HACKATHON_FIELDS`). The admin can fix them in the same `PATCH`; `[]` and `null` clear them.
   - **The evals do not score them** (`cases.json` has no answer key for them); the results keep them in `details`, to be read by hand.
+  - **First eval with them (2026-12-23, Haiku, US$ 0.0253, up from 0.0201 because the prompt and the answer are longer):**
+    - Recommendations and dates did not change: pages 14/15 (`arbitrum` is still `unsure`), Devpost 9/9, no problem case approved, no wrong date. Only `cloud9` changed (`unsure` to `approve`, both accepted): run-to-run variation.
+    - Topics and prizes read well. When the page gives no theme the list stays empty (Hack The Path).
+    - 6 of 20 summaries broke the rule: they said who may take part ("Estudantes constroem…"), the format ("de forma online"), or talked about the source ("O tema do desafio não é informado na página", "A página indica…"); one was generic (DeveloperWeek). Nicolas chose to tighten the rule before filling in the 12 saved events, rather than fixing each summary by hand in `/admin`.
 
 ## First real collection (2026-12-09)
 
