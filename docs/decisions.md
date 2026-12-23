@@ -19,7 +19,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 |---|---|
 | 0a. Topics, summary and prize: reviewer AI, quote checks, model, API, tests | done |
 | 0b. Evals with Haiku (about US$ 0.025, needs Nicolas's go-ahead) | done (2 runs; the summary rule was tightened between them) |
-| 0c. Fill in the 12 saved events (about US$ 0.015, needs Nicolas's go-ahead) | |
+| 0c. Fill in the 12 saved events (about US$ 0.015, needs Nicolas's go-ahead) | done (US$ 0.0175) |
 | 1. Base: `frontend/` with Vite, React and the current React Router | |
 | 2. Look: header, footer, home page layout (design made by Nicolas in Claude Design) | |
 | 3. Login: "Entrar" and "Cadastrar" popups, token in `localStorage` checked with `/users/me`, "Sair", `CurrentUserContext` | |
@@ -196,6 +196,11 @@ Short log so any session can pick up where the last one stopped. First delivery:
     - Recommendations and dates the same as run 1 (pages 14/15, Devpost 9/9, no problem case approved, no wrong date); `cloud9` flipped back to `unsure`, as it does from run to run.
     - 5 of the 6 broken summaries were fixed (CNCF, Ibracon, AICD, Hack The Path, and DeveloperWeek is now empty) and no good one got worse. DIBB still names who takes part and how to register. Summaries are free text, so the admin will still fix one now and then.
     - The prize remark did not go away (Ibracon "sem valores informados", GNEC "(valores não informados)"); the line stays, since it did no harm.
+  - **Filling in the 12 events saved before (2026-12-23, `npm run backfill`, `scripts/backfillDetails.js`):**
+    - Two steps, so what Nicolas reads is what gets written. `--from-search=<saved search>` reads every source again (pages; the saved excerpts for Devpost, never fetched), asks the reviewer, writes nothing and saves a plan to `logs/`. `--apply=<plan>` writes that plan with no AI call. A dry run followed by a real run would have paid twice and saved summaries nobody had read, since the AI answers a little differently every time.
+    - It writes only topics, summary, prize and their evidence, and only to pending or approved events that have no `summary` field yet (saved before the change). Status, dates, the recommendation and the reason are never touched; an existing summary (the admin's) is never overwritten; a second `--apply` changes nothing.
+    - Result: 12 of 12 filled in with the 2026-12-09 search, US$ 0.0175, every topic and prize quote confirmed, no summary broke the rule. All 12 are still `pending` with their stored recommendations.
+    - For the admin: MACHINE AGE is stored as `unsure`, but the reviewer would now say approve (not changed). TICNES AI (recommended reject) has a European Portuguese source: its prize says "propinas" (tuition there, bribes in Brazil) and its summary "utilizador". Hack The Path's summary says "judges".
 
 ## First real collection (2026-12-09)
 
