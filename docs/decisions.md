@@ -20,12 +20,13 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 0a. Topics, summary and prize: reviewer AI, quote checks, model, API, tests | done |
 | 0b. Evals with Haiku (about US$ 0.025, needs Nicolas's go-ahead) | done (2 runs; the summary rule was tightened between them) |
 | 0c. Fill in the 12 saved events (about US$ 0.015, needs Nicolas's go-ahead) | done (US$ 0.0175) |
-| 1. Base: `frontend/` with Vite, React and the current React Router | |
-| 2. Look: header, footer, home page layout (design made by Nicolas in Claude Design) | |
+| 0d. API: the public list also returns ended events, for "Finalizado" | done |
+| 1. Base: `frontend/` with Vite, React and the current React Router; design reference in `docs/design/`, local fonts, logo | |
+| 2. Look: header, hero, footer, page layout for desktop and phone, "Como conferimos os eventos" page | |
 | 3. Login: "Entrar" and "Cadastrar" popups, token in `localStorage` checked with `/users/me`, "Sair", `CurrentUserContext` | |
-| 4. Admin page (`/admin`): approve or reject the pending events | |
-| 5. Hackathon list on the home page | |
-| 6. Favorites: save and remove on the cards, protected `/favoritos` page | |
+| 4. Hackathon list: cards, filters (Situação, Duração, Formato) and sorting, all in the browser | |
+| 5. Favorites: save and remove on the cards, protected `/favoritos` page | |
+| 6. Admin page (`/admin`): approve or reject the pending events | |
 | 7. Review against the stage 3 rubric (a subagent) | |
 
 ## Status: first delivery (collector)
@@ -150,9 +151,9 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **`requireDatabase` sits in each route, right after the validation** (`routes/users.js` too), so an invalid request is answered without opening a database connection.
   - **Newest first, with `_id` as the tie-breaker:** two favorites saved in the same millisecond would otherwise come in any order.
 - **Hackathons and admin (step 5, decided by Nicolas on 2026-12-18):**
-  - **`GET /api/hackathons` is public** and lists approved events that have not ended, with only `PUBLIC_HACKATHON_FIELDS`. The last date known decides: the end, or else the start, or else the registration deadline; an event with no date stays, since nothing says it is over. "Today" is São Paulo time, and an event that ends today is still listed.
-  - **Order: the next date that matters,** that is, the registration deadline while it is open, then the start, then the end. Events with none of them in the future go last; ties by name. Sorted in code, not in MongoDB: a few hundred events at most, and the rule reads more clearly as a function.
-  - **No filters or pages yet:** the rubric does not ask for them, and they will be made for what the site's screens use.
+  - **`GET /api/hackathons` is public** and lists approved events, with only `PUBLIC_HACKATHON_FIELDS`. Until 2026-12-23 it left out ended events; now it lists them too, for the site's "Finalizado" filter (see "Front end"). Order: coming and ongoing events by their next date, then events with no date, then ended ones, the most recent first. An event has ended when its last known date (the end, or else the start, or else the registration deadline) is before today; "today" is São Paulo time, so an event that ends today is still on.
+  - **The next date that matters** is the registration deadline while it is open, then the start, then the end; ties by name. Sorted in code, not in MongoDB: a few hundred events at most, and the rule reads more clearly as a function.
+  - **No filters or pages in the API:** the site filters and sorts the list itself (see "Front end"). Pages can come when the list grows.
   - **Nobody becomes admin through the API:** `npm run make-admin -- <email>` changes the role in the database in `DB_URL`, so it also works on Atlas after the deploy. It prints the database name and host (never `DB_URL`, which holds the password).
   - **`requireAdmin` reads the role from the database on every request,** so a promotion or demotion works at once with the same token. A non-admin gets 403 (`ADMIN_ONLY`); a token whose user was deleted gets 401. On the admin routes the role check comes before the validation, so a non-admin learns nothing about what they accept.
   - **`GET /api/admin/hackathons?status=pending`** (the default; also `approved` or `rejected`) returns everything, newest first: the AI review with its quotes, the suggested changes, and the possible duplicate's name, link and status.
@@ -180,6 +181,15 @@ Short log so any session can pick up where the last one stopped. First delivery:
 - **The deploy waits until the end** (decided by Nicolas on 2026-12-23), together with the front end. Stage 3 is rejected without review if there is no pull request or no deployed app, so the GitHub repository and the deploy are part of that delivery.
 - **The current React Router, not v5** (decided by Nicolas on 2026-12-18; see `docs/rubric.md`).
 - **The design is made by Nicolas in Claude Design**, from a prompt that lists every screen the rubric needs (popups, "Entrar"/"Sair", the protected page, the admin page), real data from the 12 collected events, and what the code can do (React and plain CSS, no component libraries).
+- **The design (received 2026-12-23, "B refinada · 1280"):** home page only, desktop at 1280 px. Answers by Nicolas the same day:
+  - **The site is called Hackazuca**, with the logo from the design (a light bulb in Brazil's colors). Colors `#14369C` (blue), `#E6ECFB` (light blue), `#1B1B1F` (text); Fraunces for headings and Inter for text (both under the SIL Open Font License, served with the site, not loaded from Google).
+  - **Filters and sorting in the browser,** from the dates and the format; the API does not filter. Situação (Inscrições abertas, Em breve, Encerrado, Finalizado), Duração and Formato stay. **"Quem pode" is left out for now:** `eligibility` is free text ("estudantes de 13 a 18 anos") and cannot be sorted into "Ensino médio", "16+" and "18+" reliably; the card still shows that text.
+  - **"Finalizado" stays:** an event whose dates have passed is still listed, shown as finished. So the public list now returns ended events too (step 0d).
+  - **No summary on the card** ("não precisa"). It stays in the data and the admin sees it.
+  - **The screens the design lacks** (signin and signup popups, the header after login, `/favoritos`, `/admin`) are made by Claude in the same style; Nicolas adjusts them after seeing them.
+  - **The layout adapts to phones,** though the rubric does not ask for it: filters above the list, the card's columns stacked.
+  - **The footer's "Como conferimos os eventos" link gets a short page** about the AI collection and the manual review.
+  - **The admin page comes after the list and the favorites** (decided by Nicolas). So the list has data while it is built, **Nicolas approved all 12 saved events** ("pode aprovar todos por enquanto, depois eu removo se precisar"). Claude applied it to the local database with the same change as the admin route (`status: approved`, `rejectedBy` and `rejectionReason` null). Worth a look later in `/admin`: TICNES AI (recommended reject), MACHINE AGE and Maratona UFRGS (`unsure`), and InnovArt, whose dates (2026-08-23 to 2027-01-02 for a one-day event, from a listing page) look wrong.
 - **No images:** the events have only text. A page's `og:image` was left out: Devpost pages are never downloaded, many images are generic logos, and showing them means loading another site's art from its server or copying it.
 - **Topics, summary and prize (step 0, decided by Nicolas on 2026-12-23):** the reviewer AI already reads the whole source, so asking for these costs little more.
   - **Topics:** up to 3 from a fixed list of 16 (`HACKATHON_TOPICS` in `utils/constants.js`, shared by the AI's schema, the model and the admin's edits), main topic first. They are stored in English like the formats; the site shows Portuguese names. Each topic needs a quote found in the source; an unconfirmed one is left out. A fixed list makes a topic filter possible later.

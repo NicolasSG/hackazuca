@@ -1,4 +1,4 @@
-# Agregador de hackathons
+# Hackazuca
 
 Projeto final da TripleTen: um site que reúne hackathons abertos a quem está no Brasil.
 
@@ -52,7 +52,7 @@ Todas ficam sob `/api`. As rotas com login exigem o cabeçalho `Authorization: B
 |---|---|---|
 | `POST /signup` | não | Cria um usuário com `email`, `password` (8 a 72 caracteres) e `name` (2 a 30). Devolve `_id`, `email`, `name` e `role`, nunca a senha. |
 | `POST /signin` | não | Recebe `email` e `password` e devolve `{ token }`, válido por 7 dias |
-| `GET /hackathons` | não | Lista os hackathons aprovados que ainda não terminaram, pela próxima data importante |
+| `GET /hackathons` | não | Lista os hackathons aprovados: primeiro os próximos, pela próxima data importante; depois os sem data; por último os que já terminaram, do mais recente ao mais antigo |
 | `GET /users/me` | sim | E-mail, nome e papel do usuário logado |
 | `GET /favorites` | sim | Os favoritos do usuário, cada um com os dados públicos do hackathon, do mais recente ao mais antigo |
 | `POST /favorites` | sim | Salva um hackathon aprovado: `{ "hackathonId": "..." }` |

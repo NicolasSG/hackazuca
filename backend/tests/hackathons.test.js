@@ -38,6 +38,7 @@ async function setup() {
       event("ends-today", "approved", { eventEnd: day(0) }),
       event("ended", "approved", { eventEnd: day(-1) }),
       event("started-no-end", "approved", { eventStart: day(-1) }),
+      event("ended-long-ago", "approved", { eventStart: day(-32), eventEnd: day(-30) }),
       event("pending-future", "pending", { registrationEnd: day(3) }),
       event("rejected-future", "rejected", { registrationEnd: day(3) }),
     ]);
@@ -52,7 +53,7 @@ testWithDatabase("anyone can list the hackathons, with no login", [Hackathon], a
   assert.ok(Array.isArray(body));
 });
 
-testWithDatabase("the list has approved events that have not ended, soonest first, undated last", [Hackathon], async () => {
+testWithDatabase("the list has every approved event: coming soonest first, then undated, then ended", [Hackathon], async () => {
   await setup();
   const { body } = await request("GET", "/hackathons");
   assert.deepEqual(body.map((hackathon) => hackathon.name), [
@@ -62,6 +63,9 @@ testWithDatabase("the list has approved events that have not ended, soonest firs
     "registration-closed", // registration closed, but it starts in 5 days
     "later-deadline", // registration closes in 10 days
     "undated", // nothing says it is over
+    "ended", // ended yesterday (ties with the next one, so by name)
+    "started-no-end", // its only date, the start, was yesterday
+    "ended-long-ago", // ended a month ago: the most recent ended ones come first
   ]);
 });
 
