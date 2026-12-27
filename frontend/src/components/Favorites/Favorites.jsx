@@ -2,7 +2,9 @@
 function Favorites() {
   return (
     <main className="content">
-      <h1>Meus favoritos</h1>
+      <section className="article">
+        <h1 className="article__title">Meus favoritos</h1>
+      </section>
     </main>
   );
 }

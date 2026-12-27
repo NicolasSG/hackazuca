@@ -2,6 +2,12 @@
 @import url("./vendor/fonts.css");
 
 @import url("./blocks/page.css");
+@import url("./blocks/header.css");
+@import url("./blocks/content.css");
+@import url("./blocks/hero.css");
+@import url("./blocks/catalog.css");
+@import url("./blocks/article.css");
+@import url("./blocks/footer.css");
 
 /* The design's colors and fonts (docs/design/), shared by every block. */
 :root {
@@ -15,6 +21,22 @@
   --color-background: #fff;
   --font-heading: "Fraunces", Georgia, serif;
   --font-text: "Inter", Arial, sans-serif;
+
+  /* Space on each side of the content: 56px as in the design, and on screens wider than its
+     1280px the content stays 1168px wide, centered, while the colored bands go edge to edge. */
+  --side-padding: max(56px, calc((100% - 1168px) / 2));
+}
+
+@media screen and (max-width: 1023px) {
+  :root {
+    --side-padding: 32px;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  :root {
+    --side-padding: 20px;
+  }
 }
 
 *,

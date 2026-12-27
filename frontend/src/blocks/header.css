@@ -1,0 +1,42 @@
+.header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--side-padding);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__home-link {
+  display: block;
+  border-radius: 8px;
+}
+
+.header__logo {
+  display: block;
+  width: auto;
+  height: 50px;
+}
+
+.header__button {
+  height: 40px;
+  padding: 0 20px;
+  border: 1.5px solid var(--color-blue);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-blue);
+  font: 600 15px var(--font-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.header__button:hover {
+  background: var(--color-blue-light);
+}
+
+@media screen and (max-width: 599px) {
+  .header__logo {
+    height: 40px;
+  }
+}

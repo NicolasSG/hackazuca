@@ -39,7 +39,7 @@ Em outro terminal, o site:
 ```bash
 cd frontend
 npm install
-npm run dev     # site em http://localhost:5173, usando a API local
+npm run dev     # abre o site no navegador, em http://localhost:5173, usando a API local
 ```
 
 - `npm start` sobe a mesma API sem reiniciar sozinha.

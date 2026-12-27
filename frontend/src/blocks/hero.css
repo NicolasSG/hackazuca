@@ -1,0 +1,67 @@
+.hero {
+  padding: 64px var(--side-padding) 48px;
+  background: var(--color-blue-light);
+}
+
+.hero__eyebrow {
+  margin: 0 0 16px;
+  color: var(--color-blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  max-width: 900px;
+  margin: 0 0 20px;
+  color: var(--color-blue);
+  font-family: var(--font-heading);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.hero__highlight {
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--color-blue);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
+}
+
+.hero__text {
+  max-width: 660px;
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 1023px) {
+  .hero__title {
+    font-size: 48px;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .hero {
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+
+  .hero__title {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .hero__highlight {
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .hero__text {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,4 @@
+/* The <main> of every page: it takes the free height, so the footer stays at the bottom. */
+.content {
+  flex: 1 0 auto;
+}
