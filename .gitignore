@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# The site's build (npm run build in frontend/)
+dist/
+
 # Environment variables: API keys and database URL
 .env
 .env.*

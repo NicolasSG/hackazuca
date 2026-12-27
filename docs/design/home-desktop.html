@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hackazuca · B refinada · Desktop</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid #1B1B1F;outline-offset:3px}
+a{color:#1B1B1F}
+.page{width:1280px;height:3800px;background:#FFFFFF;color:#1B1B1F;font-family:Inter,sans-serif;display:flex;flex-direction:column}
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;border-bottom:1px solid #D4D4D8}
+.logo{display:block;height:44px;width:auto}
+.entrar{height:40px;padding:0 20px;border:1.5px solid #14369C;border-radius:999px;background:#FFFFFF;color:#14369C;font:600 15px Inter,sans-serif;cursor:pointer}
+.hero{background:#E6ECFB;padding:64px 56px 48px}
+.eyebrow{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#14369C}
+.hero h1{color:#14369C;margin:0 0 20px;font-family:Fraunces,serif;font-weight:700;font-size:64px;line-height:1.04;letter-spacing:-.02em;max-width:900px}
+.hero h1 em{font-style:italic;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-color:#14369C}
+.hero p{margin:0;font-size:19px;line-height:1.5;color:#3F3F46;max-width:660px}
+.shead{padding:40px 56px 16px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid #1B1B1F}
+.shead h2{margin:0;font-family:Fraunces,serif;font-weight:700;font-size:36px;letter-spacing:-.01em}
+.shead p{margin:0;font-size:15px;color:#52525B}
+.main{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:0 56px;flex:1}
+.filtros{display:flex;flex-direction:column;gap:24px;padding-top:22px}
+.frow{display:flex;flex-wrap:wrap;gap:8px}
+.flab{display:block;width:100%;margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#52525B}
+.fb{height:36px;padding:0 14px;border:1px solid #A1A1AA;border-radius:999px;background:#FFFFFF;color:#1B1B1F;font:600 14px Inter,sans-serif;cursor:pointer}
+.fb.on{background:#E6ECFB;border-color:#14369C;color:#14369C}
+.fim{flex-direction:column;align-items:flex-start;gap:8px;padding-top:16px;border-top:1px solid #E4E4E7}
+.cont{margin:0;font-size:14px;color:#52525B}
+.limpar{border:0;background:transparent;color:#52525B;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.lista{padding:0;display:flex;flex-direction:column;gap:14px}.ordem{display:flex;align-items:center;justify-content:flex-end;gap:10px}.sel{height:36px;padding:0 12px;border:1px solid #A1A1AA;border-radius:8px;background:#FFFFFF;color:#1B1B1F;font:500 14px Inter,sans-serif}.olab{margin-right:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#52525B}
+.item{display:grid;grid-template-columns:130px 1fr 220px;gap:24px;padding:22px 24px;border:1px solid #CACAD0;border-radius:12px;background:#FFFFFF;align-items:start}
+.when{margin:0;font-size:12px;font-weight:700;color:#14369C;text-transform:uppercase;letter-spacing:.06em}
+.day{margin:4px 0 0;font-family:Fraunces,serif;font-weight:700;font-size:40px;line-height:1.05;color:#1B1B1F}
+.yr{margin:0;font-size:14px;color:#52525B}
+.fmt{margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#52525B}
+.item h3{margin:6px 0 4px;font-family:Fraunces,serif;font-weight:700;font-size:26px;line-height:1.18;letter-spacing:-.01em}
+.org{margin:0 0 12px;font-size:15px;color:#52525B}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tg{height:32px;padding:0 12px;border:1px solid #A1A1AA;border-radius:999px;background:#FFFFFF;color:#1B1B1F;font:600 13px Inter,sans-serif;cursor:pointer}
+.tg.key{border:1.5px solid #14369C;color:#14369C}
+.tg.on{background:#E6ECFB;border-color:#14369C;color:#14369C}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px dashed #A1A1AA;border-radius:999px;color:#52525B;font:500 13px Inter,sans-serif}
+.temas{display:flex;margin-bottom:12px}
+.info{display:grid;gap:4px;font-size:14px;line-height:1.45;color:#3F3F46}
+.info p{margin:0}
+.info b{font-weight:700;color:#1B1B1F}
+.acts{display:flex;flex-direction:column;gap:10px}
+.site{height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;white-space:nowrap;border:1.5px solid #1B1B1F;border-radius:999px;color:#1B1B1F;font-weight:600;font-size:14px;text-decoration:none}
+.fav{height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#1B1B1F;font:600 15px Inter,sans-serif;cursor:pointer;padding:0}
+.fav svg{color:#14369C}
+.foot{margin-top:auto;padding:28px 56px;border-top:1px solid #D4D4D8;display:flex;justify-content:space-between;font-size:14px;color:#52525B}
+.foot a{color:#1B1B1F}
+</style>
+</helmet>
+<div class="page">
+<header class="top">
+<img class="logo" src="./logo-hackazuca.png" width="240" height="80" alt="Hackazuca" style="height: 50px">
+<button class="entrar" type="button">Entrar</button>
+</header>
+
+<section class="hero">
+<p class="eyebrow">SEU RASTREADOR DE HACKATHONS</p>
+<h1 style="color: #14369c">Hackathons abertos para brazucas, dentro e fora do <em>Brasil</em></h1>
+<p>O Hackazuca reúne hackathons online e presenciais com inscrições abertas para brasileiros.</p>
+</section>
+
+<section class="shead">
+<h2>Próximos hackathons</h2>
+</section>
+
+<div class="main"><aside class="filtros" aria-label="Filtros">
+<div class="frow"><span class="flab">Situação</span><button class="fb on" type="button" aria-pressed="true">Todos</button><button class="fb" type="button" aria-pressed="false">Inscrições abertas</button><button class="fb" type="button" aria-pressed="false">Em breve</button><button class="fb" type="button" aria-pressed="false">Encerrado</button><button class="fb" type="button" aria-pressed="false">Finalizado</button></div>
+<div class="frow"><span class="flab">Duração</span><button class="fb on" type="button" aria-pressed="true">Todas</button><button class="fb" type="button" aria-pressed="false">Até 3 dias</button><button class="fb" type="button" aria-pressed="false">Até 1 semana</button><button class="fb" type="button" aria-pressed="false">Até 1 mês</button><button class="fb" type="button" aria-pressed="false">Mais de 1 mês</button></div>
+<div class="frow"><span class="flab">Formato</span><button class="fb on" type="button" aria-pressed="true">Todos</button><button class="fb" type="button" aria-pressed="false">Online</button><button class="fb" type="button" aria-pressed="false">Presencial</button><button class="fb" type="button" aria-pressed="false">Híbrido</button></div>
+<div class="frow"><span class="flab">Quem pode</span><button class="fb on" type="button" aria-pressed="true">Todos</button><button class="fb" type="button" aria-pressed="false">Ensino médio</button><button class="fb" type="button" aria-pressed="false">16 anos ou mais</button><button class="fb" type="button" aria-pressed="false">18 anos ou mais</button></div>
+<div class="frow fim"><p class="cont">Mostrando 7 de 7 hackathons</p><button class="limpar" type="button">Limpar filtros</button></div>
+</aside>
+
+<section class="lista"><div class="ordem"><label class="olab" for="ordem">Ordenar por</label><select id="ordem" class="sel"><option selected="">Prazo de inscrição</option><option>Data do evento</option><option>Duração (menor primeiro)</option><option>Nome (A–Z)</option></select></div>
+
+<article class="item">
+<div><p class="when">Inscrições até</p><p class="day">12 jan</p><p class="yr">2027</p></div>
+<div><p class="fmt">Local: online</p><h3>Cloud9 x JetBrains: Sky's The Limit Hackathon 2026</h3><p class="org">Organizado por Cloud9</p>
+<div class="chips"><button class="tg on" type="button" aria-pressed="true">Inscrições abertas</button><button class="tg" type="button" aria-pressed="false">Mais de 1 mês</button><button class="tg" type="button" aria-pressed="false">Online</button><button class="tg key" type="button" aria-pressed="false">18 anos ou mais</button><span class="chip">Premiação: [a preencher]</span></div><div class="temas"><span class="chip">Temas: [a preencher]</span></div>
+<div class="info"><p><b>Evento:</b> 17/11/2026 a 12/01/2027</p></div></div>
+<div class="acts"><a class="site" href="#">Ver no site do evento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button class="fav" type="button" aria-pressed="false" aria-label="Salvar nos favoritos: Cloud9 x JetBrains"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Favoritar</button></div>
+</article>
+
+<article class="item">
+<div><p class="when">Inscrições até</p><p class="day">16 jan</p><p class="yr">2027</p></div>
+<div><p class="fmt">Local: online</p><h3>AI for Human Impact: A Global BASIS Hackathon</h3><p class="org">Organizado por NNEA (Stanford-affiliated)</p>
+<div class="chips"><button class="tg on" type="button" aria-pressed="true">Inscrições abertas</button><button class="tg" type="button" aria-pressed="false">Até 1 semana</button><button class="tg" type="button" aria-pressed="false">Online</button><button class="tg key" type="button" aria-pressed="false">Ensino médio</button><span class="chip">Premiação: [a preencher]</span></div><div class="temas"><span class="chip">Temas: [a preencher]</span></div>
+<div class="info"><p><b>Evento:</b> 06/02/2027 a 12/02/2027</p></div></div>
+<div class="acts"><a class="site" href="#">Ver no site do evento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button class="fav" type="button" aria-pressed="false" aria-label="Salvar nos favoritos: AI for Human Impact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Favoritar</button></div>
+</article>
+
+<article class="item">
+<div><p class="when">Inscrições até</p><p class="day">20 jan</p><p class="yr">2027</p></div>
+<div><p class="fmt">Local: Manaus, AM</p><h3>Ocean Game Jam 2027</h3><p class="org">Organizado por isagamedev</p>
+<div class="chips"><button class="tg on" type="button" aria-pressed="true">Inscrições abertas</button><button class="tg" type="button" aria-pressed="false">Até 1 mês</button><button class="tg" type="button" aria-pressed="false">Híbrido</button><button class="tg key" type="button" aria-pressed="false">18 anos ou mais</button><span class="chip">Premiação: [a preencher]</span></div><div class="temas"><span class="chip">Temas: [a preencher]</span></div>
+<div class="info"><p><b>Evento:</b> 25/01/2027 a 01/02/2027</p></div></div>
+<div class="acts"><a class="site" href="#">Ver no site do evento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button class="fav" type="button" aria-pressed="false" aria-label="Salvar nos favoritos: Ocean Game Jam 2027"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Favoritar</button></div>
+</article>
+
+<article class="item">
+<div><p class="when">Inscrições até</p><p class="day">22 jan</p><p class="yr">2027</p></div>
+<div><p class="fmt">Local: online</p><h3>InovaCAR: Soluções para o Futuro do Cadastro Ambiental Rural</h3><p class="org">Organizado por Enap e Impact Hub Brasil</p>
+<div class="chips"><button class="tg on" type="button" aria-pressed="true">Inscrições abertas</button><span class="chip">Duração não informada</span><button class="tg" type="button" aria-pressed="false">Online</button><button class="tg key" type="button" aria-pressed="false">18 anos ou mais</button><span class="chip">Premiação: [a preencher]</span></div><div class="temas"><span class="chip">Temas: [a preencher]</span></div>
+<div class="info"><p><b>Evento:</b> a partir de 01/03/2027 (fim não informado)</p></div></div>
+<div class="acts"><a class="site" href="#">Ver no site do evento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button class="fav" type="button" aria-pressed="false" aria-label="Salvar nos favoritos: InovaCAR"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Favoritar</button></div>
+</article>
+
+<article class="item">
+<div><p class="when">Inscrições abrem em</p><p class="day">1 jan</p><p class="yr">2027</p></div>
+<div><p class="fmt">Local: João Pessoa, PB</p><h3>Hack The Path 2027</h3><p class="org">Organizado por A Trilha</p>
+<div class="chips"><button class="tg" type="button" aria-pressed="false">Em breve</button><button class="tg" type="button" aria-pressed="false">Até 3 dias</button><button class="tg" type="button" aria-pressed="false">Presencial</button><button class="tg key" type="button" aria-pressed="false">18 anos ou mais</button><span class="chip">Premiação: [a preencher]</span></div><div class="temas"><span class="chip">Temas: [a preencher]</span></div>
+<div class="info"><p><b>Evento:</b> 20/02/2027 a 21/02/2027</p></div></div>
+<div class="acts"><a class="site" href="#">Ver no site do evento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button class="fav" type="button" aria-pressed="false" aria-label="Salvar nos favoritos: Hack The Path 2027"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Favoritar</button></div>
+</article>
+
+<article class="item">
+<div><p class="when">Inscrições até</p><p class="day">26 fev</p><p class="yr">2027</p></div>
+<div><p class="fmt">Local: Londrina, PR</p><h3>Hackathon Smart Agro – ExpoLondrina 2027</h3><p class="org">Organizado por Sociedade Rural do Paraná (SRP), por meio do SRP Valley</p>
+<div class="chips"><button class="tg on" type="button" aria-pressed="true">Inscrições abertas</button><button class="tg" type="button" aria-pressed="false">Até 3 dias</button><button class="tg" type="button" aria-pressed="false">Presencial</button><button class="tg key" type="button" aria-pressed="false">16 anos ou mais</button><span class="chip">Premiação: [a preencher]</span></div><div class="temas"><span class="chip">Temas: [a preencher]</span></div>
+<div class="info"><p><b>Evento:</b> 16/04/2027 a 18/04/2027</p></div></div>
+<div class="acts"><a class="site" href="#">Ver no site do evento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button class="fav" type="button" aria-pressed="false" aria-label="Salvar nos favoritos: Hackathon Smart Agro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Favoritar</button></div>
+</article>
+
+<article class="item">
+<div><p class="when">Inscrições abertas desde</p><p class="day">27 nov</p><p class="yr">2026</p></div>
+<div><p class="fmt">Local: Várzea Grande, MT</p><h3>Hacka Água 2027</h3><p class="org">Organizado por Impact Hub Cuiabá</p>
+<div class="chips"><button class="tg on" type="button" aria-pressed="true">Inscrições abertas</button><button class="tg" type="button" aria-pressed="false">Até 3 dias</button><button class="tg" type="button" aria-pressed="false">Presencial</button><span class="chip">Quem pode: não informado</span><span class="chip">Premiação: [a preencher]</span></div><div class="temas"><span class="chip">Temas: [a preencher]</span></div>
+<div class="info"><p><b>Evento:</b> 12/03/2027 a 14/03/2027</p></div></div>
+<div class="acts"><a class="site" href="#">Ver no site do evento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a><button class="fav" type="button" aria-pressed="false" aria-label="Salvar nos favoritos: Hacka Água 2027"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Favoritar</button></div>
+</article>
+
+</section>
+</div>
+
+<footer class="foot">
+<span>© 2027 Hackazuca</span>
+<a href="#">Como conferimos os eventos</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

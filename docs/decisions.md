@@ -21,7 +21,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 0b. Evals with Haiku (about US$ 0.025, needs Nicolas's go-ahead) | done (2 runs; the summary rule was tightened between them) |
 | 0c. Fill in the 12 saved events (about US$ 0.015, needs Nicolas's go-ahead) | done (US$ 0.0175) |
 | 0d. API: the public list also returns ended events, for "Finalizado" | done |
-| 1. Base: `frontend/` with Vite, React and the current React Router; design reference in `docs/design/`, local fonts, logo | |
+| 1. Base: `frontend/` with Vite, React and the current React Router; design reference in `docs/design/`, local fonts, logo | done |
 | 2. Look: header, hero, footer, page layout for desktop and phone, "Como conferimos os eventos" page | |
 | 3. Login: "Entrar" and "Cadastrar" popups, token in `localStorage` checked with `/users/me`, "Sair", `CurrentUserContext` | |
 | 4. Hackathon list: cards, filters (Situação, Duração, Formato) and sorting, all in the browser | |
@@ -190,6 +190,15 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **The layout adapts to phones,** though the rubric does not ask for it: filters above the list, the card's columns stacked.
   - **The footer's "Como conferimos os eventos" link gets a short page** about the AI collection and the manual review.
   - **The admin page comes after the list and the favorites** (decided by Nicolas). So the list has data while it is built, **Nicolas approved all 12 saved events** ("pode aprovar todos por enquanto, depois eu removo se precisar"). Claude applied it to the local database with the same change as the admin route (`status: approved`, `rejectedBy` and `rejectionReason` null). Worth a look later in `/admin`: TICNES AI (recommended reject), MACHINE AGE and Maratona UFRGS (`unsure`), and InnovArt, whose dates (2026-08-23 to 2027-01-02 for a one-day event, from a listing page) look wrong.
+- **Base (step 1, 2026-12-23):**
+  - **React Router 8 from the `react-router` package.** Since v7 `react-router-dom` only re-exports it, and v8 has no `react-router-dom` at all. It still has the declarative API the rubric names (`BrowserRouter`, `Routes`, `Route`, `Navigate`, `useNavigate`, `Link`). It needs Node 22.22, so the front end asks for 22.22 and the README says so; the API alone still runs on 22.12.
+  - **Same layout as Nicolas's previous project** (`web_project_api_full/frontend`): `src/components/<Name>/<Name>.jsx`, `src/blocks/` for BEM CSS imported by `src/index.css`, `src/vendor/` (normalize.css, fonts), `src/utils/config.js` for the constants (`API_URL`, `PATHS`). No React Compiler and no oxlint: plain `@vitejs/plugin-react` and ESLint (recommended rules, React hooks, react-refresh), with `noInlineConfig` so any `eslint-disable` comment is reported.
+  - **`VITE_API_URL` is required by `npm run build`** (the address ends in `/api`), so a published site never calls localhost by mistake. In development the site calls `http://localhost:3000/api`; the API's CORS is open until the deploy.
+  - **Fonts:** of the 13 files Google Fonts split the design's fonts into, only the 6 Latin ones are kept (Portuguese needs nothing else), with their license file. Inter is variable, so one file covers 400 to 700.
+  - **`docs/design/home-desktop.html`** is the export without its script tags: they need files that were not kept, and one carried a Claude Design id that has no place in a public repository.
+  - **`frontend/vercel.json` sends every path to `index.html`,** so `/favoritos` opened directly or reloaded works on Vercel, as in the previous project.
+  - **The lint hook (`.claude/hooks/lint.js`) now covers `frontend/` too** (`.js` and `.jsx`, with the front end's own ESLint).
+  - **Pages so far:** `/`, `/favoritos` and `/como-conferimos` show only their titles; any other address goes to `/`. The header has the logo and an "Entrar" button with no action yet; the footer has the year and the link to `/como-conferimos`.
 - **No images:** the events have only text. A page's `og:image` was left out: Devpost pages are never downloaded, many images are generic logos, and showing them means loading another site's art from its server or copying it.
 - **Topics, summary and prize (step 0, decided by Nicolas on 2026-12-23):** the reviewer AI already reads the whole source, so asking for these costs little more.
   - **Topics:** up to 3 from a fixed list of 16 (`HACKATHON_TOPICS` in `utils/constants.js`, shared by the AI's schema, the model and the admin's edits), main topic first. They are stored in English like the formats; the site shows Portuguese names. Each topic needs a quote found in the source; an unconfirmed one is left out. A fixed list makes a topic filter possible later.

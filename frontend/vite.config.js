@@ -1,0 +1,18 @@
+import { defineConfig, loadEnv } from "vite";
+import react from "@vitejs/plugin-react";
+
+// https://vite.dev/config/
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  // Without the API address the published site would call localhost: better that the build fails.
+  if (mode === "production" && !env.VITE_API_URL) {
+    throw new Error("Set VITE_API_URL to the API address, for example https://<project>.vercel.app/api");
+  }
+
+  return {
+    plugins: [react()],
+    // The API runs on 3000 (backend/); the site in development on 5173.
+    server: { port: 5173 },
+  };
+});

@@ -4,14 +4,16 @@ Projeto final da TripleTen: um site que reúne hackathons abertos a quem está n
 
 Uma coleta automática procura eventos com IA na web e confere cada um na página de origem. Uma segunda IA precisa citar os trechos que comprovam nome, datas e local, e o código confere se esses trechos existem mesmo na fonte. Tudo fica salvo como **pendente**: nenhum evento entra no site sem a aprovação do administrador.
 
-Esta entrega é o **back-end**: a API REST com cadastro, login, favoritos e a revisão dos eventos coletados. O front-end em React vem na próxima etapa.
+O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, favoritos e a revisão dos eventos coletados, e o **front-end**, o site em React, que está sendo construído.
 
-## Endereço
+## Endereços
 
-- API: `https://<a definir no deploy>.vercel.app/api` (preenchido depois do deploy na Vercel)
+- Site: `https://<a definir no deploy>.vercel.app` (preenchido depois do deploy na Vercel)
+- API: `https://<a definir no deploy>.vercel.app/api`
 
 ## Tecnologias
 
+- **Site:** React 19, React Router 8 e Vite 8, com CSS puro organizado em blocos BEM. Fontes Fraunces e Inter, servidas junto com o site (SIL Open Font License).
 - **API:** Node.js 22.12 ou mais novo, Express 5, MongoDB com Mongoose 9
 - **Segurança:** JWT (jsonwebtoken), senhas com bcryptjs, helmet, limite de requisições (express-rate-limit), CORS
 - **Validação:** celebrate e Joi nas requisições, e os validadores do Mongoose antes de salvar
@@ -23,13 +25,21 @@ Esta entrega é o **back-end**: a API REST com cadastro, login, favoritos e a re
 
 Você vai precisar de:
 
-- **Node.js 22.12 ou mais novo.** O celebrate 16 é um módulo ES carregado com `require()`, e as versões mais antigas do Node não fazem isso.
+- **Node.js 22.22 ou mais novo.** O React Router 8 pede a 22.22. A API sozinha roda a partir da 22.12, porque o celebrate 16 é um módulo ES carregado com `require()`, e as versões anteriores do Node não fazem isso.
 - **MongoDB** rodando em `localhost:27017`.
 
 ```bash
 cd backend
 npm install
 npm run dev     # API em http://localhost:3000/api, reinicia a cada alteração
+```
+
+Em outro terminal, o site:
+
+```bash
+cd frontend
+npm install
+npm run dev     # site em http://localhost:5173, usando a API local
 ```
 
 - `npm start` sobe a mesma API sem reiniciar sozinha.
@@ -43,6 +53,13 @@ Outros comandos, também dentro de `backend/`:
 | `npm test` | Roda os testes. Os que usam o banco ficam como "skipped" se o MongoDB estiver desligado. |
 | `npm run lint` | ESLint em todo o back-end |
 | `npm run make-admin -- <email>` | Dá o papel de administrador a um usuário que já se cadastrou |
+
+Dentro de `frontend/`:
+
+| Comando | O que faz |
+|---|---|
+| `npm run lint` | ESLint em todo o front-end, com as regras dos hooks do React |
+| `npm run build` | Gera o site em `frontend/dist`. Exige `VITE_API_URL` com o endereço da API publicada (por exemplo `https://<projeto>.vercel.app/api`), para o site publicado não chamar `localhost`. |
 
 ## Rotas
 
@@ -113,11 +130,19 @@ backend/
   middlewares/      validação, auth, admin, logs, limite, erros, banco
   errors/           uma classe por erro, todas estendem HttpError
   utils/            config, constantes (mensagens em português), conexão com o banco
-  scripts/          make-admin
+  scripts/          make-admin, e o preenchimento de temas, resumo e premiação dos eventos antigos
   collector/        a coleta: busca, repetidos, leitura da fonte, conferência
   evals/            casos salvos para medir a IA que confere os eventos
   tests/
+frontend/
+  src/
+    components/     App e um componente por pasta (Header, Main, Footer...)
+    blocks/         o CSS, um arquivo por bloco BEM
+    utils/          config.js (endereço da API, caminhos das páginas)
+    vendor/         normalize.css e as fontes
+    images/         o logo
 docs/
   decisions.md      todas as decisões do projeto
   rubric.md         os critérios da TripleTen, item por item
+  design/           o layout feito no Claude Design, usado como referência
 ```
