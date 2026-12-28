@@ -1,0 +1,48 @@
+// Every call to the Hackazuca API is in this file. Each function returns a promise with the
+// response's data; a failure rejects with an ApiError whose message is in Portuguese, ready to
+// show to the user (the API's own message, or one of ours when the server cannot be reached).
+import { API_URL, MESSAGES } from "./config";
+
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status; // 0 when the server could not be reached
+  }
+}
+
+// The first then() of every request: the JSON data when the answer is ok, otherwise a rejection
+// with the message the API sent ({ message }).
+function checkResponse(res) {
+  if (res.ok) return res.json();
+  return res.json()
+    .catch(() => ({}))
+    .then((body) => Promise.reject(new ApiError(res.status, body.message || MESSAGES.unknown)));
+}
+
+function sendRequest(path, { method = "GET", body, token } = {}) {
+  const headers = { Accept: "application/json" };
+  if (body) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  return fetch(`${API_URL}${path}`, {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  }).then(checkResponse, () => Promise.reject(new ApiError(0, MESSAGES.network)));
+}
+
+// Creates an account. Answers the new user, without a token: signin comes next.
+export const signup = ({ name, email, password }) => sendRequest("/signup", {
+  method: "POST",
+  body: { name, email, password },
+});
+
+// Answers { token }.
+export const signin = ({ email, password }) => sendRequest("/signin", {
+  method: "POST",
+  body: { email, password },
+});
+
+// The logged-in user ({ _id, email, name, role }); also how a saved token is checked.
+export const getCurrentUser = (token) => sendRequest("/users/me", { token });

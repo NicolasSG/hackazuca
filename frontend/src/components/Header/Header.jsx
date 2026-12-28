@@ -1,15 +1,38 @@
-import { Link } from "react-router";
+import { useContext } from "react";
+import { Link, NavLink } from "react-router";
 import logo from "../../images/logo.png";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 import { PATHS } from "../../utils/config";
 
-// Styled in step 2; "Entrar" opens the signin popup in step 3.
-function Header() {
+// Logged out: "Entrar". Logged in: the user's name, the favorites page and "Sair". While a saved
+// login is being checked, neither shows, so "Entrar" does not flash before "Sair".
+function Header({ isCheckingToken, onSigninClick, onSignout }) {
+  const currentUser = useContext(CurrentUserContext);
+
+  let account = null;
+  if (currentUser) {
+    account = (
+      <nav className="header__nav" aria-label="Sua conta">
+        <p className="header__user">Olá, {currentUser.name}</p>
+        <NavLink
+          to={PATHS.favorites}
+          className={({ isActive }) => `header__link${isActive ? " header__link_active" : ""}`}
+        >
+          Favoritos
+        </NavLink>
+        <button className="header__button" type="button" onClick={onSignout}>Sair</button>
+      </nav>
+    );
+  } else if (!isCheckingToken) {
+    account = <button className="header__button" type="button" onClick={onSigninClick}>Entrar</button>;
+  }
+
   return (
     <header className="header">
       <Link to={PATHS.home} className="header__home-link">
         <img className="header__logo" src={logo} alt="Hackazuca" width="480" height="146" />
       </Link>
-      <button className="header__button" type="button">Entrar</button>
+      {account}
     </header>
   );
 }

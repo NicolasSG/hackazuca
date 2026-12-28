@@ -8,11 +8,17 @@
 @import url("./blocks/catalog.css");
 @import url("./blocks/article.css");
 @import url("./blocks/footer.css");
+@import url("./blocks/popup.css");
+@import url("./blocks/form.css");
+@import url("./blocks/notice.css");
 
 /* The design's colors and fonts (docs/design/), shared by every block. */
 :root {
   --color-blue: #14369c;
+  --color-blue-dark: #0f2a7a;
   --color-blue-light: #e6ecfb;
+  --color-error: #b3261e;
+  --color-error-light: #fdecea;
   --color-text: #1b1b1f;
   --color-text-soft: #3f3f46;
   --color-text-muted: #52525b;
