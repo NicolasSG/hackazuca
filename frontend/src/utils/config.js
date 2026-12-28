@@ -20,6 +20,90 @@ export const NAME_LENGTH = { min: 2, max: 30 };
 export const PASSWORD_LENGTH = { min: 8, max: 72 };
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// "Today" is São Paulo's date, as in the API (backend/collector/rules.js).
+export const TIME_ZONE = "America/Sao_Paulo";
+
+export const MONTH_ABBREVIATIONS = [
+  "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez",
+];
+
+// A hackathon's situation, worked out from its dates (src/utils/hackathons.js).
+export const STATUS_NAMES = {
+  open: "Inscrições abertas",
+  soon: "Em breve",
+  closed: "Encerrado",
+  finished: "Finalizado",
+};
+
+export const FORMAT_NAMES = {
+  online: "Online",
+  in_person: "Presencial",
+  hybrid: "Híbrido",
+};
+
+// How long an event lasts, in days, counting the first and the last day. The ranges overlap on
+// purpose: "Até 1 semana" also lists shorter events. A card shows the first range that fits.
+export const DURATION_RANGES = [
+  { value: "upTo3Days", label: "Até 3 dias", minDays: 1, maxDays: 3 },
+  { value: "upToWeek", label: "Até 1 semana", minDays: 1, maxDays: 7 },
+  { value: "upToMonth", label: "Até 1 mês", minDays: 1, maxDays: 31 },
+  { value: "overMonth", label: "Mais de 1 mês", minDays: 32, maxDays: Infinity },
+];
+
+// The topics the collector may give an event (HACKATHON_TOPICS in backend/utils/constants.js).
+export const TOPIC_NAMES = {
+  ai: "Inteligência artificial",
+  agribusiness: "Agronegócio",
+  health: "Saúde",
+  education: "Educação",
+  environment: "Meio ambiente",
+  cities: "Cidades",
+  finance: "Finanças",
+  government: "Governo",
+  social_impact: "Impacto social",
+  games: "Jogos",
+  entrepreneurship: "Empreendedorismo",
+  arts_culture: "Arte e cultura",
+  web3: "Web3",
+  security: "Segurança",
+  developer_tools: "Ferramentas para devs",
+  open_theme: "Tema livre",
+};
+
+// The home page's filters, one choice per group. ALL_OPTION shows every hackathon.
+export const ALL_OPTION = "all";
+
+export const FILTER_GROUPS = [
+  {
+    name: "status",
+    legend: "Situação",
+    allLabel: "Todos",
+    options: Object.entries(STATUS_NAMES).map(([value, label]) => ({ value, label })),
+  },
+  {
+    name: "duration",
+    legend: "Duração",
+    allLabel: "Todas",
+    options: DURATION_RANGES.map(({ value, label }) => ({ value, label })),
+  },
+  {
+    name: "format",
+    legend: "Formato",
+    allLabel: "Todos",
+    options: Object.entries(FORMAT_NAMES).map(([value, label]) => ({ value, label })),
+  },
+];
+
+export const NO_FILTERS = Object.fromEntries(FILTER_GROUPS.map(({ name }) => [name, ALL_OPTION]));
+
+// The first one is the default.
+export const SORT_OPTIONS = [
+  { value: "deadline", label: "Prazo de inscrição" },
+  { value: "eventDate", label: "Data do evento" },
+  { value: "duration", label: "Duração (menor primeiro)" },
+  { value: "name", label: "Nome (A–Z)" },
+];
+
 // Texts the site shows. Errors the API describes come with the API's own message instead.
 export const MESSAGES = {
   emailRequired: "Informe seu e-mail.",

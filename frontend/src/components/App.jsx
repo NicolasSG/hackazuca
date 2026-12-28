@@ -13,7 +13,9 @@ import Signup from "./Signup/Signup";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
 import Notice from "./Notice/Notice";
 import CurrentUserContext from "../contexts/CurrentUserContext";
-import { getCurrentUser, signin, signup } from "../utils/api";
+import {
+  getCurrentUser, getHackathons, signin, signup,
+} from "../utils/api";
 import { getToken, removeToken, saveToken } from "../utils/token";
 import { MESSAGES, PATHS } from "../utils/config";
 
@@ -29,6 +31,10 @@ function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [notice, setNotice] = useState("");
+  // The public list, loaded once when the site opens; the home page filters and sorts it.
+  const [hackathons, setHackathons] = useState([]);
+  const [isLoadingHackathons, setIsLoadingHackathons] = useState(true);
+  const [hackathonsError, setHackathonsError] = useState("");
 
   // A protected page sent a logged-out user here (ProtectedRoute): the signin popup opens, and
   // after signing in the user goes back to that page.
@@ -53,6 +59,23 @@ function App() {
         }
       });
   }, []);
+
+  const loadHackathons = useCallback(() => {
+    getHackathons()
+      .then((list) => setHackathons(list))
+      .finally(() => setIsLoadingHackathons(false))
+      .catch((err) => setHackathonsError(err.message));
+  }, []);
+
+  useEffect(() => {
+    loadHackathons();
+  }, [loadHackathons]);
+
+  function handleHackathonsRetry() {
+    setIsLoadingHackathons(true);
+    setHackathonsError("");
+    loadHackathons();
+  }
 
   const closePopup = useCallback(() => {
     setActivePopup(null);
@@ -112,7 +135,17 @@ function App() {
           onSignout={handleSignout}
         />
         <Routes>
-          <Route path={PATHS.home} element={<Main />} />
+          <Route
+            path={PATHS.home}
+            element={(
+              <Main
+                hackathons={hackathons}
+                isLoading={isLoadingHackathons}
+                error={hackathonsError}
+                onRetry={handleHackathonsRetry}
+              />
+            )}
+          />
           <Route
             path={PATHS.favorites}
             element={(

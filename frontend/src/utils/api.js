@@ -46,3 +46,6 @@ export const signin = ({ email, password }) => sendRequest("/signin", {
 
 // The logged-in user ({ _id, email, name, role }); also how a saved token is checked.
 export const getCurrentUser = (token) => sendRequest("/users/me", { token });
+
+// The approved hackathons, ended ones included (public, no login).
+export const getHackathons = () => sendRequest("/hackathons");

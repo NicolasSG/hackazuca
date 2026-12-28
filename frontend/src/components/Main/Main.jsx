@@ -1,15 +1,14 @@
 import Hero from "../Hero/Hero";
+import Catalog from "../Catalog/Catalog";
 
-// The home page. The filters and the cards fill the two columns in step 4.
-function Main() {
+// The home page: the hero and the hackathon list (loaded by App).
+function Main({
+  hackathons, isLoading, error, onRetry,
+}) {
   return (
     <main className="content">
       <Hero />
-      <section className="catalog" aria-labelledby="catalog-title">
-        <h2 className="catalog__title" id="catalog-title">Próximos hackathons</h2>
-        <aside className="catalog__filters" aria-label="Filtros" />
-        <div className="catalog__list" />
-      </section>
+      <Catalog hackathons={hackathons} isLoading={isLoading} error={error} onRetry={onRetry} />
     </main>
   );
 }
