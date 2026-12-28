@@ -191,6 +191,41 @@
   flex-shrink: 0;
 }
 
+.card__favorite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font: 600 15px var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.card__favorite:hover {
+  background: var(--color-gray-light);
+}
+
+.card__favorite_saved {
+  color: var(--color-blue);
+}
+
+.card__favorite_pending {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.card__favorite-icon {
+  flex-shrink: 0;
+  color: var(--color-blue);
+}
+
 @container card (max-width: 759px) {
   .card {
     grid-template-columns: 124px minmax(0, 1fr);
@@ -254,7 +289,8 @@
     grid-column: auto;
   }
 
-  .card__link {
+  .card__link,
+  .card__favorite {
     flex: 1 1 auto;
   }
 }

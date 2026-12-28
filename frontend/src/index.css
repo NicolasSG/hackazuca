@@ -7,7 +7,10 @@
 @import url("./blocks/hero.css");
 @import url("./blocks/catalog.css");
 @import url("./blocks/filters.css");
+@import url("./blocks/cards.css");
 @import url("./blocks/card.css");
+@import url("./blocks/message.css");
+@import url("./blocks/favorites.css");
 @import url("./blocks/article.css");
 @import url("./blocks/footer.css");
 @import url("./blocks/popup.css");

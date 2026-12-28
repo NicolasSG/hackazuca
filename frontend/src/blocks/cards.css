@@ -1,0 +1,14 @@
+/* A list of hackathon cards, on the home page and on /favoritos. Each item is the "card"
+   container that card.css lays the card out by. */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards__item {
+  container: card / inline-size;
+}

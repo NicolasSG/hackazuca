@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import {
+  useCallback, useEffect, useRef, useState,
+} from "react";
 import {
   Navigate, Route, Routes, useLocation, useNavigate,
 } from "react-router";
@@ -14,7 +16,7 @@ import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
 import Notice from "./Notice/Notice";
 import CurrentUserContext from "../contexts/CurrentUserContext";
 import {
-  getCurrentUser, getHackathons, signin, signup,
+  addFavorite, getCurrentUser, getFavorites, getHackathons, removeFavorite, signin, signup,
 } from "../utils/api";
 import { getToken, removeToken, saveToken } from "../utils/token";
 import { MESSAGES, PATHS } from "../utils/config";
@@ -35,6 +37,21 @@ function App() {
   const [hackathons, setHackathons] = useState([]);
   const [isLoadingHackathons, setIsLoadingHackathons] = useState(true);
   const [hackathonsError, setHackathonsError] = useState("");
+  // The logged-in user's favorites ({ _id, hackathon }), loaded each time someone logs in (see
+  // the effect below). `favoritesOwnerId` says whose list is loaded: until it is the current
+  // user's, the list is still loading.
+  const [favorites, setFavorites] = useState([]);
+  const [favoritesOwnerId, setFavoritesOwnerId] = useState(null);
+  const [favoritesError, setFavoritesError] = useState("");
+  const [favoritesAttempt, setFavoritesAttempt] = useState(0); // a new value loads the list again
+  // Hackathons whose "Favoritar" request has not been answered yet: the cards show them as
+  // waiting. The click handler checks the ref instead, which changes at once: two quick clicks
+  // can both come before React draws the state again.
+  const [pendingHackathonIds, setPendingHackathonIds] = useState([]);
+  const requestedHackathonIds = useRef(new Set());
+
+  const isLoadingFavorites = Boolean(currentUser) && favoritesOwnerId !== currentUser._id;
+  const savedHackathonIds = favorites.map((favorite) => favorite.hackathon._id);
 
   // A protected page sent a logged-out user here (ProtectedRoute): the signin popup opens, and
   // after signing in the user goes back to that page.
@@ -75,6 +92,73 @@ function App() {
     setIsLoadingHackathons(true);
     setHackathonsError("");
     loadHackathons();
+  }
+
+  // Someone logged in (signin, signup or a saved token): load their favorites. An answer that
+  // arrives after they logged out, or after a newer request, is ignored.
+  useEffect(() => {
+    if (!currentUser) return undefined;
+    let isCurrent = true;
+    getFavorites(getToken())
+      .then((list) => {
+        if (isCurrent) setFavorites(list);
+      })
+      .finally(() => {
+        if (isCurrent) setFavoritesOwnerId(currentUser._id);
+      })
+      .catch((err) => {
+        if (isCurrent) setFavoritesError(err.message);
+      });
+    return () => {
+      isCurrent = false;
+    };
+  }, [currentUser, favoritesAttempt]);
+
+  function handleFavoritesRetry() {
+    setFavoritesOwnerId(null);
+    setFavoritesError("");
+    setFavoritesAttempt((attempt) => attempt + 1);
+  }
+
+  // "Favoritar" on a card: saves the hackathon, or removes it when it is already saved. Logged
+  // out, it opens the signin popup instead.
+  function handleFavoriteClick(hackathon) {
+    if (!currentUser) {
+      openPopup("signin");
+      return;
+    }
+    if (requestedHackathonIds.current.has(hackathon._id)) return;
+
+    const token = getToken();
+    // An answer that arrives after a signout must not touch the (now empty) list.
+    const isSameSession = () => getToken() === token;
+    const favorite = favorites.find((item) => item.hackathon._id === hackathon._id);
+    const dropFavorite = () => setFavorites((list) => list.filter((item) => item._id !== favorite._id));
+
+    requestedHackathonIds.current.add(hackathon._id);
+    setPendingHackathonIds((ids) => [...ids, hackathon._id]);
+    const request = favorite
+      ? removeFavorite(favorite._id, token).then(() => {
+        if (isSameSession()) dropFavorite();
+      })
+      : addFavorite(hackathon._id, token).then((saved) => {
+        if (isSameSession()) setFavorites((list) => [saved, ...list]);
+      });
+    request
+      .finally(() => {
+        requestedHackathonIds.current.delete(hackathon._id);
+        setPendingHackathonIds((ids) => ids.filter((id) => id !== hackathon._id));
+      })
+      .catch((err) => {
+        if (!isSameSession()) return;
+        if (favorite && err.status === 404) {
+          dropFavorite(); // already removed, in another tab
+        } else if (!favorite && err.status === 409) {
+          setFavoritesAttempt((attempt) => attempt + 1); // already saved elsewhere: reload
+        } else {
+          setNotice(err.message);
+        }
+      });
   }
 
   const closePopup = useCallback(() => {
@@ -123,6 +207,9 @@ function App() {
   function handleSignout() {
     removeToken();
     setCurrentUser(null);
+    setFavorites([]);
+    setFavoritesOwnerId(null);
+    setFavoritesError("");
     navigate(PATHS.home);
   }
 
@@ -143,6 +230,9 @@ function App() {
                 isLoading={isLoadingHackathons}
                 error={hackathonsError}
                 onRetry={handleHackathonsRetry}
+                savedHackathonIds={savedHackathonIds}
+                pendingHackathonIds={pendingHackathonIds}
+                onFavoriteClick={handleFavoriteClick}
               />
             )}
           />
@@ -150,7 +240,15 @@ function App() {
             path={PATHS.favorites}
             element={(
               <ProtectedRoute isCheckingToken={isCheckingToken}>
-                <Favorites />
+                <Favorites
+                  favorites={favorites}
+                  isLoading={isLoadingFavorites}
+                  error={favoritesError}
+                  onRetry={handleFavoritesRetry}
+                  savedHackathonIds={savedHackathonIds}
+                  pendingHackathonIds={pendingHackathonIds}
+                  onFavoriteClick={handleFavoriteClick}
+                />
               </ProtectedRoute>
             )}
           />

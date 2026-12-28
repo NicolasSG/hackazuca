@@ -1,0 +1,31 @@
+/* The /favoritos page: its title, how many hackathons are saved, and their cards. */
+.favorites {
+  padding: 56px var(--side-padding) 72px;
+}
+
+.favorites__title {
+  margin: 0 0 24px;
+  color: var(--color-blue);
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.favorites__count {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+@media screen and (max-width: 599px) {
+  .favorites {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .favorites__title {
+    font-size: 36px;
+  }
+}

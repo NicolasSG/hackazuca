@@ -13,8 +13,11 @@ const STATUS_TAG_MODIFIERS = {
 
 const getTagClassName = (modifier) => (modifier ? `card__tag card__tag_${modifier}` : "card__tag");
 
-// One hackathon in a list: the date that matters now, what the event is, and its site.
-function HackathonCard({ hackathon, today }) {
+// One hackathon in a list: the date that matters now, what the event is, its site, and the
+// "Favoritar" button (App saves or removes it; logged out, it opens the signin popup).
+function HackathonCard({
+  hackathon, today, isSaved, isPending, onFavoriteClick,
+}) {
   const {
     name, link, organizer, format, eligibility, prize, topics,
   } = hackathon;
@@ -22,6 +25,11 @@ function HackathonCard({ hackathon, today }) {
   const mainDate = getMainDate(hackathon, status, today);
   const shortDate = mainDate.date ? formatShortDate(mainDate.date) : null;
   const durationRange = getDurationRange(hackathon);
+  const favoriteText = isSaved ? "Favoritado" : "Favoritar";
+
+  let favoriteClassName = "card__favorite";
+  if (isSaved) favoriteClassName += " card__favorite_saved";
+  if (isPending) favoriteClassName += " card__favorite_pending";
 
   return (
     <article className="card">
@@ -88,6 +96,21 @@ function HackathonCard({ hackathon, today }) {
             <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
           </svg>
         </a>
+        {/* A toggle: aria-pressed tells whether it is saved. While the API answers, a click waits
+            (aria-disabled, not disabled, so the keyboard focus stays on it). */}
+        <button
+          className={favoriteClassName}
+          type="button"
+          aria-pressed={isSaved}
+          aria-disabled={isPending}
+          aria-label={`${favoriteText}: ${name}`}
+          onClick={() => onFavoriteClick(hackathon)}
+        >
+          <svg className="card__favorite-icon" width="18" height="18" viewBox="0 0 24 24" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />
+          </svg>
+          {favoriteText}
+        </button>
       </div>
     </article>
   );

@@ -49,3 +49,19 @@ export const getCurrentUser = (token) => sendRequest("/users/me", { token });
 
 // The approved hackathons, ended ones included (public, no login).
 export const getHackathons = () => sendRequest("/hackathons");
+
+// The user's favorites, newest first: [{ _id, hackathon: { _id, name, ... }, createdAt }].
+export const getFavorites = (token) => sendRequest("/favorites", { token });
+
+// Answers the new favorite, in the same shape. 409 if it was already saved.
+export const addFavorite = (hackathonId, token) => sendRequest("/favorites", {
+  method: "POST",
+  body: { hackathonId },
+  token,
+});
+
+// Takes the favorite's own _id, not the hackathon's. 404 if it is already gone.
+export const removeFavorite = (favoriteId, token) => sendRequest(`/favorites/${favoriteId}`, {
+  method: "DELETE",
+  token,
+});

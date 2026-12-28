@@ -104,6 +104,9 @@ export const SORT_OPTIONS = [
   { value: "name", label: "Nome (A–Z)" },
 ];
 
+// The home page's starting order, also used on /favoritos.
+export const DEFAULT_SORT = SORT_OPTIONS[0].value;
+
 // Texts the site shows. Errors the API describes come with the API's own message instead.
 export const MESSAGES = {
   emailRequired: "Informe seu e-mail.",

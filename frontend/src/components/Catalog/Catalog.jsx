@@ -1,16 +1,16 @@
 import { useState } from "react";
 import HackathonFilters from "../HackathonFilters/HackathonFilters";
-import HackathonCard from "../HackathonCard/HackathonCard";
-import { NO_FILTERS, SORT_OPTIONS } from "../../utils/config";
+import HackathonList from "../HackathonList/HackathonList";
+import { DEFAULT_SORT, NO_FILTERS, SORT_OPTIONS } from "../../utils/config";
 import { getToday, matchesFilters, sortHackathons } from "../../utils/hackathons";
 
 // The hackathon list on the home page. The API returns every approved hackathon; the filters and
 // the sort order are applied here, in the browser.
 function Catalog({
-  hackathons, isLoading, error, onRetry,
+  hackathons, isLoading, error, onRetry, savedHackathonIds, pendingHackathonIds, onFavoriteClick,
 }) {
   const [filters, setFilters] = useState(NO_FILTERS);
-  const [sortBy, setSortBy] = useState(SORT_OPTIONS[0].value);
+  const [sortBy, setSortBy] = useState(DEFAULT_SORT);
 
   const today = getToday();
   const shownHackathons = sortHackathons(
@@ -30,21 +30,21 @@ function Catalog({
   let content;
   if (isLoading) {
     content = (
-      <div className="catalog__message catalog__message_wide">
-        <p className="catalog__message-text">Carregando hackathons…</p>
+      <div className="catalog__message message">
+        <p className="message__text">Carregando hackathons…</p>
       </div>
     );
   } else if (error) {
     content = (
-      <div className="catalog__message catalog__message_wide">
-        <p className="catalog__message-text" role="alert">{error}</p>
-        <button className="catalog__action" type="button" onClick={onRetry}>Tentar de novo</button>
+      <div className="catalog__message message">
+        <p className="message__text" role="alert">{error}</p>
+        <button className="message__action" type="button" onClick={onRetry}>Tentar de novo</button>
       </div>
     );
   } else if (hackathons.length === 0) {
     content = (
-      <div className="catalog__message catalog__message_wide">
-        <p className="catalog__message-text">Ainda não há hackathons por aqui. Volte em breve.</p>
+      <div className="catalog__message message">
+        <p className="message__text">Ainda não há hackathons por aqui. Volte em breve.</p>
       </div>
     );
   } else {
@@ -72,17 +72,17 @@ function Catalog({
             </select>
           </div>
           {shownHackathons.length > 0 ? (
-            <ul className="catalog__list">
-              {shownHackathons.map((hackathon) => (
-                <li className="catalog__item" key={hackathon._id}>
-                  <HackathonCard hackathon={hackathon} today={today} />
-                </li>
-              ))}
-            </ul>
+            <HackathonList
+              hackathons={shownHackathons}
+              today={today}
+              savedHackathonIds={savedHackathonIds}
+              pendingHackathonIds={pendingHackathonIds}
+              onFavoriteClick={onFavoriteClick}
+            />
           ) : (
-            <div className="catalog__message">
-              <p className="catalog__message-text">Nenhum hackathon com esses filtros.</p>
-              <button className="catalog__action" type="button" onClick={clearFilters}>Limpar filtros</button>
+            <div className="message">
+              <p className="message__text">Nenhum hackathon com esses filtros.</p>
+              <button className="message__action" type="button" onClick={clearFilters}>Limpar filtros</button>
             </div>
           )}
         </div>
