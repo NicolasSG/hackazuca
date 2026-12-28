@@ -2,13 +2,12 @@ import { useId, useRef, useState } from "react";
 import ReviewEditForm from "../ReviewEditForm/ReviewEditForm";
 import ReviewRejectForm from "../ReviewRejectForm/ReviewRejectForm";
 import {
-  RECOMMENDATION_NAMES, REVIEW_FIELDS, REVIEW_STATUS_NAMES, SOURCE_NAMES, TOPIC_NAMES,
+  MESSAGES, RECOMMENDATION_NAMES, REVIEW_FIELD_LABELS, REVIEW_FIELDS, REVIEW_STATUS_NAMES,
+  SOURCE_NAMES, TOPIC_NAMES,
 } from "../../utils/config";
 import {
   describeField, formatMoment, getEvidence, getOpenSuggestions,
 } from "../../utils/review";
-
-const FIELD_LABELS = Object.fromEntries(REVIEW_FIELDS.map(({ name, label }) => [name, label]));
 
 // What the fields column says when the reviewer AI quoted nothing for a field.
 function describeMissingEvidence(name) {
@@ -36,6 +35,9 @@ function ReviewItem({ hackathon, onReview }) {
   const editButtonRef = useRef(null);
 
   const { review, status } = hackathon;
+  // While the corrections form is open, "Aprovar" and "Aplicar" wait: saving either one closes
+  // the form, and its unsaved edits would be lost.
+  const isEditing = openForm === "edit";
   const suggestions = getOpenSuggestions(hackathon);
   const duplicate = hackathon.possibleDuplicateOf;
   const openerRefs = { reject: rejectButtonRef, edit: editButtonRef };
@@ -72,10 +74,10 @@ function ReviewItem({ hackathon, onReview }) {
 
   let rejection = null;
   if (status === "rejected") {
-    const who = hackathon.rejectedBy === "rule" ? "pela regra da coleta" : "na revisão";
+    const rejectionSource = hackathon.rejectedBy === "rule" ? "pela regra da coleta" : "na revisão";
     rejection = (
       <p className="review__alert">
-        <strong>{`Rejeitado ${who}`}</strong>
+        <strong>{`Rejeitado ${rejectionSource}`}</strong>
         {hackathon.rejectionReason ? `: ${hackathon.rejectionReason}` : ", sem motivo informado."}
       </p>
     );
@@ -125,15 +127,15 @@ function ReviewItem({ hackathon, onReview }) {
           <h3 className="review__subtitle" id={`${titleId}-suggestions`}>Datas que mudaram na fonte</h3>
           <ul className="review__suggestion-list">
             {suggestions.map((change) => {
-              const label = FIELD_LABELS[change.field] ?? change.field;
-              const suggested = describeField({ [change.field]: change.suggestedValue }, change.field)
-                || "não informado";
+              const label = REVIEW_FIELD_LABELS[change.field] ?? change.field;
+              const suggestedText = describeField({ [change.field]: change.suggestedValue }, change.field)
+                || MESSAGES.notInformed;
               return (
                 <li className="review__suggestion" key={`${change.field}-${change.suggestedValue}`}>
                   <div className="review__suggestion-body">
                     <p className="review__suggestion-text">
                       <strong>{label}</strong>
-                      {`: salvo ${describeField(hackathon, change.field) || "não informado"}, na fonte ${suggested}`}
+                      {`: salvo ${describeField(hackathon, change.field) || MESSAGES.notInformed}, na fonte ${suggestedText}`}
                       {` (visto em ${formatMoment(change.foundAt)}).`}
                     </p>
                     {change.quote && <q className="review__quote review__quote_block">{change.quote}</q>}
@@ -141,8 +143,8 @@ function ReviewItem({ hackathon, onReview }) {
                   <button
                     className="review__button"
                     type="button"
-                    disabled={isSaving}
-                    aria-label={`Aplicar ${label}: ${suggested}`}
+                    disabled={isSaving || isEditing}
+                    aria-label={`Aplicar ${label}: ${suggestedText}`}
                     onClick={() => save({ [change.field]: change.suggestedValue })}
                   >
                     Aplicar
@@ -173,7 +175,7 @@ function ReviewItem({ hackathon, onReview }) {
             {REVIEW_FIELDS.map(({ name, label }) => {
               const value = describeField(hackathon, name);
               const evidence = getEvidence(hackathon, name);
-              let shownValue = <span className="review__empty">não informado</span>;
+              let shownValue = <span className="review__empty">{MESSAGES.notInformed}</span>;
               if (value && name === "link") {
                 shownValue = (
                   <a className="review__value-link" href={value} target="_blank" rel="noopener noreferrer">
@@ -194,12 +196,12 @@ function ReviewItem({ hackathon, onReview }) {
                     {evidence.map((item) => {
                       // The AI read another value than the one saved (the collector keeps the
                       // search's value when the quote was not confirmed).
-                      const readOther = name !== "topics" && item.value && item.value !== hackathon[name];
+                      const hasOtherValue = name !== "topics" && item.value && item.value !== hackathon[name];
                       return (
                         <p className="review__evidence" key={`${item.value}-${item.quote}`}>
                           {name === "topics" && `${TOPIC_NAMES[item.value] ?? item.value}: `}
                           <q className="review__quote">{item.quote}</q>
-                          {readOther && (
+                          {hasOtherValue && (
                             <span className="review__evidence-note">
                               {`A IA leu: ${describeField({ [name]: item.value }, name)}.`}
                             </span>
@@ -225,7 +227,7 @@ function ReviewItem({ hackathon, onReview }) {
           <button
             className="review__button review__button_primary"
             type="button"
-            disabled={isSaving}
+            disabled={isSaving || isEditing}
             onClick={() => save({ status: "approved" })}
           >
             {status === "pending" ? "Aprovar" : "Aprovar mesmo assim"}

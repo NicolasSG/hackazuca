@@ -12,6 +12,22 @@ export const PATHS = {
   admin: "/admin",
 };
 
+// The popups App can open.
+export const POPUPS = {
+  signin: "signin",
+  signup: "signup",
+};
+
+// The role the API gives an admin (backend/scripts/makeAdmin.js), who can open PATHS.admin.
+export const ADMIN_ROLE = "admin";
+
+// The API's status codes the site reacts to in its own way.
+export const HTTP_STATUS = {
+  unauthorized: 401,
+  notFound: 404,
+  conflict: 409,
+};
+
 // Where the login token (JWT) is kept in localStorage.
 export const TOKEN_STORAGE_KEY = "hackazuca-token";
 
@@ -28,12 +44,30 @@ export const MONTH_ABBREVIATIONS = [
   "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez",
 ];
 
+export const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+
 // A hackathon's situation, worked out from its dates (src/utils/hackathons.js).
 export const STATUS_NAMES = {
   open: "Inscrições abertas",
   soon: "Em breve",
   closed: "Encerrado",
   finished: "Finalizado",
+};
+
+// How each situation's tag looks on the card (card__tag_<modifier>; "" is the plain tag).
+export const STATUS_TAG_MODIFIERS = {
+  open: "highlighted",
+  soon: "outlined",
+  closed: "",
+  finished: "faded",
+};
+
+// Where a situation goes in the list before the sort value counts (smaller first): ended events
+// always last, and with the deadline order, events whose registration is over before them.
+export const SORT_GROUPS = {
+  current: 0,
+  closed: 1,
+  finished: 2,
 };
 
 export const FORMAT_NAMES = {
@@ -169,6 +203,10 @@ export const REVIEW_FIELDS = [
   { name: "summary", label: "Resumo" },
 ];
 
+export const REVIEW_FIELD_LABELS = Object.fromEntries(
+  REVIEW_FIELDS.map(({ name, label }) => [name, label]),
+);
+
 export const DATE_FIELDS = ["registrationStart", "registrationEnd", "eventStart", "eventEnd"];
 
 // The API's limits for the admin's corrections (backend/middlewares/validation.js).
@@ -182,6 +220,8 @@ export const REVIEW_TEXT_LIMITS = {
   summary: 500,
   rejectionReason: 500,
 };
+// The free-text fields an admin may leave empty, each with its limit above.
+export const REVIEW_OPTIONAL_TEXT_FIELDS = ["organizer", "city", "state", "eligibility", "prize", "summary"];
 export const NAME_MIN_LENGTH = 2;
 export const MAX_TOPICS = 3;
 
@@ -197,6 +237,9 @@ export const MESSAGES = {
   network: "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
   unknown: "Algo deu errado. Tente de novo em instantes.",
   sessionEnded: "Sua sessão terminou. Entre de novo para ver seus favoritos.",
+  retry: "Tentar de novo",
+  clearFilters: "Limpar filtros",
+  notInformed: "não informado",
   reviewNameRequired: "Informe o nome do evento.",
   reviewNameLength: `O nome precisa ter de ${NAME_MIN_LENGTH} a ${REVIEW_TEXT_LIMITS.name} caracteres.`,
   reviewLinkInvalid: "Use um link completo que comece com https://.",

@@ -1,12 +1,13 @@
 // The forms' rules. Each function returns one message per field: empty when the field is fine.
 import {
-  EMAIL_PATTERN, MAX_TOPICS, MESSAGES, NAME_LENGTH, NAME_MIN_LENGTH, PASSWORD_LENGTH, REVIEW_TEXT_LIMITS,
+  EMAIL_PATTERN, MAX_TOPICS, MESSAGES, NAME_LENGTH, NAME_MIN_LENGTH, PASSWORD_LENGTH,
+  REVIEW_OPTIONAL_TEXT_FIELDS, REVIEW_TEXT_LIMITS,
 } from "./config";
 
 function checkEmail(email) {
-  const trimmed = email.trim();
-  if (!trimmed) return MESSAGES.emailRequired;
-  return EMAIL_PATTERN.test(trimmed) ? "" : MESSAGES.emailInvalid;
+  const trimmedEmail = email.trim();
+  if (!trimmedEmail) return MESSAGES.emailRequired;
+  return EMAIL_PATTERN.test(trimmedEmail) ? "" : MESSAGES.emailInvalid;
 }
 
 function checkLength(text, { min, max }) {
@@ -33,8 +34,6 @@ export function validateSignup({ name, email, password }) {
 }
 
 // /admin: the corrections of an event. `values` holds strings ("" for empty) and `topics`.
-const LONG_TEXT_FIELDS = ["organizer", "city", "state", "eligibility", "prize", "summary"];
-
 function isHttpsLink(text) {
   try {
     const url = new URL(text);
@@ -57,7 +56,7 @@ export function validateReviewEdit(values) {
     link: isHttpsLink(values.link.trim()) ? "" : MESSAGES.reviewLinkInvalid,
     topics: values.topics.length > MAX_TOPICS ? MESSAGES.reviewTooManyTopics : "",
   };
-  LONG_TEXT_FIELDS.forEach((field) => {
+  REVIEW_OPTIONAL_TEXT_FIELDS.forEach((field) => {
     const max = REVIEW_TEXT_LIMITS[field];
     errors[field] = values[field].trim().length > max ? MESSAGES.reviewTooLong(max) : "";
   });

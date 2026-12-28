@@ -33,13 +33,13 @@ function sendRequest(path, { method = "GET", body, token } = {}) {
 }
 
 // Creates an account. Answers the new user, without a token: signin comes next.
-export const signup = ({ name, email, password }) => sendRequest("/signup", {
+export const signUp = ({ name, email, password }) => sendRequest("/signup", {
   method: "POST",
   body: { name, email, password },
 });
 
 // Answers { token }.
-export const signin = ({ email, password }) => sendRequest("/signin", {
+export const signIn = ({ email, password }) => sendRequest("/signin", {
   method: "POST",
   body: { email, password },
 });

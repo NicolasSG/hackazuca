@@ -1,12 +1,10 @@
 // Pure functions for the /admin page: the open tab, how a stored field reads, and what the
 // admin's corrections change.
 import {
-  DATE_FIELDS, FORMAT_NAMES, REVIEW_TABS, TIME_ZONE, TOPIC_NAMES,
+  DATE_FIELDS, FORMAT_NAMES, REVIEW_OPTIONAL_TEXT_FIELDS, REVIEW_TABS, TIME_ZONE, TOPIC_NAMES,
 } from "./config";
 import { formatDate } from "./hackathons";
 
-// The fields the edit form shows as text, apart from the dates, the format and the topics.
-const TEXT_FIELDS = ["name", "link", "organizer", "city", "state", "eligibility", "prize", "summary"];
 
 // The tab in the address (?status=approved). A missing or unknown status opens the first tab.
 export function getReviewTab(searchParams) {
@@ -45,7 +43,7 @@ export function getOpenSuggestions(hackathon) {
 // The edit form starts with the stored values, with "" for an empty field, as inputs need.
 export function getEditValues(hackathon) {
   const values = { format: hackathon.format ?? "", topics: [...hackathon.topics] };
-  [...TEXT_FIELDS, ...DATE_FIELDS].forEach((name) => {
+  ["name", "link", ...REVIEW_OPTIONAL_TEXT_FIELDS, ...DATE_FIELDS].forEach((name) => {
     values[name] = hackathon[name] ?? "";
   });
   return values;
@@ -55,7 +53,7 @@ export function getEditValues(hackathon) {
 // field left empty. {} when nothing changed.
 export function getEditChanges(values, hackathon) {
   const changes = {};
-  [...TEXT_FIELDS, ...DATE_FIELDS, "format"].forEach((name) => {
+  ["name", "link", ...REVIEW_OPTIONAL_TEXT_FIELDS, ...DATE_FIELDS, "format"].forEach((name) => {
     const value = values[name].trim() || null;
     if (value !== (hackathon[name] ?? null)) changes[name] = value;
   });

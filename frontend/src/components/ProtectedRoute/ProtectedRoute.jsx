@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { Navigate, useLocation } from "react-router";
 import CurrentUserContext from "../../contexts/CurrentUserContext";
-import { PATHS } from "../../utils/config";
+import { ADMIN_ROLE, PATHS } from "../../utils/config";
 
 // Wraps a page that needs login. Anyone not logged in goes to the home page with the signin
 // popup open, and comes back to this page after signing in (App reads `signinFrom`). While a
@@ -22,7 +22,7 @@ function ProtectedRoute({ isCheckingToken, adminOnly = false, children }) {
       />
     );
   }
-  if (adminOnly && currentUser.role !== "admin") return <Navigate to={PATHS.home} replace />;
+  if (adminOnly && currentUser.role !== ADMIN_ROLE) return <Navigate to={PATHS.home} replace />;
   return children;
 }
 

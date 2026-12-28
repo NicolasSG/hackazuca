@@ -2,12 +2,10 @@ import { useEffect, useId, useRef } from "react";
 import FormField from "../FormField/FormField";
 import useFormValidation from "../../hooks/useFormValidation";
 import {
-  DATE_FIELDS, FORMAT_NAMES, MAX_TOPICS, REVIEW_FIELDS, TOPIC_NAMES,
+  DATE_FIELDS, FORMAT_NAMES, MAX_TOPICS, REVIEW_FIELD_LABELS, TOPIC_NAMES,
 } from "../../utils/config";
 import { getEditChanges, getEditValues } from "../../utils/review";
 import { validateReviewDates, validateReviewEdit } from "../../utils/validation";
-
-const FIELD_LABELS = Object.fromEntries(REVIEW_FIELDS.map(({ name, label }) => [name, label]));
 
 // Opens under an event's "Corrigir dados" button, filled with the stored values. Only the fields
 // that changed are sent, so saving does not touch the rest; the status stays as it is.
@@ -47,9 +45,9 @@ function ReviewEditForm({
   }
 
   // The props every text field shares.
-  const fieldProps = (name) => ({
+  const getFieldProps = (name) => ({
     name,
-    label: FIELD_LABELS[name],
+    label: REVIEW_FIELD_LABELS[name],
     value: values[name],
     error: errors[name],
     onChange: handleChange,
@@ -58,32 +56,32 @@ function ReviewEditForm({
 
   return (
     <form className="form review__form" id={id} aria-label={`Corrigir ${hackathon.name}`} noValidate onSubmit={handleSubmit}>
-      <FormField {...fieldProps("name")} ref={nameRef} required />
-      <FormField {...fieldProps("link")} type="url" required />
-      <FormField {...fieldProps("organizer")} />
+      <FormField {...getFieldProps("name")} ref={nameRef} required />
+      <FormField {...getFieldProps("link")} type="url" required />
+      <FormField {...getFieldProps("organizer")} />
       <div className="form__row">
-        <FormField {...fieldProps("format")} as="select">
+        <FormField {...getFieldProps("format")} as="select">
           <option value="">Não informado</option>
           {Object.entries(FORMAT_NAMES).map(([value, label]) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </FormField>
-        <FormField {...fieldProps("city")} />
-        <FormField {...fieldProps("state")} />
+        <FormField {...getFieldProps("city")} />
+        <FormField {...getFieldProps("state")} />
       </div>
-      <FormField {...fieldProps("eligibility")} as="textarea" rows={2} />
+      <FormField {...getFieldProps("eligibility")} as="textarea" rows={2} />
 
       <fieldset className="form__group">
         <legend className="form__legend">Datas</legend>
         <div className="form__row">
           {DATE_FIELDS.map((name) => (
-            <FormField key={name} {...fieldProps(name)} type="date" error={dateErrors[name]} />
+            <FormField key={name} {...getFieldProps(name)} type="date" error={dateErrors[name]} />
           ))}
         </div>
       </fieldset>
 
       <fieldset className="form__group" aria-describedby={topicsHintId}>
-        <legend className="form__legend">{FIELD_LABELS.topics}</legend>
+        <legend className="form__legend">{REVIEW_FIELD_LABELS.topics}</legend>
         <p className="form__hint" id={topicsHintId}>
           {`Até ${MAX_TOPICS}, na ordem em que aparecem no site: ${chosenTopics || "nenhum escolhido"}.`}
         </p>
@@ -105,8 +103,8 @@ function ReviewEditForm({
         <p className="form__error" role="alert">{errors.topics}</p>
       </fieldset>
 
-      <FormField {...fieldProps("prize")} />
-      <FormField {...fieldProps("summary")} as="textarea" rows={4} />
+      <FormField {...getFieldProps("prize")} />
+      <FormField {...getFieldProps("summary")} as="textarea" rows={4} />
 
       {serverError && <p className="form__server-error" role="alert">{serverError}</p>}
       <div className="review__form-actions">

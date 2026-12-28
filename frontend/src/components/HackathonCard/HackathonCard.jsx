@@ -1,15 +1,9 @@
-import { FORMAT_NAMES, STATUS_NAMES, TOPIC_NAMES } from "../../utils/config";
+import {
+  FORMAT_NAMES, STATUS_NAMES, STATUS_TAG_MODIFIERS, TOPIC_NAMES,
+} from "../../utils/config";
 import {
   describeEventDates, describePlace, formatShortDate, getDurationRange, getMainDate, getStatus,
 } from "../../utils/hackathons";
-
-// How each situation's tag looks (card__tag_<modifier>).
-const STATUS_TAG_MODIFIERS = {
-  open: "highlighted",
-  soon: "outlined",
-  closed: "",
-  finished: "faded",
-};
 
 const getTagClassName = (modifier) => (modifier ? `card__tag card__tag_${modifier}` : "card__tag");
 
@@ -83,7 +77,7 @@ function HackathonCard({
         </dl>
       </div>
 
-      <div className="card__actions">
+      <footer className="card__actions">
         <a
           className="card__link"
           href={link}
@@ -111,7 +105,7 @@ function HackathonCard({
           </svg>
           {favoriteText}
         </button>
-      </div>
+      </footer>
     </article>
   );
 }

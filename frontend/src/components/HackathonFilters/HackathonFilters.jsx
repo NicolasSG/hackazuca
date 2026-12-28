@@ -1,4 +1,4 @@
-import { ALL_OPTION, FILTER_GROUPS } from "../../utils/config";
+import { ALL_OPTION, FILTER_GROUPS, MESSAGES } from "../../utils/config";
 
 // The filter column: one group per filter (one choice each, as radio buttons shown as pills),
 // how many hackathons are shown, and a button that clears the filters.
@@ -32,7 +32,7 @@ function HackathonFilters({
           {`Mostrando ${shownCount} de ${totalCount} ${totalCount === 1 ? "hackathon" : "hackathons"}`}
         </p>
         {hasFilters && (
-          <button className="filters__clear" type="button" onClick={onClear}>Limpar filtros</button>
+          <button className="filters__clear" type="button" onClick={onClear}>{MESSAGES.clearFilters}</button>
         )}
       </div>
     </aside>

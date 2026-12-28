@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { Link, NavLink } from "react-router";
 import logo from "../../images/logo.png";
 import CurrentUserContext from "../../contexts/CurrentUserContext";
-import { PATHS } from "../../utils/config";
+import { ADMIN_ROLE, PATHS } from "../../utils/config";
 
 // Logged out: "Entrar". Logged in: the user's name, the favorites page and "Sair", plus the
 // review page for an admin. While a saved login is being checked, neither shows, so "Entrar"
@@ -10,17 +10,17 @@ import { PATHS } from "../../utils/config";
 function Header({ isCheckingToken, onSigninClick, onSignout }) {
   const currentUser = useContext(CurrentUserContext);
 
-  const linkClassName = ({ isActive }) => `header__link${isActive ? " header__link_active" : ""}`;
+  const getLinkClassName = ({ isActive }) => `header__link${isActive ? " header__link_active" : ""}`;
 
   let account = null;
   if (currentUser) {
     account = (
       <nav className="header__nav" aria-label="Sua conta">
         <p className="header__user">Olá, {currentUser.name}</p>
-        {currentUser.role === "admin" && (
-          <NavLink to={PATHS.admin} className={linkClassName}>Revisão</NavLink>
+        {currentUser.role === ADMIN_ROLE && (
+          <NavLink to={PATHS.admin} className={getLinkClassName}>Revisão</NavLink>
         )}
-        <NavLink to={PATHS.favorites} className={linkClassName}>Favoritos</NavLink>
+        <NavLink to={PATHS.favorites} className={getLinkClassName}>Favoritos</NavLink>
         <button className="header__button" type="button" onClick={onSignout}>Sair</button>
       </nav>
     );

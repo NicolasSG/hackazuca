@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from "react-router";
 import ReviewItem from "../ReviewItem/ReviewItem";
+import Message from "../Message/Message";
 import { PATHS, REVIEW_TABS } from "../../utils/config";
 import { getReviewTab } from "../../utils/review";
 
@@ -15,30 +16,17 @@ function Admin({
 
   let content;
   if (isLoading) {
-    content = (
-      <div className="message">
-        <p className="message__text">Carregando os eventos…</p>
-      </div>
-    );
+    content = <Message text="Carregando os eventos…" />;
   } else if (error) {
-    content = (
-      <div className="message">
-        <p className="message__text" role="alert">{error}</p>
-        <button className="message__action" type="button" onClick={onRetry}>Tentar de novo</button>
-      </div>
-    );
+    content = <Message text={error} isError onRetry={onRetry} />;
   } else if (reviewList.length === 0) {
-    content = (
-      <div className="message">
-        <p className="message__text">{tab.empty}</p>
-      </div>
-    );
+    content = <Message text={tab.empty} />;
   } else {
-    const [one, many] = tab.count;
+    const [singularText, pluralText] = tab.count;
     content = (
       <>
         <p className="admin__count" aria-live="polite">
-          {`${reviewList.length} ${reviewList.length === 1 ? one : many}.`}
+          {`${reviewList.length} ${reviewList.length === 1 ? singularText : pluralText}.`}
         </p>
         <ul className="admin__list">
           {reviewList.map((hackathon) => (

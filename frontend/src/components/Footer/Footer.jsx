@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { PATHS } from "../../utils/config";
 
-// Styled in step 2.
+// The year and the link to the page about how the events are checked.
 function Footer() {
   return (
     <footer className="footer">

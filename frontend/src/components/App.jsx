@@ -18,10 +18,12 @@ import Notice from "./Notice/Notice";
 import CurrentUserContext from "../contexts/CurrentUserContext";
 import {
   addFavorite, getCurrentUser, getFavorites, getHackathons, getReviewList, removeFavorite,
-  reviewHackathon, signin, signup,
+  reviewHackathon, signIn, signUp,
 } from "../utils/api";
 import { getToken, removeToken, saveToken } from "../utils/token";
-import { MESSAGES, PATHS } from "../utils/config";
+import {
+  ADMIN_ROLE, HTTP_STATUS, MESSAGES, PATHS, POPUPS,
+} from "../utils/config";
 import { getReviewTab } from "../utils/review";
 
 function App() {
@@ -32,7 +34,7 @@ function App() {
   const [currentUser, setCurrentUser] = useState(null);
   // A saved token counts only after the API accepts it (see the effect below).
   const [isCheckingToken, setIsCheckingToken] = useState(() => Boolean(getToken()));
-  const [activePopup, setActivePopup] = useState(null); // "signin", "signup" or null
+  const [activePopup, setActivePopup] = useState(null); // a value of POPUPS, or null
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [notice, setNotice] = useState("");
@@ -63,7 +65,7 @@ function App() {
   const isLoadingFavorites = Boolean(currentUser) && favoritesOwnerId !== currentUser._id;
   const savedHackathonIds = favorites.map((favorite) => favorite.hackathon._id);
   // The status whose events /admin needs now, or null when no admin is on that page.
-  const reviewStatus = currentUser?.role === "admin" && location.pathname === PATHS.admin
+  const reviewStatus = currentUser?.role === ADMIN_ROLE && location.pathname === PATHS.admin
     ? getReviewTab(new URLSearchParams(location.search)).status
     : null;
   const isLoadingReview = Boolean(reviewStatus) && reviewListKey !== `${reviewStatus}:${reviewAttempt}`;
@@ -71,19 +73,25 @@ function App() {
   // A protected page sent a logged-out user here (ProtectedRoute): the signin popup opens, and
   // after signing in the user goes back to that page.
   const signinFrom = location.state?.signinFrom ?? null;
-  const shownPopup = activePopup ?? (signinFrom && !currentUser ? "signin" : null);
+  const shownPopup = activePopup ?? (signinFrom && !currentUser ? POPUPS.signin : null);
 
-  // When the site opens, a token saved by an earlier visit is checked with the API.
+  // When the site opens, a token saved by an earlier visit is checked with the API. If someone
+  // signs in before the answer comes (the check can be slow), the answer is about a token that
+  // is no longer the saved one, and is ignored: it must not log out the new session.
   useEffect(() => {
     const token = getToken();
     if (!token) return;
+    const isSameToken = () => getToken() === token;
     getCurrentUser(token)
-      .then((user) => setCurrentUser(user))
+      .then((user) => {
+        if (isSameToken()) setCurrentUser(user);
+      })
       .finally(() => setIsCheckingToken(false))
       .catch((err) => {
+        if (!isSameToken()) return;
         // Expired or no longer valid: forget it. Any other failure (server down) keeps it for
         // the next visit; the user just sees the message.
-        if (err.status === 401 || err.status === 404) {
+        if (err.status === HTTP_STATUS.unauthorized || err.status === HTTP_STATUS.notFound) {
           removeToken();
           setNotice(MESSAGES.sessionEnded);
         } else {
@@ -94,7 +102,10 @@ function App() {
 
   const loadHackathons = useCallback(() => {
     getHackathons()
-      .then((list) => setHackathons(list))
+      .then((list) => {
+        setHackathons(list);
+        setHackathonsError(""); // after a failed reload, the list is good again
+      })
       .finally(() => setIsLoadingHackathons(false))
       .catch((err) => setHackathonsError(err.message));
   }, []);
@@ -116,13 +127,19 @@ function App() {
     let isCurrent = true;
     getFavorites(getToken())
       .then((list) => {
-        if (isCurrent) setFavorites(list);
+        if (!isCurrent) return;
+        setFavorites(list);
+        setFavoritesError(""); // after a failed load, the list is good again
       })
       .finally(() => {
         if (isCurrent) setFavoritesOwnerId(currentUser._id);
       })
       .catch((err) => {
-        if (isCurrent) setFavoritesError(err.message);
+        if (!isCurrent) return;
+        // /favoritos shows it in place of the list; the notice tells the home page too, whose
+        // stars would otherwise all look unsaved.
+        setFavoritesError(err.message);
+        setNotice(err.message);
       });
     return () => {
       isCurrent = false;
@@ -164,26 +181,29 @@ function App() {
   // A decision or a correction on /admin. Returns the request, so the event's own buttons can
   // show that it is saving, and its failure. An event whose status changed leaves the open tab.
   function handleReview(hackathon, changes) {
-    return reviewHackathon(hackathon._id, changes, getToken()).then((updated) => {
+    return reviewHackathon(hackathon._id, changes, getToken()).then((updatedHackathon) => {
       // The answer has the possible duplicate as a bare id: the list keeps the one it loaded,
       // with its name and link.
-      const saved = { ...updated, possibleDuplicateOf: hackathon.possibleDuplicateOf };
-      const statusChanged = saved.status !== hackathon.status;
-      setReviewList((list) => (statusChanged
-        ? list.filter((item) => item._id !== saved._id)
-        : list.map((item) => (item._id === saved._id ? saved : item))));
-      if (statusChanged) {
-        setNotice(saved.status === "approved"
-          ? MESSAGES.reviewApproved(saved.name)
-          : MESSAGES.reviewRejected(saved.name));
+      const reviewedHackathon = {
+        ...updatedHackathon,
+        possibleDuplicateOf: hackathon.possibleDuplicateOf,
+      };
+      const isStatusChanged = reviewedHackathon.status !== hackathon.status;
+      setReviewList((list) => (isStatusChanged
+        ? list.filter((item) => item._id !== reviewedHackathon._id)
+        : list.map((item) => (item._id === reviewedHackathon._id ? reviewedHackathon : item))));
+      if (isStatusChanged) {
+        setNotice(reviewedHackathon.status === "approved"
+          ? MESSAGES.reviewApproved(reviewedHackathon.name)
+          : MESSAGES.reviewRejected(reviewedHackathon.name));
       }
       // The home page shows approved events only: when one is involved, it loads again, to show
       // the decision and the corrections. The admin's own favorites load again only when they can
       // change: the event is one of them, or a rejected event comes back (a favorite saved while it
       // was approved shows again). Each request counts toward the API's rate limit.
-      if (hackathon.status === "approved" || saved.status === "approved") loadHackathons();
-      if (savedHackathonIds.includes(saved._id)
-        || (hackathon.status === "rejected" && saved.status === "approved")) {
+      if (hackathon.status === "approved" || reviewedHackathon.status === "approved") loadHackathons();
+      if (savedHackathonIds.includes(reviewedHackathon._id)
+        || (hackathon.status === "rejected" && reviewedHackathon.status === "approved")) {
         setFavoritesAttempt((attempt) => attempt + 1);
       }
     });
@@ -193,7 +213,7 @@ function App() {
   // out, it opens the signin popup instead.
   function handleFavoriteClick(hackathon) {
     if (!currentUser) {
-      openPopup("signin");
+      openPopup(POPUPS.signin);
       return;
     }
     if (requestedHackathonIds.current.has(hackathon._id)) return;
@@ -210,8 +230,8 @@ function App() {
       ? removeFavorite(favorite._id, token).then(() => {
         if (isSameSession()) dropFavorite();
       })
-      : addFavorite(hackathon._id, token).then((saved) => {
-        if (isSameSession()) setFavorites((list) => [saved, ...list]);
+      : addFavorite(hackathon._id, token).then((savedFavorite) => {
+        if (isSameSession()) setFavorites((list) => [savedFavorite, ...list]);
       });
     request
       .finally(() => {
@@ -220,9 +240,9 @@ function App() {
       })
       .catch((err) => {
         if (!isSameSession()) return;
-        if (favorite && err.status === 404) {
+        if (favorite && err.status === HTTP_STATUS.notFound) {
           dropFavorite(); // already removed, in another tab
-        } else if (!favorite && err.status === 409) {
+        } else if (!favorite && err.status === HTTP_STATUS.conflict) {
           setFavoritesAttempt((attempt) => attempt + 1); // already saved elsewhere: reload
         } else {
           setNotice(err.message);
@@ -243,7 +263,7 @@ function App() {
 
   // Saves the token and loads the user: the end of both signin and signup.
   function logIn({ email, password }) {
-    return signin({ email, password })
+    return signIn({ email, password })
       .then(({ token }) => {
         saveToken(token);
         return getCurrentUser(token);
@@ -267,7 +287,7 @@ function App() {
   function handleSignup({ name, email, password }) {
     setIsSubmitting(true);
     setFormError("");
-    signup({ name, email, password })
+    signUp({ name, email, password })
       .then(() => logIn({ email, password }))
       .finally(() => setIsSubmitting(false))
       .catch((err) => setFormError(err.message));
@@ -290,7 +310,7 @@ function App() {
       <div className="page">
         <Header
           isCheckingToken={isCheckingToken}
-          onSigninClick={() => openPopup("signin")}
+          onSigninClick={() => openPopup(POPUPS.signin)}
           onSignout={handleSignout}
         />
         <Routes>
@@ -344,21 +364,21 @@ function App() {
         </Routes>
         <Footer />
 
-        {shownPopup === "signin" && (
+        {shownPopup === POPUPS.signin && (
           <Popup title="Entrar" onClose={closePopup}>
             <Signin
               onSubmit={handleSignin}
-              onSwitchToSignup={() => openPopup("signup")}
+              onSwitchToSignup={() => openPopup(POPUPS.signup)}
               isSubmitting={isSubmitting}
               serverError={formError}
             />
           </Popup>
         )}
-        {shownPopup === "signup" && (
+        {shownPopup === POPUPS.signup && (
           <Popup title="Criar conta" onClose={closePopup}>
             <Signup
               onSubmit={handleSignup}
-              onSwitchToSignin={() => openPopup("signin")}
+              onSwitchToSignin={() => openPopup(POPUPS.signin)}
               isSubmitting={isSubmitting}
               serverError={formError}
             />

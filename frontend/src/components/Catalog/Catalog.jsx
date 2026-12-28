@@ -1,7 +1,10 @@
 import { useState } from "react";
 import HackathonFilters from "../HackathonFilters/HackathonFilters";
 import HackathonList from "../HackathonList/HackathonList";
-import { DEFAULT_SORT, NO_FILTERS, SORT_OPTIONS } from "../../utils/config";
+import Message from "../Message/Message";
+import {
+  DEFAULT_SORT, MESSAGES, NO_FILTERS, SORT_OPTIONS,
+} from "../../utils/config";
 import { getToday, matchesFilters, sortHackathons } from "../../utils/hackathons";
 
 // The hackathon list on the home page. The API returns every approved hackathon; the filters and
@@ -29,23 +32,12 @@ function Catalog({
 
   let content;
   if (isLoading) {
-    content = (
-      <div className="catalog__message message">
-        <p className="message__text">Carregando hackathons…</p>
-      </div>
-    );
+    content = <Message className="catalog__message" text="Carregando hackathons…" />;
   } else if (error) {
-    content = (
-      <div className="catalog__message message">
-        <p className="message__text" role="alert">{error}</p>
-        <button className="message__action" type="button" onClick={onRetry}>Tentar de novo</button>
-      </div>
-    );
+    content = <Message className="catalog__message" text={error} isError onRetry={onRetry} />;
   } else if (hackathons.length === 0) {
     content = (
-      <div className="catalog__message message">
-        <p className="message__text">Ainda não há hackathons por aqui. Volte em breve.</p>
-      </div>
+      <Message className="catalog__message" text="Ainda não há hackathons por aqui. Volte em breve." />
     );
   } else {
     content = (
@@ -80,10 +72,11 @@ function Catalog({
               onFavoriteClick={onFavoriteClick}
             />
           ) : (
-            <div className="message">
-              <p className="message__text">Nenhum hackathon com esses filtros.</p>
-              <button className="message__action" type="button" onClick={clearFilters}>Limpar filtros</button>
-            </div>
+            <Message text="Nenhum hackathon com esses filtros.">
+              <button className="message__action" type="button" onClick={clearFilters}>
+                {MESSAGES.clearFilters}
+              </button>
+            </Message>
           )}
         </div>
       </>

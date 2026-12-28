@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import HackathonList from "../HackathonList/HackathonList";
+import Message from "../Message/Message";
 import { DEFAULT_SORT, PATHS } from "../../utils/config";
 import { getToday, sortHackathons } from "../../utils/hackathons";
 
@@ -17,26 +18,14 @@ function Favorites({
 
   let content;
   if (isLoading) {
-    content = (
-      <div className="message">
-        <p className="message__text">Carregando seus favoritos…</p>
-      </div>
-    );
+    content = <Message text="Carregando seus favoritos…" />;
   } else if (error) {
-    content = (
-      <div className="message">
-        <p className="message__text" role="alert">{error}</p>
-        <button className="message__action" type="button" onClick={onRetry}>Tentar de novo</button>
-      </div>
-    );
+    content = <Message text={error} isError onRetry={onRetry} />;
   } else if (hackathons.length === 0) {
     content = (
-      <div className="message">
-        <p className="message__text">
-          Você ainda não salvou nenhum hackathon. Use “Favoritar” nos que quiser acompanhar.
-        </p>
+      <Message text="Você ainda não salvou nenhum hackathon. Use “Favoritar” nos que quiser acompanhar.">
         <Link className="message__action" to={PATHS.home}>Ver os hackathons</Link>
-      </div>
+      </Message>
     );
   } else {
     content = (

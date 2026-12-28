@@ -27,7 +27,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 4. Hackathon list: cards, filters (Situação, Duração, Formato) and sorting, all in the browser | done |
 | 5. Favorites: save and remove on the cards, protected `/favoritos` page | done |
 | 6. Admin page (`/admin`): review the events (AI verdict, quotes, suggested dates), approve, reject, fix fields | done |
-| 7. Review against the stage 3 rubric (a subagent) | |
+| 7. Review against the stage 3 rubric (a subagent) | done |
 
 ## Status: first delivery (collector)
 
@@ -208,7 +208,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **`npm run dev` opens the browser** (`vite --open`), asked by Nicolas, as in his previous project.
   - **Checked with screenshots** from headless Chrome at 1280 and 1920 px, and in 375 and 320 px frames (headless Chrome will not make a window narrower than about 500 px).
 - **Login (step 3, 2026-12-27):**
-  - **Every API call is in `src/utils/api.js`** (`signup`, `signin`, `getCurrentUser`), all through one `fetch` helper whose first `then()` returns `res.json()`. A failure rejects with an `ApiError` carrying the API's own Portuguese message (`{ message }`), or our network message when the server cannot be reached (status 0). Every chain in `App` ends in `catch()`.
+  - **Every API call is in `src/utils/api.js`** (`signUp`, `signIn`, `getCurrentUser`), all through one `fetch` helper whose first `then()` returns `res.json()`. A failure rejects with an `ApiError` carrying the API's own Portuguese message (`{ message }`), or our network message when the server cannot be reached (status 0). Every chain in `App` ends in `catch()`.
   - **Signup logs the user in:** the API answers a signup with the user only, without a token, so `App` signs in right after with the same email and password. Both end the same way: save the token, load `/users/me`, close the popup.
   - **The saved token counts only after `/users/me` accepts it.** While it is checked, the header shows neither "Entrar" nor "Sair" (no flash of the wrong one) and `ProtectedRoute` shows nothing (a logged-in user who reloads `/favoritos` is not sent away). A 401 or 404 removes the token and says the session ended; any other failure (server down) keeps it for the next visit and shows the message.
   - **The protected page:** a logged-out user who opens `/favoritos` goes to `/` with the signin popup open, and after signing in goes back to `/favoritos`. The page they came from travels in the router's location state (`signinFrom`), not in another `App` state; closing the popup clears it and leaves the user on `/`.
@@ -269,6 +269,26 @@ Short log so any session can pick up where the last one stopped. First delivery:
     - signout.
     The only console errors were the 3 requests the test makes fail. The step 3 (31), 4 (54) and 5 (36) checks still pass.
   - **Two lessons for the test setup** (scratch files, not the code): dropping the test database while the test API runs removes the unique indexes Mongoose built at startup (two users got the same email), so the seed empties the collections instead. Several test runs against one API server hit its rate limit (429), so each run gets a fresh server.
+- **Review against the stage 3 rubric (step 7, 2026-12-28):** a subagent checked every item of `docs/rubric.md` (stage 3) against the code, and ran the lint and a production build. Nothing would get the project rejected without review: every required item passes, and the pull request and the deploy are still to come. Nicolas chose to fix the bugs, the style points and the README:
+  - **Bugs:**
+    - The favorites and the home list now clear their error after a good load. Before, only "Tentar de novo" cleared it, so a reload after a 409 or a review left an old error over a good list.
+    - A failed favorites load also shows in the notice: on the home page every star would otherwise look unsaved, with no word why.
+    - The answer to the saved-token check is ignored when the saved token has changed meanwhile. Someone who signed in during a slow check was otherwise logged out by the old token's 401.
+    - While "Corrigir dados" is open, "Aprovar" and "Aplicar" wait (disabled): saving either closed the form and lost its unsaved edits.
+    - `FormField` keeps the error message out of the `<label>` (a `div` with the label, the field and the message, linked by `htmlFor` and `aria-describedby`), so screen readers read it once instead of twice. It looks the same.
+  - **Style:**
+    - Functions start with a verb: `getLinkClassName`, `getFieldProps`, `getDayNumber`, `getSortValue` (in place of a constant holding functions), and `signIn`, `signUp` in `api.js`.
+    - Variables that were adjectives or pronouns became nouns (`reviewedHackathon`, `savedFavorite`, `suggestedText`, `rejectionSource`, `hasOtherValue`, `singularText`, `pluralText`, `valueOrder`, `trimmedEmail`).
+    - New constants in `config.js`: `POPUPS`, `ADMIN_ROLE`, `HTTP_STATUS` (401, 404, 409), `MILLISECONDS_PER_DAY`, `SORT_GROUPS`, `STATUS_TAG_MODIFIERS` and `REVIEW_FIELD_LABELS` (it was written twice), `REVIEW_OPTIONAL_TEXT_FIELDS`, and the repeated texts `retry`, `clearFilters` and `notInformed` in `MESSAGES`.
+    - One `Message` component (a text, an optional "Tentar de novo", other actions as children) replaces the 10 copies of the message markup on the home page, `/favoritos` and `/admin`. The card's actions are now the article's `<footer>`.
+  - **Left as they are:**
+    - `evt`, `err` and `res` (the course's own code uses them).
+    - The `HowWeCheck` name.
+    - The popup as a `div` with `role="dialog"` rather than `<dialog>`.
+    - The values that come from the API ("approved", "online"…) as plain strings: they are data.
+    - `handleReview` in `App` returns its chain to `ReviewItem`, which ends it in `catch()` and shows the error on the event.
+  - **README:** a section on the site (each page, who sees it, the popups, the saved login, how to see `/admin`, and that a local database starts empty), and the front end's folders.
+  - **Checked again:** admin 81 checks (new: "Aplicar" waits while editing; the label holds only the field's name), login 31, list 54, favorites 36, the date unit tests 7; lint and build clean. The test seeds now copy all 12 stored events as approved: Nicolas rejected TICNES in `/admin` on 2026-12-28, and the tests were written for the 12.
 - **No images:** the events have only text. A page's `og:image` was left out: Devpost pages are never downloaded, many images are generic logos, and showing them means loading another site's art from its server or copying it.
 - **Topics, summary and prize (step 0, decided by Nicolas on 2026-12-23):** the reviewer AI already reads the whole source, so asking for these costs little more.
   - **Topics:** up to 3 from a fixed list of 16 (`HACKATHON_TOPICS` in `utils/constants.js`, shared by the AI's schema, the model and the admin's edits), main topic first. They are stored in English like the formats; the site shows Portuguese names. Each topic needs a quote found in the source; an unconfirmed one is left out. A fixed list makes a topic filter possible later.

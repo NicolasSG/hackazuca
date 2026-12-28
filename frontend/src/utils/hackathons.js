@@ -3,7 +3,8 @@
 // strings: they compare correctly as text, and they are never turned into a Date for display
 // (a day without a time becomes midnight UTC, which is the day before in Brazil).
 import {
-  ALL_OPTION, DURATION_RANGES, MONTH_ABBREVIATIONS, TIME_ZONE,
+  ALL_OPTION, DURATION_RANGES, MESSAGES, MILLISECONDS_PER_DAY, MONTH_ABBREVIATIONS, SORT_GROUPS,
+  TIME_ZONE,
 } from "./config";
 
 // Today's date in São Paulo, as YYYY-MM-DD (the "sv-SE" locale writes dates that way).
@@ -29,16 +30,17 @@ export function getStatus(hackathon, today) {
   return lastDate || registrationStart ? "open" : null;
 }
 
-function toDayNumber(isoDate) {
+// The day as a count of days since 1970, so two dates can be subtracted.
+function getDayNumber(isoDate) {
   const [year, month, day] = isoDate.split("-").map(Number);
-  return Date.UTC(year, month - 1, day) / (24 * 60 * 60 * 1000);
+  return Date.UTC(year, month - 1, day) / MILLISECONDS_PER_DAY;
 }
 
 // How many days the event lasts, counting the first and the last day, or null when a date is
 // missing (or the dates are the wrong way round).
 export function getDurationDays({ eventStart, eventEnd }) {
   if (!eventStart || !eventEnd) return null;
-  const days = toDayNumber(eventEnd) - toDayNumber(eventStart) + 1;
+  const days = getDayNumber(eventEnd) - getDayNumber(eventStart) + 1;
   return days > 0 ? days : null;
 }
 
@@ -87,7 +89,7 @@ export function describeEventDates({ eventStart, eventEnd }) {
 
 export function describePlace({ format, city, state }) {
   if (format === "online") return "online";
-  return [city, state].filter(Boolean).join(", ") || "não informado";
+  return [city, state].filter(Boolean).join(", ") || MESSAGES.notInformed;
 }
 
 // `filters` has one value per group of FILTER_GROUPS (config.js); ALL_OPTION lets everything in.
@@ -114,35 +116,36 @@ function compareValues(first, second) {
 
 const compareNames = (first, second) => first.name.localeCompare(second.name, "pt-BR");
 
-const SORT_VALUES = {
-  deadline: (hackathon) => hackathon.registrationEnd,
-  eventDate: (hackathon) => hackathon.eventStart,
-  duration: (hackathon) => getDurationDays(hackathon),
-};
+// The value the order follows: "deadline", "eventDate" or "duration" (SORT_OPTIONS).
+function getSortValue(hackathon, sortBy) {
+  if (sortBy === "deadline") return hackathon.registrationEnd;
+  if (sortBy === "eventDate") return hackathon.eventStart;
+  return getDurationDays(hackathon);
+}
 
-// Where an event goes before its sort value counts: ended events always go last (the most recent
-// first), and when sorting by deadline, events whose registration is over come after the rest.
+// Where an event goes before its sort value counts (SORT_GROUPS): ended events always go last
+// (the most recent first), and when sorting by deadline, events whose registration is over come
+// after the rest.
 function getSortGroup(status, sortBy) {
-  if (status === "finished") return 2;
-  if (sortBy === "deadline" && status === "closed") return 1;
-  return 0;
+  if (status === "finished") return SORT_GROUPS.finished;
+  if (sortBy === "deadline" && status === "closed") return SORT_GROUPS.closed;
+  return SORT_GROUPS.current;
 }
 
 // A sorted copy. `sortBy` is a value of SORT_OPTIONS (config.js); names break ties.
 export function sortHackathons(hackathons, sortBy, today) {
   if (sortBy === "name") return [...hackathons].sort(compareNames);
 
-  const getValue = SORT_VALUES[sortBy];
   const entries = hackathons.map((hackathon) => ({
     hackathon,
     group: getSortGroup(getStatus(hackathon, today), sortBy),
   }));
   entries.sort((first, second) => {
     if (first.group !== second.group) return first.group - second.group;
-    const byValue = first.group === 2
+    const valueOrder = first.group === SORT_GROUPS.finished
       ? compareValues(getLastDate(second.hackathon), getLastDate(first.hackathon))
-      : compareValues(getValue(first.hackathon), getValue(second.hackathon));
-    return byValue || compareNames(first.hackathon, second.hackathon);
+      : compareValues(getSortValue(first.hackathon, sortBy), getSortValue(second.hackathon, sortBy));
+    return valueOrder || compareNames(first.hackathon, second.hackathon);
   });
   return entries.map(({ hackathon }) => hackathon);
 }
