@@ -11,6 +11,8 @@
 @import url("./blocks/card.css");
 @import url("./blocks/message.css");
 @import url("./blocks/favorites.css");
+@import url("./blocks/admin.css");
+@import url("./blocks/review.css");
 @import url("./blocks/article.css");
 @import url("./blocks/footer.css");
 @import url("./blocks/popup.css");
@@ -23,7 +25,11 @@
   --color-blue-dark: #0f2a7a;
   --color-blue-light: #e6ecfb;
   --color-error: #b3261e;
+  --color-error-dark: #8c1d17;
   --color-error-light: #fdecea;
+  /* For warnings on /admin: an "unsure" verdict, a possible duplicate, an unconfirmed quote. */
+  --color-warning: #7a4a00;
+  --color-warning-light: #fdf3dc;
   --color-text: #1b1b1f;
   --color-text-soft: #3f3f46;
   --color-text-muted: #52525b;

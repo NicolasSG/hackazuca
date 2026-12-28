@@ -1,4 +1,4 @@
-/* The signin and signup forms. */
+/* The forms: signin and signup in their popups, and the review forms on /admin. */
 .form {
   display: flex;
   flex-direction: column;
@@ -92,5 +92,64 @@
   font: 600 14px var(--font-text);
   text-decoration: underline;
   text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* The longer forms on /admin: text areas, fields side by side, and groups of checkboxes. */
+.form__input_multiline {
+  height: auto;
+  min-height: 66px;
+  padding: 10px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  column-gap: 16px;
+}
+
+.form__group {
+  min-width: 0;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.form__legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form__hint {
+  margin: 0 0 10px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.form__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px 16px;
+}
+
+.form__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form__checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-blue);
   cursor: pointer;
 }

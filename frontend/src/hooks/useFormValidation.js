@@ -18,13 +18,20 @@ function useFormValidation(initialValues, validate) {
     setValues((current) => ({ ...current, [name]: value }));
   }
 
+  // For values that do not come from a text field's event (a group of checkboxes, say). The
+  // field counts as visited at once, so its error shows.
+  function setFieldValue(name, value) {
+    setValues((current) => ({ ...current, [name]: value }));
+    setVisited((current) => ({ ...current, [name]: true }));
+  }
+
   function handleBlur(evt) {
     const { name } = evt.target;
     setVisited((current) => ({ ...current, [name]: true }));
   }
 
   return {
-    values, errors, isValid, handleChange, handleBlur,
+    values, errors, isValid, handleChange, handleBlur, setFieldValue,
   };
 }
 

@@ -1,18 +1,26 @@
 import { useId } from "react";
 
-// A labeled input with its error message below. The message is linked to the input, so screen
-// readers read it with the field.
-function FormField({ label, error, ...inputProps }) {
+// A labeled field with its error message below. The message is linked to the field, so screen
+// readers read it with the field. `as` makes it a "textarea" or a "select" (with its options as
+// children) instead of an input.
+function FormField({
+  label, error, as: Control = "input", children, ...controlProps
+}) {
   const errorId = useId();
+  let className = "form__input";
+  if (Control === "textarea") className += " form__input_multiline";
+  if (error) className += " form__input_invalid";
   return (
     <label className="form__field">
       <span className="form__label">{label}</span>
-      <input
-        className={`form__input${error ? " form__input_invalid" : ""}`}
+      <Control
+        className={className}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        {...inputProps}
-      />
+        {...controlProps}
+      >
+        {children}
+      </Control>
       <span className="form__error" id={errorId}>{error}</span>
     </label>
   );

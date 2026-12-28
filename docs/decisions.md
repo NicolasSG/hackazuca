@@ -26,7 +26,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 3. Login: "Entrar" and "Cadastrar" popups, token in `localStorage` checked with `/users/me`, "Sair", `CurrentUserContext` | done |
 | 4. Hackathon list: cards, filters (Situação, Duração, Formato) and sorting, all in the browser | done |
 | 5. Favorites: save and remove on the cards, protected `/favoritos` page | done |
-| 6. Admin page (`/admin`): approve or reject the pending events | |
+| 6. Admin page (`/admin`): review the events (AI verdict, quotes, suggested dates), approve, reject, fix fields | done |
 | 7. Review against the stage 3 rubric (a subagent) | |
 
 ## Status: first delivery (collector)
@@ -237,6 +237,38 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **`/favoritos`** lists the saved events with the same card, in the home page's default order (nearest deadline first, ended last), with "Você salvou N hackathons." (read out when it changes). Removing one there takes its card away. With none saved it says so and links to the home page.
   - **Shared blocks:** `cards` (the list, each item the "card" container) and `message` (loading, error, empty, with a button or link) now serve both pages; `HackathonList` renders the list.
   - **Checked end to end** (36 checks) against the built site and the API on a throwaway database (the 12 approved events, 3 made up, and a pending one, which is not listed): logged out, the button opens the popup and focus comes back to it; saving and removing, one request per double click; a reload keeps them; `/favoritos` order, count and removal; the 409 and 404 cases from another tab; a failed save and a failed list with "Tentar de novo"; the empty page; signout and signin again; 390 and 320 px; no console errors. The step 3 (31) and step 4 (54) checks still pass. The throwaway database was dropped; the real one still has no favorites.
+- **Admin page (step 6, 2026-12-28):**
+  - **`/admin` is for admins only:** `ProtectedRoute` takes `adminOnly`. Logged out, the page sends the user to signin as `/favoritos` does, then back to the same tab (the way back now keeps `?status=`). A logged-in user who is not an admin goes to `/` (the API answers 403 anyway). The header shows "Revisão" before "Favoritos" for an admin only. That link does not fit beside the logo on phones, so the header wraps to two lines below 600 px (only an admin's header gets that long).
+  - **One tab per status, kept in the address** (`/admin?status=pending|approved|rejected`; missing or unknown means pending), so a tab can be reloaded or linked. `App` loads the open tab's events in an effect, like the favorites, and ignores an answer for a tab that is no longer open. While loading, a message; on failure, the API's message and "Tentar de novo"; with nothing, the tab's own empty text.
+  - **Each event (`ReviewItem`) shows what the decision needs:**
+    - when it was found and the link's site;
+    - the reviewer AI's verdict (blue to approve, red to reject, amber unsure), its reason, what it read (page, search excerpts or nothing) and the model;
+    - why it was rejected (by the collection's rule or in review, with the reason);
+    - a possible duplicate, linked, with its status;
+    - dates a later collection found changed, each with its quote and "Aplicar";
+    - a table of the 14 fields next to the quotes that support them. A quote the code did not find in the source is flagged. When the AI read a different value from the saved one, the table says so. The summary is marked as written by the AI. The table is open for pending events and closed in the other tabs.
+  - **Actions by status:** pending gets Aprovar, Rejeitar and Corrigir dados; approved gets Rejeitar and Corrigir dados; rejected gets "Aprovar mesmo assim" and Corrigir dados. Approving is one click (it can be undone from the Aprovados tab). "Rejeitar" opens a form with an optional reason (at most 500 characters; an empty reason is left out, since the API refuses empty text). An event whose status changes leaves the tab, and the notice at the bottom says what happened.
+  - **Corrections (`ReviewEditForm`)** start from the stored values and send only the fields that changed. Text is trimmed and an emptied field becomes `null`. The status stays as it is.
+    - The fields: name and link (required), organization, format (select), city, state, "Quem pode", the 4 dates (date inputs), topics (16 checkboxes; up to 3, in the order they were checked, which the cards follow), prize and summary.
+    - The form checks the API's limits in the browser. An end date before its start shows under the end date as soon as it is picked. "Salvar correções" stays disabled while the form is invalid or nothing changed.
+    - The API still has the last word: a private link such as `https://192.168.0.10/` passes the browser's check, and the API's 400 message shows in the form.
+  - **Saving** goes through `App` (`reviewHackathon` in `api.js`, a `PATCH`). The item shows its own wait and its own error, and a ref stops a double click from sending twice, as with the favorites. The `PATCH` answer has the possible duplicate as a bare id, so the list keeps the one it loaded, with its name. When an approved event is involved, the home list loads again. The admin's own favorites load again only when they can change: the event is one of them, or a rejected event comes back. This saves requests, because the API allows 100 per 15 minutes per IP and each decision already costs one or two.
+  - **Focus:** an opened form focuses its first field, and closing it (Cancelar or saved) puts the focus back on the button that opened it.
+  - **Reused pieces:** `FormField` takes `as="textarea"` or `as="select"`; `useFormValidation` gained `setFieldValue` (for the topic checkboxes); the `form` block gained rows, groups, hints and checkboxes; new blocks `admin` and `review`; a warning color (`--color-warning`). The rules are pure functions in `src/utils/review.js` and `validation.js`.
+  - **The API cannot dismiss a suggested date** without applying it: a suggestion stays listed until the stored date matches it. Nicolas chose to leave it so for now (2026-12-28); an "Ignorar" button would need the review route to accept removing a suggestion.
+  - **Nicolas has the admin role** in the local database (`npm run make-admin -- <email>` in `backend/`, after signing up on the site); the same command gives it on Atlas after the deploy.
+  - **Checked end to end** (79 checks) against the built site and the API on a throwaway database. It held the 12 approved events copied, plus made-up pending events (AI says approve, unsure with an unconfirmed quote and a possible duplicate, AI says reject, no review), an approved one with an open and an applied suggestion, and two rejected ones (by rule and in review). The checks covered:
+    - access (logged out, a user, an admin, the way back to the tab) and the tabs by address;
+    - the verdicts, warnings and table;
+    - approving (one `PATCH` per double click, the notice, the home list), rejecting with and without a reason, and approving a rejected event;
+    - "Aplicar";
+    - every form message, the exact `PATCH` body, a network failure and the API's 400;
+    - a rejected favorite leaving the favorites and the home list and coming back when approved again;
+    - a failed tab load with "Tentar de novo", the empty tab;
+    - 390 and 320 px with a form open, without horizontal scroll;
+    - signout.
+    The only console errors were the 3 requests the test makes fail. The step 3 (31), 4 (54) and 5 (36) checks still pass.
+  - **Two lessons for the test setup** (scratch files, not the code): dropping the test database while the test API runs removes the unique indexes Mongoose built at startup (two users got the same email), so the seed empties the collections instead. Several test runs against one API server hit its rate limit (429), so each run gets a fresh server.
 - **No images:** the events have only text. A page's `og:image` was left out: Devpost pages are never downloaded, many images are generic logos, and showing them means loading another site's art from its server or copying it.
 - **Topics, summary and prize (step 0, decided by Nicolas on 2026-12-23):** the reviewer AI already reads the whole source, so asking for these costs little more.
   - **Topics:** up to 3 from a fixed list of 16 (`HACKATHON_TOPICS` in `utils/constants.js`, shared by the AI's schema, the model and the admin's edits), main topic first. They are stored in English like the formats; the site shows Portuguese names. Each topic needs a quote found in the source; an unconfirmed one is left out. A fixed list makes a topic filter possible later.

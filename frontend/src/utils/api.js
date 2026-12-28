@@ -65,3 +65,19 @@ export const removeFavorite = (favoriteId, token) => sendRequest(`/favorites/${f
   method: "DELETE",
   token,
 });
+
+// /admin (admins only; anyone else gets 403). The stored events with one status ("pending",
+// "approved" or "rejected"), newest first, with the reviewer AI's verdict and quotes, the
+// suggested date changes and the possible duplicate ({ _id, name, link, status }).
+export const getReviewList = (status, token) => sendRequest(
+  `/admin/hackathons?status=${encodeURIComponent(status)}`,
+  { token },
+);
+
+// A decision ({ status: "approved" }, or { status: "rejected", rejectionReason }), corrections
+// of the fields (null clears one), or both. Answers the updated event, with possibleDuplicateOf
+// as a bare id.
+export const reviewHackathon = (hackathonId, changes, token) => sendRequest(
+  `/admin/hackathons/${hackathonId}`,
+  { method: "PATCH", body: changes, token },
+);

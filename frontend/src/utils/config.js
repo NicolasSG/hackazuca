@@ -9,6 +9,7 @@ export const PATHS = {
   home: "/",
   favorites: "/favoritos",
   howWeCheck: "/como-conferimos",
+  admin: "/admin",
 };
 
 // Where the login token (JWT) is kept in localStorage.
@@ -107,6 +108,83 @@ export const SORT_OPTIONS = [
 // The home page's starting order, also used on /favoritos.
 export const DEFAULT_SORT = SORT_OPTIONS[0].value;
 
+// /admin: one tab per status of the stored events; the first is the default. `count` is the
+// list's size in words, for one event and for more.
+export const REVIEW_TABS = [
+  {
+    status: "pending",
+    label: "Pendentes",
+    count: ["evento esperando revisão", "eventos esperando revisão"],
+    empty: "Nenhum evento esperando revisão. Os novos aparecem aqui depois de uma coleta.",
+  },
+  {
+    status: "approved",
+    label: "Aprovados",
+    count: ["evento aprovado, visível no site", "eventos aprovados, visíveis no site"],
+    empty: "Nenhum evento aprovado ainda.",
+  },
+  {
+    status: "rejected",
+    label: "Rejeitados",
+    count: ["evento rejeitado", "eventos rejeitados"],
+    empty: "Nenhum evento rejeitado.",
+  },
+];
+
+// What the reviewer AI recommended (review.recommendation) and what it read (review.source).
+export const RECOMMENDATION_NAMES = {
+  approve: "Aprovar",
+  reject: "Rejeitar",
+  unsure: "Em dúvida",
+};
+
+// A status in the middle of a sentence ("... que X (aprovado)").
+export const REVIEW_STATUS_NAMES = {
+  pending: "pendente",
+  approved: "aprovado",
+  rejected: "rejeitado",
+};
+
+export const SOURCE_NAMES = {
+  page: "a página do evento",
+  search_excerpt: "trechos da busca (a página não é aberta)",
+  none: "nada (a página não pôde ser lida)",
+};
+
+// The fields the admin sees and can fix, in this order, with their names on the page.
+export const REVIEW_FIELDS = [
+  { name: "name", label: "Nome" },
+  { name: "link", label: "Link" },
+  { name: "organizer", label: "Organização" },
+  { name: "format", label: "Formato" },
+  { name: "city", label: "Cidade" },
+  { name: "state", label: "Estado" },
+  { name: "eligibility", label: "Quem pode" },
+  { name: "registrationStart", label: "Inscrições abrem" },
+  { name: "registrationEnd", label: "Inscrições até" },
+  { name: "eventStart", label: "Início do evento" },
+  { name: "eventEnd", label: "Fim do evento" },
+  { name: "topics", label: "Temas" },
+  { name: "prize", label: "Premiação" },
+  { name: "summary", label: "Resumo" },
+];
+
+export const DATE_FIELDS = ["registrationStart", "registrationEnd", "eventStart", "eventEnd"];
+
+// The API's limits for the admin's corrections (backend/middlewares/validation.js).
+export const REVIEW_TEXT_LIMITS = {
+  name: 200,
+  organizer: 200,
+  city: 100,
+  state: 100,
+  eligibility: 300,
+  prize: 200,
+  summary: 500,
+  rejectionReason: 500,
+};
+export const NAME_MIN_LENGTH = 2;
+export const MAX_TOPICS = 3;
+
 // Texts the site shows. Errors the API describes come with the API's own message instead.
 export const MESSAGES = {
   emailRequired: "Informe seu e-mail.",
@@ -119,4 +197,13 @@ export const MESSAGES = {
   network: "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
   unknown: "Algo deu errado. Tente de novo em instantes.",
   sessionEnded: "Sua sessão terminou. Entre de novo para ver seus favoritos.",
+  reviewNameRequired: "Informe o nome do evento.",
+  reviewNameLength: `O nome precisa ter de ${NAME_MIN_LENGTH} a ${REVIEW_TEXT_LIMITS.name} caracteres.`,
+  reviewLinkInvalid: "Use um link completo que comece com https://.",
+  reviewTooLong: (max) => `Use no máximo ${max} caracteres.`,
+  reviewTooManyTopics: `Escolha no máximo ${MAX_TOPICS} temas.`,
+  reviewRegistrationOrder: "O fim das inscrições não pode vir antes do início.",
+  reviewEventOrder: "O fim do evento não pode vir antes do início.",
+  reviewApproved: (name) => `“${name}” foi aprovado e já aparece no site.`,
+  reviewRejected: (name) => `“${name}” foi rejeitado e não aparece no site.`,
 };

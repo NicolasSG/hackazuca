@@ -1,5 +1,5 @@
-// A message at the bottom of the screen for a failure that has no form to show it in, such as
-// the saved login that could not be checked.
+// A message at the bottom of the screen for news that has no form to show it in: a failure,
+// such as the saved login that could not be checked, or a decision saved on /admin.
 function Notice({ message, onClose }) {
   return (
     <div className="notice" role="status">

@@ -25,6 +25,8 @@
   align-items: center;
   gap: 20px;
   min-width: 0;
+  /* Stays on the right also when it wraps below the logo (see the narrow screens below). */
+  margin-left: auto;
 }
 
 .header__user {
@@ -75,8 +77,13 @@
 }
 
 @media screen and (max-width: 599px) {
+  /* An admin's extra link does not fit beside the logo on the narrowest phones: the links go
+     to a second line there. */
   .header {
+    flex-wrap: wrap;
     gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .header__logo {
