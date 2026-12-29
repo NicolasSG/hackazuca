@@ -1,6 +1,6 @@
 # Hackazuca
 
-Projeto final da TripleTen: um site que reúne hackathons abertos a quem está no Brasil.
+Um site que reúne hackathons abertos a quem está no Brasil.
 
 Uma coleta automática procura eventos com IA na web e confere cada um na página de origem. Uma segunda IA precisa citar os trechos que comprovam nome, datas e local, e o código confere se esses trechos existem mesmo na fonte. Tudo fica salvo como **pendente**: nenhum evento entra no site sem a aprovação do administrador.
 
@@ -107,7 +107,7 @@ Todo erro responde em JSON, no formato `{ "message": "..." }`:
 
 ### Por que a lista de hackathons é pública
 
-A rubrica pede login em todas as rotas, menos `/signin` e `/signup`. A `GET /api/hackathons` também é aberta porque ela é o conteúdo da página inicial do site, e a página `/` não pode ser protegida na etapa 3. Os eventos vêm do nosso banco, não de uma API externa.
+Além de `/signin` e `/signup`, só a `GET /api/hackathons` funciona sem login, porque ela é o conteúdo da página inicial, que qualquer pessoa pode ver.
 
 Essa rota só lê: mostra apenas eventos aprovados e apenas os campos públicos. Nada de parecer da IA, status ou trechos citados. Todas as outras rotas exigem login.
 
@@ -129,7 +129,7 @@ npm run collect                # grava os eventos como pendentes
 
 A API roda como uma função da Vercel (Root Directory `backend`), com o banco no MongoDB Atlas. As variáveis `DB_URL` e `JWT_SECRET` ficam em Environment Variables, no projeto da Vercel.
 
-Dois pontos funcionam um pouco diferente do texto da rubrica, porque a função da Vercel não tem arquivo `.env` e o disco dela é somente leitura:
+Dois pontos mudam na Vercel, porque a função não tem arquivo `.env` e o disco dela é somente leitura:
 
 - **Segredo do JWT:** fica nas Environment Variables da Vercel, que também ficam fora do git, e o código lê de `process.env` do mesmo jeito. Localmente, o modo produção usa o `backend/.env`.
 - **Logs:** localmente, as requisições vão para `backend/request.log` e os erros para `backend/error.log`, os dois fora do git. Na Vercel, as mesmas linhas JSON vão para o console e aparecem na aba Logs do projeto.
@@ -162,6 +162,5 @@ frontend/
     images/         o logo
 docs/
   decisions.md      todas as decisões do projeto
-  rubric.md         os critérios da TripleTen, item por item
   design/           o layout feito no Claude Design, usado como referência
 ```
