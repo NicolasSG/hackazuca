@@ -44,7 +44,7 @@ export function getDurationDays({ eventStart, eventEnd }) {
   return days > 0 ? days : null;
 }
 
-// The shortest range that fits, for the card, or null.
+// The range the event fits in (the ranges do not overlap), for the card, or null.
 export function getDurationRange(hackathon) {
   const days = getDurationDays(hackathon);
   if (days === null) return null;

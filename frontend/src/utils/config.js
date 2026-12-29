@@ -2,7 +2,9 @@
 
 // The API address, without a trailing slash. In production it comes from VITE_API_URL (set in
 // the site's Vercel project); in development it is the local API (backend/, npm run dev).
-export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/+$/, "");
+export const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:3000/api"
+).replace(/\/+$/, "");
 
 // The site's pages.
 export const PATHS = {
@@ -41,7 +43,18 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const TIME_ZONE = "America/Sao_Paulo";
 
 export const MONTH_ABBREVIATIONS = [
-  "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez",
+  "jan",
+  "fev",
+  "mar",
+  "abr",
+  "mai",
+  "jun",
+  "jul",
+  "ago",
+  "set",
+  "out",
+  "nov",
+  "dez",
 ];
 
 export const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -76,13 +89,18 @@ export const FORMAT_NAMES = {
   hybrid: "Híbrido",
 };
 
-// How long an event lasts, in days, counting the first and the last day. The ranges overlap on
-// purpose: "Até 1 semana" also lists shorter events. A card shows the first range that fits.
+// How long an event lasts, in days, counting the first and the last day. The ranges do not
+// overlap, so an event with both dates fits exactly one: its card shows that range, and only that
+// filter lists it.
 export const DURATION_RANGES = [
-  { value: "upTo3Days", label: "Até 3 dias", minDays: 1, maxDays: 3 },
-  { value: "upToWeek", label: "Até 1 semana", minDays: 1, maxDays: 7 },
-  { value: "upToMonth", label: "Até 1 mês", minDays: 1, maxDays: 31 },
-  { value: "overMonth", label: "Mais de 1 mês", minDays: 32, maxDays: Infinity },
+  { value: "upTo7Days", label: "Até 7 dias", minDays: 1, maxDays: 7 },
+  { value: "upTo4Weeks", label: "1–4 semanas", minDays: 8, maxDays: 30 },
+  {
+    value: "overMonth",
+    label: "Mais de 1 mês",
+    minDays: 31,
+    maxDays: Infinity,
+  },
 ];
 
 // The topics the collector may give an event (HACKATHON_TOPICS in backend/utils/constants.js).
@@ -113,7 +131,10 @@ export const FILTER_GROUPS = [
     name: "status",
     legend: "Situação",
     allLabel: "Todos",
-    options: Object.entries(STATUS_NAMES).map(([value, label]) => ({ value, label })),
+    options: Object.entries(STATUS_NAMES).map(([value, label]) => ({
+      value,
+      label,
+    })),
   },
   {
     name: "duration",
@@ -125,11 +146,16 @@ export const FILTER_GROUPS = [
     name: "format",
     legend: "Formato",
     allLabel: "Todos",
-    options: Object.entries(FORMAT_NAMES).map(([value, label]) => ({ value, label })),
+    options: Object.entries(FORMAT_NAMES).map(([value, label]) => ({
+      value,
+      label,
+    })),
   },
 ];
 
-export const NO_FILTERS = Object.fromEntries(FILTER_GROUPS.map(({ name }) => [name, ALL_OPTION]));
+export const NO_FILTERS = Object.fromEntries(
+  FILTER_GROUPS.map(({ name }) => [name, ALL_OPTION]),
+);
 
 // The first one is the default.
 export const SORT_OPTIONS = [
@@ -149,12 +175,16 @@ export const REVIEW_TABS = [
     status: "pending",
     label: "Pendentes",
     count: ["evento esperando revisão", "eventos esperando revisão"],
-    empty: "Nenhum evento esperando revisão. Os novos aparecem aqui depois de uma coleta.",
+    empty:
+      "Nenhum evento esperando revisão. Os novos aparecem aqui depois de uma coleta.",
   },
   {
     status: "approved",
     label: "Aprovados",
-    count: ["evento aprovado, visível no site", "eventos aprovados, visíveis no site"],
+    count: [
+      "evento aprovado, visível no site",
+      "eventos aprovados, visíveis no site",
+    ],
     empty: "Nenhum evento aprovado ainda.",
   },
   {
@@ -207,7 +237,12 @@ export const REVIEW_FIELD_LABELS = Object.fromEntries(
   REVIEW_FIELDS.map(({ name, label }) => [name, label]),
 );
 
-export const DATE_FIELDS = ["registrationStart", "registrationEnd", "eventStart", "eventEnd"];
+export const DATE_FIELDS = [
+  "registrationStart",
+  "registrationEnd",
+  "eventStart",
+  "eventEnd",
+];
 
 // The API's limits for the admin's corrections (backend/middlewares/validation.js).
 export const REVIEW_TEXT_LIMITS = {
@@ -221,7 +256,14 @@ export const REVIEW_TEXT_LIMITS = {
   rejectionReason: 500,
 };
 // The free-text fields an admin may leave empty, each with its limit above.
-export const REVIEW_OPTIONAL_TEXT_FIELDS = ["organizer", "city", "state", "eligibility", "prize", "summary"];
+export const REVIEW_OPTIONAL_TEXT_FIELDS = [
+  "organizer",
+  "city",
+  "state",
+  "eligibility",
+  "prize",
+  "summary",
+];
 export const NAME_MIN_LENGTH = 2;
 export const MAX_TOPICS = 3;
 
@@ -234,7 +276,8 @@ export const MESSAGES = {
   passwordTooLong: `A senha tem no máximo ${PASSWORD_LENGTH.max} caracteres.`,
   nameRequired: "Informe seu nome.",
   nameLength: `O nome precisa ter de ${NAME_LENGTH.min} a ${NAME_LENGTH.max} caracteres.`,
-  network: "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
+  network:
+    "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
   unknown: "Algo deu errado. Tente de novo em instantes.",
   sessionEnded: "Sua sessão terminou. Entre de novo para ver seus favoritos.",
   retry: "Tentar de novo",
