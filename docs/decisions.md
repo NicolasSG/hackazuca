@@ -330,12 +330,13 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **Why not celebrate 15:** it is the CommonJS version the previous project used, but it assigns `req.query`, which breaks query validation on Express 5 (the reason 16 was chosen).
   - **A test guards it:** `tests/vercel.test.js` now loads the app with `--no-experimental-require-module`, so any ES-module dependency fails in `npm test` before it fails on Vercel.
   - **Checked:** `npm test` 152 of 152, and the browser flows against the API (admin 81, login 31, list 54, favorites 36).
+- **After the push the API loaded,** but every route that uses the database answered 500 after about 5 s (the 5 s server selection timeout): Atlas Network Access did not allow Vercel yet. It worked once Nicolas allowed `0.0.0.0/0`.
+- **The 12 stored events were copied to Atlas** (2026-12-29) with a one-off script kept outside the repository. It asked for the target URL at run time (never in a command or in the chat), kept each `_id`, created the indexes first and only inserted missing events. Nicolas ran it; the published API lists the 11 approved ones, and TICNES is there as rejected.
+  - **Local Node and `mongodb+srv://`:** on Nicolas's computer Node reads `127.0.0.1` as its DNS server (Windows uses `1.1.1.1`), so the SRV lookup fails with `querySrv ECONNREFUSED`. The script calls `dns.setServers(["1.1.1.1", "8.8.8.8"])`. Any local command that uses Atlas (`make-admin`) hits the same problem.
+- **`README.md` has no mention of the course or the rubric** (Nicolas, 2026-12-29), and it has both addresses.
 - **Still to do:**
-  - push the fix (Vercel deploys it);
-  - copy the stored events to Atlas;
   - sign up on the published site and make that account admin on Atlas;
-  - limit CORS to the site's address;
-  - write both addresses in `README.md`.
+  - limit CORS to the site's address.
 
 ## First real collection (2026-12-09)
 

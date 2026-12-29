@@ -8,8 +8,8 @@ O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, fav
 
 ## Endereços
 
-- Site: `https://<a definir no deploy>.vercel.app` (preenchido depois do deploy na Vercel)
-- API: `https://<a definir no deploy>.vercel.app/api`
+- Site: https://hackazuca-frontend.vercel.app
+- API: `https://hackazuca.vercel.app/api` (a lista pública, que não pede login: https://hackazuca.vercel.app/api/hackathons)
 
 ## O site
 
@@ -74,7 +74,7 @@ Dentro de `frontend/`:
 | Comando | O que faz |
 |---|---|
 | `npm run lint` | ESLint em todo o front-end, com as regras dos hooks do React |
-| `npm run build` | Gera o site em `frontend/dist`. Exige `VITE_API_URL` com o endereço da API publicada (por exemplo `https://<projeto>.vercel.app/api`), para o site publicado não chamar `localhost`. |
+| `npm run build` | Gera o site em `frontend/dist`. Exige `VITE_API_URL` com o endereço da API publicada (a publicada é `https://hackazuca.vercel.app/api`), para o site publicado não chamar `localhost`. |
 
 ## Rotas
 
