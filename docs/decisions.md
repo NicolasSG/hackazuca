@@ -334,9 +334,12 @@ Short log so any session can pick up where the last one stopped. First delivery:
 - **The 12 stored events were copied to Atlas** (2026-12-29) with a one-off script kept outside the repository. It asked for the target URL at run time (never in a command or in the chat), kept each `_id`, created the indexes first and only inserted missing events. Nicolas ran it; the published API lists the 11 approved ones, and TICNES is there as rejected.
   - **Local Node and `mongodb+srv://`:** on Nicolas's computer Node reads `127.0.0.1` as its DNS server (Windows uses `1.1.1.1`), so the SRV lookup fails with `querySrv ECONNREFUSED`. The script calls `dns.setServers(["1.1.1.1", "8.8.8.8"])`. Any local command that uses Atlas (`make-admin`) hits the same problem.
 - **`README.md` has no mention of the course or the rubric** (Nicolas, 2026-12-29), and it has both addresses.
-- **Still to do:**
-  - sign up on the published site and make that account admin on Atlas;
-  - limit CORS to the site's address.
+- **Admin on Atlas:** Nicolas signed up on the published site and gave his account the admin role directly in the Atlas database (2026-12-29), so `make-admin` was not needed there.
+- **CORS only for the site** (2026-12-29): `cors({ origin: ALLOWED_ORIGINS })` in `app.js`, instead of `cors()` for any origin.
+  - **`ALLOWED_ORIGINS`** is a comma-separated list in `utils/config.js`; spaces and trailing slashes are removed, since a browser's Origin never ends in `/`. In development it defaults to `http://localhost:5173`. In production it is required like `DB_URL` and `JWT_SECRET`: a deploy without it stops with "Missing in production: ALLOWED_ORIGINS" in the log, instead of a site that silently cannot call the API.
+  - **On Vercel** the API project has `ALLOWED_ORIGINS=https://hackazuca-frontend.vercel.app`. The site's Preview deployments have other addresses and are blocked; add one to the list if it is ever needed.
+  - **What it protects:** a browser on another site cannot read the API's answers. It does not stop curl or scripts (only browsers enforce CORS), and the login is a Bearer token in `localStorage`, not a cookie, so another site could not use a visitor's login anyway: the gain is small, but only the site is meant to call the API.
+  - **Checked:** `npm test` 155 of 155 (the allowed origin gets the header and `Vary: Origin`, another origin gets none, the preflight before a request with a token, the config cases), and in a browser against a local API with `ALLOWED_ORIGINS=http://localhost:5180`: the login flow 31 of 31 on 5180, and the same build on 5182 shows the connection message with a CORS error in the console.
 
 ## First real collection (2026-12-09)
 

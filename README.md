@@ -30,7 +30,7 @@ O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, fav
 
 - **Site:** React 19, React Router 8 e Vite 8, com CSS puro organizado em blocos BEM. Fontes Fraunces e Inter, servidas junto com o site (SIL Open Font License).
 - **API:** Node.js 22.12 ou mais novo, Express 5, MongoDB com Mongoose 9
-- **Segurança:** JWT (jsonwebtoken), senhas com bcryptjs, helmet, limite de requisições (express-rate-limit), CORS
+- **Segurança:** JWT (jsonwebtoken), senhas com bcryptjs, helmet, limite de requisições (express-rate-limit), CORS só para o endereço do site
 - **Validação:** esquemas do Joi checados num middleware próprio (`middlewares/validation.js`) antes de cada controller, e os validadores do Mongoose antes de salvar
 - **Logs:** winston e express-winston
 - **Coleta:** OpenRouter (busca na web com Gemini, conferência com Claude Haiku) e cheerio para ler as páginas
@@ -58,8 +58,8 @@ npm run dev     # abre o site no navegador, em http://localhost:5173, usando a A
 ```
 
 - `npm start` sobe a mesma API sem reiniciar sozinha.
-- Em desenvolvimento não é preciso ter `.env`: o `utils/config.js` usa o banco local `hackathons` e um segredo JWT de desenvolvimento.
-- Para rodar em modo produção, crie `backend/.env` a partir de `backend/.env.example`, com `NODE_ENV=production`, `DB_URL` e um `JWT_SECRET` longo. O `.env` fica fora do git. Sem `DB_URL` ou `JWT_SECRET`, a API em produção não sobe.
+- Em desenvolvimento não é preciso ter `.env`: o `utils/config.js` usa o banco local `hackathons`, um segredo JWT de desenvolvimento e aceita chamadas do site em `http://localhost:5173`.
+- Para rodar em modo produção, crie `backend/.env` a partir de `backend/.env.example`, com `NODE_ENV=production`, `DB_URL`, um `JWT_SECRET` longo e `ALLOWED_ORIGINS` (o endereço do site; vários separados por vírgula). O `.env` fica fora do git. Sem uma dessas três variáveis, a API em produção não sobe.
 
 Outros comandos, também dentro de `backend/`:
 
@@ -127,7 +127,9 @@ npm run collect                # grava os eventos como pendentes
 
 ## Deploy na Vercel
 
-A API roda como uma função da Vercel (Root Directory `backend`), com o banco no MongoDB Atlas. As variáveis `DB_URL` e `JWT_SECRET` ficam em Environment Variables, no projeto da Vercel.
+A API roda como uma função da Vercel (Root Directory `backend`), com o banco no MongoDB Atlas. As variáveis `DB_URL`, `JWT_SECRET` e `ALLOWED_ORIGINS` (`https://hackazuca-frontend.vercel.app`) ficam em Environment Variables, no projeto da Vercel. O site é outro projeto da Vercel (Root Directory `frontend`), com `VITE_API_URL` apontando para a API.
+
+Só o endereço do site recebe a permissão de CORS: um navegador em qualquer outro site não consegue ler as respostas da API.
 
 Dois pontos mudam na Vercel, porque a função não tem arquivo `.env` e o disco dela é somente leitura:
 

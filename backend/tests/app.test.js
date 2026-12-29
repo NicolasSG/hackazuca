@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const { once } = require("node:events");
 const jwt = require("jsonwebtoken");
 const app = require("../app");
-const { JWT_SECRET } = require("../utils/config");
+const { JWT_SECRET, ALLOWED_ORIGINS } = require("../utils/config");
 const { MESSAGES } = require("../utils/constants");
 
 // The real app on a free port, without a database: these routes do not use it.
@@ -52,10 +52,41 @@ test("a body that is not valid JSON is a 400 with our message", async () => {
   assert.deepEqual(await response.json(), { message: MESSAGES.INVALID_JSON });
 });
 
+// The site's address in this run: http://localhost:5173 unless ALLOWED_ORIGINS says otherwise.
+const [SITE_ORIGIN] = ALLOWED_ORIGINS;
+
 test("responses carry the security, CORS and rate limit headers", async () => {
-  const response = await fetch(`${baseUrl}/api/nothing-here`, { headers: { Origin: "http://localhost:5173" } });
+  const response = await fetch(`${baseUrl}/api/nothing-here`, { headers: { Origin: SITE_ORIGIN } });
   assert.equal(response.headers.get("x-content-type-options"), "nosniff"); // helmet
   assert.equal(response.headers.get("x-powered-by"), null); // helmet hides Express
-  assert.equal(response.headers.get("access-control-allow-origin"), "*"); // cors
+  assert.equal(response.headers.get("access-control-allow-origin"), SITE_ORIGIN); // cors
+  assert.match(response.headers.get("vary"), /Origin/); // a cache must not reuse it for another site
   assert.match(response.headers.get("ratelimit-policy"), /q=100; w=900/); // 100 requests per 900 s
+});
+
+test("a site that is not in ALLOWED_ORIGINS gets no CORS permission", async () => {
+  const response = await fetch(`${baseUrl}/api/nothing-here`, { headers: { Origin: "https://another-site.example" } });
+  assert.equal(response.headers.get("access-control-allow-origin"), null);
+});
+
+test("the browser's check before a request with a token is answered for the site", async () => {
+  const preflight = (origin) => fetch(`${baseUrl}/api/favorites`, {
+    method: "OPTIONS",
+    headers: {
+      Origin: origin,
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "authorization,content-type",
+    },
+  });
+
+  const response = await preflight(SITE_ORIGIN);
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), SITE_ORIGIN);
+  assert.match(response.headers.get("access-control-allow-methods"), /POST/);
+  assert.match(response.headers.get("access-control-allow-methods"), /PATCH/);
+  assert.match(response.headers.get("access-control-allow-methods"), /DELETE/);
+  assert.match(response.headers.get("access-control-allow-headers"), /authorization/);
+
+  const other = await preflight("https://another-site.example");
+  assert.equal(other.headers.get("access-control-allow-origin"), null);
 });

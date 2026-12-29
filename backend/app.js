@@ -8,7 +8,7 @@ const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
 const mongoose = require("mongoose");
-const { PORT, isVercel } = require("./utils/config");
+const { PORT, isVercel, ALLOWED_ORIGINS } = require("./utils/config");
 const { connectDatabase } = require("./utils/database");
 const limiter = require("./middlewares/limiter");
 const { requestLogger, errorLogger } = require("./middlewares/logger");
@@ -23,7 +23,11 @@ const app = express();
 if (isVercel) app.set("trust proxy", 1);
 
 app.use(helmet()); // security headers on every response, errors included
-app.use(cors()); // the site runs on another origin in development (the React dev server)
+// The site runs on another origin than the API, so the browser asks before letting it read the
+// answers. Only the addresses in ALLOWED_ORIGINS get the permission; any other site's request
+// gets no Access-Control-Allow-Origin header, and the browser blocks it. Requests without an
+// Origin (curl, the scripts) are not affected: only browsers enforce CORS.
+app.use(cors({ origin: ALLOWED_ORIGINS }));
 app.use(requestLogger); // before the body parser, so a request with broken JSON is logged too
 app.use(limiter); // before parsing, so a flood of requests costs as little as possible
 app.use(express.json());

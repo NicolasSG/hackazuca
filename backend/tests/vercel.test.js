@@ -12,7 +12,12 @@ const run = promisify(execFile);
 const BACKEND_DIR = path.join(__dirname, "..");
 
 // What the Vercel project's Environment Variables must provide.
-const VERCEL_ENV = { VERCEL: "1", DB_URL: "mongodb://127.0.0.1:27017/hackathons-test", JWT_SECRET: "test-secret" };
+const VERCEL_ENV = {
+  VERCEL: "1",
+  DB_URL: "mongodb://127.0.0.1:27017/hackathons-test",
+  JWT_SECRET: "test-secret",
+  ALLOWED_ORIGINS: "https://site.example",
+};
 
 test("the config knows when it runs on Vercel", () => {
   assert.equal(buildConfig({}).isVercel, false);
@@ -20,10 +25,11 @@ test("the config knows when it runs on Vercel", () => {
 });
 
 test("on Vercel the development defaults are never used, even without NODE_ENV", () => {
-  assert.throws(() => buildConfig({ VERCEL: "1" }), /Missing in production: DB_URL, JWT_SECRET/);
+  assert.throws(() => buildConfig({ VERCEL: "1" }), /Missing in production: DB_URL, JWT_SECRET, ALLOWED_ORIGINS$/);
   const config = buildConfig(VERCEL_ENV);
   assert.equal(config.isProduction, true);
   assert.equal(config.JWT_SECRET, "test-secret");
+  assert.deepEqual(config.ALLOWED_ORIGINS, ["https://site.example"]);
 });
 
 // The two database tests share one cached connection and run in this order: a failure is not

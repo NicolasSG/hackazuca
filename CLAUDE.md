@@ -21,7 +21,7 @@ Full-stack site that lists hackathons for people in Brazil. The backend collecto
 - `backend/collector/`: `search.js` (AI 1), `duplicates.js`, `page.js` (fetch + text), `verify.js` (AI 2 + quote checks), `collect.js` (pipeline, takes chat/fetch/store as parameters), `index.js` (CLI), `config.js` (models, limits, `NO_DIRECT_FETCH`).
 - `backend/models/`: `Hackathon`, `CollectionRun`. `backend/evals/`: saved cases, scoring, results.
 - API: `backend/app.js` (middleware order, startup), `routes/index.js` (every route, under `/api`: public ones first, then `auth` for the rest), `controllers/` (users, favorites, public hackathons, admin), `models/user.js` and `models/favorite.js`, `scripts/makeAdmin.js`, `middlewares/` (validation with Joi, auth, requireAdmin, logger, limiter, errorHandler, requireDatabase), `errors/` (one class per file, all extend `HttpError`), `utils/config.js` (env and dev defaults), `utils/constants.js` (status codes, Portuguese messages), `utils/database.js` (one cached connection).
-- Deploy target: Vercel (a project with Root Directory `backend`, another with `frontend`) with MongoDB Atlas. Vercel imports `app.js` without running `start()`, logs to the console and has a read-only filesystem.
+- Deploy target: Vercel (a project with Root Directory `backend`, another with `frontend`) with MongoDB Atlas. Vercel imports `app.js` without running `start()`, logs to the console and has a read-only filesystem. The API project needs `DB_URL`, `JWT_SECRET` and `ALLOWED_ORIGINS` (the site's address, for CORS); the site project needs `VITE_API_URL`.
 
 ## Rules
 - Never read, print or change `backend/.env` (OpenRouter key). A hook blocks shell commands that touch it.
