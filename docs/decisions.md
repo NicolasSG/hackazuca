@@ -1,6 +1,6 @@
 # Decisions and status
 
-Short log so any session can pick up where the last one stopped. First delivery: the collector, up to the database (done). Second delivery: the API, checked against the TripleTen rubric in `docs/rubric.md` (done). Third delivery: the front end (stage 3 of the rubric), with the deploy at the end.
+Short log so any session can pick up where the last one stopped. First delivery: the collector, up to the database (done). Second delivery: the API, checked against the back-end requirements in `docs/rubric.md` (done). Third delivery: the front end (the front-end requirements there), with the deploy at the end (done: published on 2026-12-29).
 
 ## Status: second delivery (API)
 
@@ -27,8 +27,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 4. Hackathon list: cards, filters (Situação, Duração, Formato) and sorting, all in the browser | done |
 | 5. Favorites: save and remove on the cards, protected `/favoritos` page | done |
 | 6. Admin page (`/admin`): review the events (AI verdict, quotes, suggested dates), approve, reject, fix fields | done |
-| 7. Review against the stage 3 rubric (a subagent) | done |
-| 8. GitHub repository and deploy (Vercel ×2, MongoDB Atlas) | in progress (see "Deploy") |
+| 7. Review against the front-end requirements in `docs/rubric.md` (a subagent) | done |
+| 8. GitHub repository and deploy (Vercel ×2, MongoDB Atlas) | done (see "Deploy") |
 
 ## Status: first delivery (collector)
 
@@ -45,7 +45,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 ## Decisions
 
 - **Own git repository in this folder.** `C:/Users/Nicolas/projects` is another repo (remote `therian-haven`); nothing here may be committed there.
-- **Language:** code, comments, commits and technical docs in English. Site text, the AI reviewer's `reason` and `README.md` (read by the TripleTen reviewers) in Portuguese.
+- **Language:** code, comments, commits and technical docs in English. Site text, the AI reviewer's `reason` and `README.md` (it describes the project on its own, with no mention of the rubric or of where the project comes from) in Portuguese.
 - **Fixed pipeline, not an autonomous agent:** the steps never change, so they can be tested and the cost is predictable.
 - **Search:** `google/gemini-3.8-flash` + `google/gemini-3-flash-preview`. Together they found every valid event in the 2026-12-03 test.
 - **Verification:** `anthropic/claude-haiku-5.5` reads the source text (no tools) and must quote evidence; code checks each quote exists in the source.
@@ -113,12 +113,12 @@ Short log so any session can pick up where the last one stopped. First delivery:
 
 ## API (second delivery)
 
-- **Back end first, following the rubric, not the brief:** the TripleTen brief starts with the front end; the tutors agreed that this project starts with the back end. `docs/rubric.md` is the checklist for every step.
-- **The hackathon list is public** (`GET /api/hackathons`, approved events only, read-only), decided by Nicolas on 2026-12-18. The rubric asks for authorization on every route except `/signin` and `/signup`, but the site's home page (`/`, public in stage 3) must show the events, and here they come from our database, not from an outside API.
+- **Back end first:** the collector and the API come before the front end, which made more sense to Nicolas. `docs/rubric.md` is the checklist for every step.
+- **The hackathon list is public** (`GET /api/hackathons`, approved events only, read-only), decided by Nicolas on 2026-12-18. The rubric asks for authorization on every route except `/signin` and `/signup`, but the site's home page (`/`, which must stay public) must show the events, and here they come from our database, not from an outside API.
 - **The rubric's "saved data" are favorites:** a user saves a hackathon (`POST`), lists their saved ones (`GET`) and deletes one by `_id` (`DELETE`, 403 for another user's favorite, 409 for one already saved).
 - **Admin routes are extra:** they list the pending events and approve or reject them, and answer 403 to users without the `admin` role. The `/admin` page comes with the front end; until then the routes are the way to approve.
 - **No `eslint-disable` comments anywhere** (the rubric forbids them, and `npx eslint .` checks the collector too). The eval budget is now a closure with `add`/`isSpent`, so no function changes its parameter; the `javascript:` test URL is built from parts.
-- **`start` and `dev` come with `app.js` in step 2:** a `dev` script pointing to a missing file is one of the "rejected without review" cases.
+- **`start` and `dev` come with `app.js` in step 2:** a `dev` script pointing to a missing file is one of the blocking ("Must work") items.
 - **dotenv loads `backend/.env`, not Node's `--env-file`:** the Node flag stops with an error when the file is missing, and a reviewer has no `.env`. dotenv skips a missing file, and `utils/config.js` falls back to local defaults (empty values count as missing). In production, a missing `DB_URL` or `JWT_SECRET` stops the API at startup.
 - **`npm run dev` uses `node --watch`** instead of nodemon: it is built into Node and restarts on any change to a required file, with one dependency less.
 - **Locally the API connects to MongoDB before it listens.** If the database is down it prints a short message (never `DB_URL`, which holds the password in production) and exits with code 1, instead of answering 500 to every request.
@@ -175,11 +175,11 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **Questions where the rubric and the project differ, answered by Nicolas on 2026-12-18:**
     - the hackathon list stays public;
     - the JWT secret stays in Vercel's Environment Variables, and the logs go to the console there;
-    - stage 3 uses the current React Router, not the v5 API the rubric names.
+    - the front end uses the current React Router, not the older v5 API.
 
 ## Front end (third delivery)
 
-- **The deploy waits until the end** (decided by Nicolas on 2026-12-23), together with the front end. Stage 3 is rejected without review if there is no pull request or no deployed app, so the GitHub repository and the deploy are part of that delivery.
+- **The deploy waits until the end** (decided by Nicolas on 2026-12-23), together with the front end. A pull request and a deployed app are blocking front-end items, so the GitHub repository and the deploy are part of that delivery.
 - **The current React Router, not v5** (decided by Nicolas on 2026-12-18; see `docs/rubric.md`).
 - **The design is made by Nicolas in Claude Design**, from a prompt that lists every screen the rubric needs (popups, "Entrar"/"Sair", the protected page, the admin page), real data from the 12 collected events, and what the code can do (React and plain CSS, no component libraries).
 - **The design (received 2026-12-23, "B refinada · 1280"):** home page only, desktop at 1280 px. Answers by Nicolas the same day:
@@ -270,7 +270,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
     - signout.
     The only console errors were the 3 requests the test makes fail. The step 3 (31), 4 (54) and 5 (36) checks still pass.
   - **Two lessons for the test setup** (scratch files, not the code): dropping the test database while the test API runs removes the unique indexes Mongoose built at startup (two users got the same email), so the seed empties the collections instead. Several test runs against one API server hit its rate limit (429), so each run gets a fresh server.
-- **Review against the stage 3 rubric (step 7, 2026-12-28):** a subagent checked every item of `docs/rubric.md` (stage 3) against the code, and ran the lint and a production build. Nothing would get the project rejected without review: every required item passes, and the pull request and the deploy are still to come. Nicolas chose to fix the bugs, the style points and the README:
+- **Review against the front-end requirements (step 7, 2026-12-28):** a subagent checked every front-end item of `docs/rubric.md` against the code, and ran the lint and a production build. No blocking item fails, and the pull request and the deploy are still to come. Nicolas chose to fix the bugs, the style points and the README:
   - **Bugs:**
     - The favorites and the home list now clear their error after a good load. Before, only "Tentar de novo" cleared it, so a reload after a 409 or a review left an old error over a good list.
     - A failed favorites load also shows in the notice: on the home page every star would otherwise look unsaved, with no word why.
@@ -315,8 +315,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
 ## Deploy (third delivery)
 
 - **GitHub repository** (2026-12-28): `https://github.com/NicolasSG/hackazuca`, created by Nicolas. Everything is pushed to `main`.
-  - **No pull request:** Nicolas chose to leave it out ("vamos ignorar essa parte do PR"), although the rubric lists a missing PR as a reason to reject without review. A PR can still be made from this repository if the tutors ask.
-  - **Checked before the first push:** the whole history has no key, password or database address with credentials, and `backend/.env` was never committed (only `.env.example`, with empty values). The commits carry the same author email as Nicolas's earlier TripleTen repositories.
+  - **No pull request:** Nicolas chose to leave it out ("vamos ignorar essa parte do PR"), although `docs/rubric.md` lists a pull request among the blocking items. One can still be made from this repository if it is ever needed.
+  - **Checked before the first push:** the whole history has no key, password or database address with credentials, and `backend/.env` was never committed (only `.env.example`, with empty values). The commits carry the same author email as Nicolas's earlier public repositories.
 - **Vercel, two projects made by Nicolas** (2026-12-29):
   - **The API** at `https://hackazuca.vercel.app`: Root Directory `backend`, with `DB_URL` for MongoDB Atlas and `JWT_SECRET` for Production and Preview.
   - **The site** at `https://hackazuca-frontend.vercel.app`: Root Directory `frontend`, with `VITE_API_URL=https://hackazuca.vercel.app/api`. The site built and calls that address.
@@ -340,6 +340,8 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **On Vercel** the API project has `ALLOWED_ORIGINS=https://hackazuca-frontend.vercel.app`. The site's Preview deployments have other addresses and are blocked; add one to the list if it is ever needed.
   - **What it protects:** a browser on another site cannot read the API's answers. It does not stop curl or scripts (only browsers enforce CORS), and the login is a Bearer token in `localStorage`, not a cookie, so another site could not use a visitor's login anyway: the gain is small, but only the site is meant to call the API.
   - **Checked:** `npm test` 155 of 155 (the allowed origin gets the header and `Vary: Origin`, another origin gets none, the preflight before a request with a token, the config cases), and in a browser against a local API with `ALLOWED_ORIGINS=http://localhost:5180`: the login flow 31 of 31 on 5180, and the same build on 5182 shows the connection message with a CORS error in the console.
+  - **Published:** the site's origin gets the header and the 11 events, another origin gets none, the preflight for `POST /favorites` answers 204, and requests without an Origin still work.
+- **Done (2026-12-29):** Nicolas tested the published site (signing in, saving and removing favorites, `/favoritos`, `/admin` and a review action) and everything worked.
 
 ## First real collection (2026-12-09)
 

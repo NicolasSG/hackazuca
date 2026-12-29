@@ -10,7 +10,7 @@ export default defineConfig([
     files: ["**/*.{js,jsx}"],
     extends: [
       js.configs.recommended,
-      // The rules of hooks: never inside conditions or loops (stage 3 rubric).
+      // The rules of hooks: never inside conditions or loops (docs/rubric.md).
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
