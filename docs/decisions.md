@@ -28,6 +28,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 5. Favorites: save and remove on the cards, protected `/favoritos` page | done |
 | 6. Admin page (`/admin`): review the events (AI verdict, quotes, suggested dates), approve, reject, fix fields | done |
 | 7. Review against the stage 3 rubric (a subagent) | done |
+| 8. GitHub repository and deploy (Vercel ×2, MongoDB Atlas) | in progress (see "Deploy") |
 
 ## Status: first delivery (collector)
 
@@ -140,7 +141,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **Passwords:** at least 8 characters and at most 72 (bcrypt ignores the rest), hashed with bcrypt cost 10, `select: false` in the model. `toJSON` sends a fixed list of fields (`_id`, `email`, `name`, `role`), so a hash or a field added later never reaches the client.
   - **Email:** saved in lowercase and trimmed, with a unique index; signin finds the user whatever the case. A wrong password and an unknown email get the same 401 message.
   - **JWT:** the payload is only `{ _id }`, the algorithm is fixed to HS256 when verifying, and a token lasts 7 days. An expired token gets its own message, so the site can say the session ended. The admin check (step 5) will read the role from the database, not from the token, so a role change applies at once.
-  - **celebrate 16** is an ES module, loaded with `require()`, which Node supports from 22.12, so `engines` is now `>=22.12` (helmet 9 already needed 22). It uses the same Joi 18 as the collector.
+  - **celebrate 16** is an ES module, loaded with `require()`, which Node supports from 22.12, so `engines` is now `>=22.12` (helmet 9 already needed 22). It uses the same Joi 18 as the collector. *Replaced on 2026-12-29: see "Deploy" below.*
   - **Model names are lowercase** (`user`, `favorite`), like the collector's `hackathon` and `collectionRun`; the collections are still `users` and `favorites`.
   - **Tests with a database:** each test file uses its own `hackathons-test-<name>` database (files run in parallel), set on its first line before the config loads. `tests/helpers/testDatabase.js` refuses any other database name, empties the collections first, and reports the tests as skipped when MongoDB is not running.
 - **Favorites (step 4):**
@@ -310,6 +311,31 @@ Short log so any session can pick up where the last one stopped. First delivery:
     - It writes only topics, summary, prize and their evidence, and only to pending or approved events that have no `summary` field yet (saved before the change). Status, dates, the recommendation and the reason are never touched; an existing summary (the admin's) is never overwritten; a second `--apply` changes nothing.
     - Result: 12 of 12 filled in with the 2026-12-09 search, US$ 0.0175, every topic and prize quote confirmed, no summary broke the rule. All 12 are still `pending` with their stored recommendations.
     - For the admin: MACHINE AGE is stored as `unsure`, but the reviewer would now say approve (not changed). TICNES AI (recommended reject) has a European Portuguese source: its prize says "propinas" (tuition there, bribes in Brazil) and its summary "utilizador". Hack The Path's summary says "judges".
+
+## Deploy (third delivery)
+
+- **GitHub repository** (2026-12-28): `https://github.com/NicolasSG/hackazuca`, created by Nicolas. Everything is pushed to `main`.
+  - **No pull request:** Nicolas chose to leave it out ("vamos ignorar essa parte do PR"), although the rubric lists a missing PR as a reason to reject without review. A PR can still be made from this repository if the tutors ask.
+  - **Checked before the first push:** the whole history has no key, password or database address with credentials, and `backend/.env` was never committed (only `.env.example`, with empty values). The commits carry the same author email as Nicolas's earlier TripleTen repositories.
+- **Vercel, two projects made by Nicolas** (2026-12-29):
+  - **The API** at `https://hackazuca.vercel.app`: Root Directory `backend`, with `DB_URL` for MongoDB Atlas and `JWT_SECRET` for Production and Preview.
+  - **The site** at `https://hackazuca-frontend.vercel.app`: Root Directory `frontend`, with `VITE_API_URL=https://hackazuca.vercel.app/api`. The site built and calls that address.
+- **The first API deploy failed on every request** (`FUNCTION_INVOCATION_FAILED`).
+  - The log said `ERR_REQUIRE_ESM`: `require()` of `celebrate/lib/index.js` from `middlewares/errorHandler.js`.
+  - celebrate 16 is an ES module. Node 22.12+ can `require()` one, but Vercel's function loader (`/opt/rust/nodejs.js`, its own CommonJS loader) cannot.
+  - The same error shows locally with `node --no-experimental-require-module`. celebrate was the only one of the 15 dependencies that failed that way.
+- **The fix: Joi called directly in `middlewares/validation.js`,** in a small `validate(rules)` middleware. The schemas did not change.
+  - **How it checks:** headers, params, query and body, in celebrate's order, with `abortEarly: false`. The checked value replaces the original with `Object.defineProperty`, because `req.query` cannot be assigned in Express 5. Headers are only checked.
+  - **Failures:** a failure is a `RequestValidationError` (`errors/`, with the failed part and Joi's details). The error handler answers it as before: 401 for the Authorization header, otherwise 400 "Dados inválidos: <fields>".
+  - **Why not celebrate 15:** it is the CommonJS version the previous project used, but it assigns `req.query`, which breaks query validation on Express 5 (the reason 16 was chosen).
+  - **A test guards it:** `tests/vercel.test.js` now loads the app with `--no-experimental-require-module`, so any ES-module dependency fails in `npm test` before it fails on Vercel.
+  - **Checked:** `npm test` 152 of 152, and the browser flows against the API (admin 81, login 31, list 54, favorites 36).
+- **Still to do:**
+  - push the fix (Vercel deploys it);
+  - copy the stored events to Atlas;
+  - sign up on the published site and make that account admin on Atlas;
+  - limit CORS to the site's address;
+  - write both addresses in `README.md`.
 
 ## First real collection (2026-12-09)
 

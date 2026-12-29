@@ -31,7 +31,7 @@ O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, fav
 - **Site:** React 19, React Router 8 e Vite 8, com CSS puro organizado em blocos BEM. Fontes Fraunces e Inter, servidas junto com o site (SIL Open Font License).
 - **API:** Node.js 22.12 ou mais novo, Express 5, MongoDB com Mongoose 9
 - **Segurança:** JWT (jsonwebtoken), senhas com bcryptjs, helmet, limite de requisições (express-rate-limit), CORS
-- **Validação:** celebrate e Joi nas requisições, e os validadores do Mongoose antes de salvar
+- **Validação:** esquemas do Joi checados num middleware próprio (`middlewares/validation.js`) antes de cada controller, e os validadores do Mongoose antes de salvar
 - **Logs:** winston e express-winston
 - **Coleta:** OpenRouter (busca na web com Gemini, conferência com Claude Haiku) e cheerio para ler as páginas
 - **Qualidade:** ESLint com `airbnb-base` e testes com `node --test`
@@ -40,7 +40,7 @@ O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, fav
 
 Você vai precisar de:
 
-- **Node.js 22.22 ou mais novo.** O React Router 8 pede a 22.22. A API sozinha roda a partir da 22.12, porque o celebrate 16 é um módulo ES carregado com `require()`, e as versões anteriores do Node não fazem isso.
+- **Node.js 22.22 ou mais novo.** O React Router 8 pede a 22.22. A API sozinha roda a partir da 22.12.
 - **MongoDB** rodando em `localhost:27017`.
 
 ```bash

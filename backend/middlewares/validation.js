@@ -1,5 +1,6 @@
-const { celebrate, Joi, Segments } = require("celebrate");
+const Joi = require("joi");
 const { isIsoDate, isPublicHttpsUrl } = require("../collector/rules");
+const { RequestValidationError } = require("../errors");
 const { HACKATHON_TOPICS, MAX_HACKATHON_TOPICS } = require("../utils/constants");
 
 // Request schemas, checked before the controller runs. A request that does not match never
@@ -9,8 +10,33 @@ const { HACKATHON_TOPICS, MAX_HACKATHON_TOPICS } = require("../utils/constants")
 // Content-Type such as text/plain), Express 5 leaves req.body undefined, and an optional schema
 // would let it through to the controller.
 
-// abortEarly: false reports every wrong field at once, not only the first one.
-const validate = (rules) => celebrate(rules, { abortEarly: false });
+// The parts of a request a schema can check, in the order they are checked. The first part that
+// fails stops the request.
+const SEGMENTS = ["headers", "params", "query", "body"];
+
+// The middleware for one route: `rules` maps a part of the request to its Joi schema. Joi is
+// called directly, not through celebrate: celebrate 16 is an ES module, and Vercel's function
+// loader cannot require() one (the first deploy failed on it). abortEarly: false reports every
+// wrong field at once, not only the first one. The checked value (trimmed, lowercased, with its
+// defaults) replaces the original, with Object.defineProperty because in Express 5 req.query is
+// a getter that cannot be assigned. Headers are only checked: the schema changes nothing in them.
+const validate = (rules) => (req, res, next) => {
+  for (const segment of SEGMENTS) {
+    if (rules[segment]) {
+      const { error, value } = rules[segment].validate(req[segment], { abortEarly: false });
+      if (error) {
+        next(new RequestValidationError(segment, error));
+        return;
+      }
+      if (segment !== "headers") {
+        Object.defineProperty(req, segment, {
+          value, writable: true, enumerable: true, configurable: true,
+        });
+      }
+    }
+  }
+  next();
+};
 
 const email = Joi.string().trim().lowercase().email()
   .max(254)
@@ -20,7 +46,7 @@ const email = Joi.string().trim().lowercase().email()
 const objectId = Joi.string().hex().length(24);
 
 const validateSignup = validate({
-  [Segments.BODY]: Joi.object({
+  body: Joi.object({
     email,
     // bcrypt only uses the first 72 bytes of a password.
     password: Joi.string().min(8).max(72).required(),
@@ -31,7 +57,7 @@ const validateSignup = validate({
 
 // No minimum length here: signin only checks the password against the stored hash.
 const validateSignin = validate({
-  [Segments.BODY]: Joi.object({
+  body: Joi.object({
     email,
     password: Joi.string().max(72).required(),
   }).required(),
@@ -40,18 +66,18 @@ const validateSignin = validate({
 // "Authorization: Bearer <JWT>", where a JWT is three base64url parts joined by dots. Other
 // headers are allowed: browsers send many.
 const validateAuthHeader = validate({
-  [Segments.HEADERS]: Joi.object({
+  headers: Joi.object({
     authorization: Joi.string().pattern(/^Bearer [\w-]+\.[\w-]+\.[\w-]+$/).required(),
   }).unknown(true),
 });
 
 // Only the hackathon: the owner always comes from the token, never from the body.
 const validateFavorite = validate({
-  [Segments.BODY]: Joi.object({ hackathonId: objectId.required() }).required(),
+  body: Joi.object({ hackathonId: objectId.required() }).required(),
 });
 
 const validateFavoriteId = validate({
-  [Segments.PARAMS]: Joi.object({ favoriteId: objectId.required() }),
+  params: Joi.object({ favoriteId: objectId.required() }),
 });
 
 // --- Admin review of hackathons ---
@@ -65,7 +91,7 @@ const publicLink = Joi.string().trim().custom(satisfies(isPublicHttpsUrl));
 const optionalText = (maxLength) => Joi.string().trim().max(maxLength).allow(null);
 
 const validateAdminList = validate({
-  [Segments.QUERY]: Joi.object({
+  query: Joi.object({
     status: Joi.string().valid("pending", "approved", "rejected").default("pending"),
   }),
 });
@@ -73,8 +99,8 @@ const validateAdminList = validate({
 // A decision (approve or reject), corrections of the public fields, or both. Everything else
 // (the AI review, the duplicate key, the dates the collector saw the event) stays as it is.
 const validateHackathonReview = validate({
-  [Segments.PARAMS]: Joi.object({ hackathonId: objectId.required() }),
-  [Segments.BODY]: Joi.object({
+  params: Joi.object({ hackathonId: objectId.required() }),
+  body: Joi.object({
     status: Joi.string().valid("approved", "rejected"),
     rejectionReason: Joi.string().trim().max(500)
       .when("status", { is: "rejected", otherwise: Joi.forbidden() }),

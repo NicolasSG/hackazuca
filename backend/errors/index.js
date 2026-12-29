@@ -5,6 +5,7 @@ const UnauthorizedError = require("./unauthorizedError");
 const ForbiddenError = require("./forbiddenError");
 const NotFoundError = require("./notFoundError");
 const ConflictError = require("./conflictError");
+const RequestValidationError = require("./requestValidationError");
 
 module.exports = {
   HttpError,
@@ -13,4 +14,5 @@ module.exports = {
   ForbiddenError,
   NotFoundError,
   ConflictError,
+  RequestValidationError,
 };

@@ -3,7 +3,7 @@
 Full-stack site that lists hackathons for people in Brazil. The backend collector is done: AI web search → validation → duplicate check → read the source → a second AI checks it with quotes → saved as `pending` for Nicolas to approve. The API (Express) is done and meets stage 2 of the TripleTen rubric in `docs/rubric.md`; now building the front end (stage 3). Status and every decision: `docs/decisions.md` (read it first in a new session).
 
 ## Stack and commands (run in `backend/`)
-- Node ≥ 22.12 (celebrate 16 is an ES module loaded with `require`), CommonJS, async/await only. Mongoose 9 on local MongoDB (`mongodb://localhost:27017/hackathons`), Joi, cheerio, OpenRouter for the AIs.
+- Node ≥ 22.12, CommonJS, async/await only. No dependency may be an ES module: Vercel's function loader cannot `require()` one (`tests/vercel.test.js` checks it). Mongoose 9 on local MongoDB (`mongodb://localhost:27017/hackathons`), Joi, cheerio, OpenRouter for the AIs.
 - `npm run dev` (API at `http://localhost:3000/api`, restarts on changes) · `npm start` · both need the local MongoDB
 - `npm run make-admin -- <email>`: gives a signed-up user the admin role in the database in `DB_URL` (the only way to become admin)
 - `npm test` (node --test, no network; API tests use throwaway `hackathons-test-<name>` databases and are skipped when MongoDB is off) · `npm run lint` (airbnb-base)
@@ -20,7 +20,7 @@ Full-stack site that lists hackathons for people in Brazil. The backend collecto
 ## Layout
 - `backend/collector/`: `search.js` (AI 1), `duplicates.js`, `page.js` (fetch + text), `verify.js` (AI 2 + quote checks), `collect.js` (pipeline, takes chat/fetch/store as parameters), `index.js` (CLI), `config.js` (models, limits, `NO_DIRECT_FETCH`).
 - `backend/models/`: `Hackathon`, `CollectionRun`. `backend/evals/`: saved cases, scoring, results.
-- API: `backend/app.js` (middleware order, startup), `routes/index.js` (every route, under `/api`: public ones first, then `auth` for the rest), `controllers/` (users, favorites, public hackathons, admin), `models/user.js` and `models/favorite.js`, `scripts/makeAdmin.js`, `middlewares/` (validation with celebrate, auth, requireAdmin, logger, limiter, errorHandler, requireDatabase), `errors/` (one class per file, all extend `HttpError`), `utils/config.js` (env and dev defaults), `utils/constants.js` (status codes, Portuguese messages), `utils/database.js` (one cached connection).
+- API: `backend/app.js` (middleware order, startup), `routes/index.js` (every route, under `/api`: public ones first, then `auth` for the rest), `controllers/` (users, favorites, public hackathons, admin), `models/user.js` and `models/favorite.js`, `scripts/makeAdmin.js`, `middlewares/` (validation with Joi, auth, requireAdmin, logger, limiter, errorHandler, requireDatabase), `errors/` (one class per file, all extend `HttpError`), `utils/config.js` (env and dev defaults), `utils/constants.js` (status codes, Portuguese messages), `utils/database.js` (one cached connection).
 - Deploy target: Vercel (a project with Root Directory `backend`, another with `frontend`) with MongoDB Atlas. Vercel imports `app.js` without running `start()`, logs to the console and has a read-only filesystem.
 
 ## Rules

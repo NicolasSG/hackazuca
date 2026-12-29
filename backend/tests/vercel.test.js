@@ -70,3 +70,15 @@ test("on Vercel the app logs to the console and trusts one proxy hop", async () 
   assert.match(output, /"message":"GET \/nothing-here 404/); // request log line
   assert.match(output, /"message":"GET \/nothing-here: Rota não encontrada"/); // error log line
 });
+
+test("the app loads without require() of ES modules, as in Vercel's function loader", async () => {
+  // Vercel's loader cannot require() an ES module: the first deploy failed with ERR_REQUIRE_ESM on
+  // celebrate 16. --no-experimental-require-module makes Node refuse it the same way, so any
+  // dependency that is an ES module fails here before it fails on Vercel.
+  const script = 'require("./app"); console.log("LOADED"); process.exit(0);';
+  const { stdout } = await run(process.execPath, ["--no-experimental-require-module", "-e", script], {
+    cwd: BACKEND_DIR,
+    env: { ...process.env, ...VERCEL_ENV },
+  });
+  assert.match(stdout, /LOADED/);
+});
