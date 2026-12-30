@@ -43,12 +43,13 @@
   --color-border-strong: #a1a1aa;
   --color-background: #fff;
   --color-gray-light: #f4f4f5;
-  /* Behind a popup, and the notice's close button on hover (the notice uses the text color as
-     its background). */
+  /* Behind a popup, the notice's close button on hover (the notice uses the text color as its
+     background), and the shadows of the popup, the notice and the phones' account menu. */
   --color-overlay: rgba(27, 27, 31, 0.55);
   --color-notice-close-hover: rgba(255, 255, 255, 0.15);
   --shadow-popup: 0 24px 48px rgba(20, 54, 156, 0.18);
   --shadow-notice: 0 12px 32px rgba(0, 0, 0, 0.2);
+  --shadow-menu: 0 12px 24px rgba(27, 27, 31, 0.08);
   --font-heading: "Fraunces", Georgia, serif;
   --font-text: "Inter", Arial, sans-serif;
 
@@ -84,6 +85,7 @@
   /* A thin light ring, since a dark shadow does not show on a dark page. */
   --shadow-popup: 0 0 0 1px #33353f, 0 24px 48px rgba(0, 0, 0, 0.5);
   --shadow-notice: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-menu: 0 12px 24px rgba(0, 0, 0, 0.5);
 }
 
 @media screen and (max-width: 1023px) {

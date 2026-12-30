@@ -15,14 +15,15 @@ O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, fav
 
 | Página | Quem vê | O que tem |
 |---|---|---|
-| `/` | todos | Os hackathons aprovados, com filtros (Situação, Duração, Formato) e ordenação, feitos no navegador. Cada card mostra a data que importa agora, o local, a organização, os temas, as datas, quem pode participar, a premiação, o link para o site do evento e o coração de favoritar, no canto superior direito. Para o administrador, um lápis no canto inferior esquerdo abre a correção do evento ali mesmo, sem ir até `/admin`. |
+| `/` | todos | Os hackathons aprovados, com filtros (Situação, Duração, Formato) e ordenação, feitos no navegador. No celular, os filtros ficam atrás de um botão "Filtros", que mostra quantos estão ativos, e os cards aparecem logo abaixo do título. Cada card mostra a data que importa agora, o local, a organização, os temas, as datas, quem pode participar, a premiação, o link para o site do evento e o coração de favoritar, no canto superior direito. Para o administrador, um lápis no canto inferior esquerdo abre a correção do evento ali mesmo, sem ir até `/admin`. |
 | `/favoritos` | quem entrou | Os eventos que a pessoa salvou. Sem login, a página leva para `/` com o popup "Entrar" aberto e, depois do login, volta para `/favoritos`. |
 | `/admin` | administrador | A revisão dos eventos coletados, separados em pendentes, aprovados e rejeitados. Cada evento mostra o parecer da IA, os trechos que comprovam cada campo, um possível evento repetido e as datas que mudaram na fonte. Dá para aprovar, rejeitar (com motivo) e corrigir os dados. |
 | `/como-conferimos` | todos | Como a coleta e a revisão funcionam |
 
 - **Entrar e criar conta** abrem em popups, com validação nos campos. Criar a conta já faz o login.
 - **O login fica salvo:** o token vai para o `localStorage` e é conferido com a API (`/users/me`) sempre que o site abre. "Sair" apaga o token e volta para `/`.
-- **Tema claro e escuro:** o botão redondo no canto direito do cabeçalho troca o tema (lua no claro, sol no escuro). A escolha fica salva no `localStorage`; até a pessoa escolher, o site segue o tema do sistema, inclusive quando ele muda com o site aberto. Um script no `index.html` aplica o tema antes de a página aparecer, para o tema escuro não piscar claro ao abrir.
+- **No celular, o cabeçalho tem um menu:** para quem entrou, o botão de menu abre um painel com o nome, Revisão (para o administrador), Favoritos e Sair. Sem login, "Entrar" continua à vista.
+- **Tema claro e escuro:** o botão redondo do cabeçalho, antes da conta, troca o tema (lua no claro, sol no escuro). A escolha fica salva no `localStorage`; até a pessoa escolher, o site segue o tema do sistema, inclusive quando ele muda com o site aberto. Um script no `index.html` aplica o tema antes de a página aparecer, para o tema escuro não piscar claro ao abrir.
 - **Todas as chamadas à API** estão em `frontend/src/utils/api.js`, feitas com `fetch`. Quando uma falha, o site mostra a mensagem da API ou um aviso de conexão.
 - **Para ver a página de revisão,** crie uma conta no site, rode `npm run make-admin -- <seu e-mail>` em `backend/` e recarregue a página. O link "Revisão" aparece no cabeçalho.
 - **Localmente, o banco começa vazio:** os eventos aparecem depois de uma coleta (que gasta créditos do OpenRouter) e da aprovação em `/admin`. O site publicado já tem os eventos aprovados.

@@ -1,4 +1,6 @@
 .header {
+  /* The phones' account menu opens under it. */
+  position: relative;
   min-height: 64px;
   display: flex;
   align-items: center;
@@ -20,14 +22,20 @@
   height: 50px;
 }
 
-/* The account and the theme button. */
+/* The theme button and the account, on the right. */
 .header__controls {
   display: flex;
   align-items: center;
   gap: 20px;
   min-width: 0;
-  /* Stays on the right also when it wraps below the logo (see the narrow screens below). */
   margin-left: auto;
+}
+
+/* A logged-in user's menu button (phones only) and links. */
+.header__account {
+  display: flex;
+  align-items: center;
+  min-width: 0;
 }
 
 .header__nav {
@@ -84,8 +92,9 @@
   background: var(--color-blue-light);
 }
 
-/* The theme button: a round icon button, quieter than "Entrar" and "Sair". */
-.header__theme {
+/* The theme and menu buttons: round icon buttons, quieter than "Entrar" and "Sair". */
+.header__theme,
+.header__menu-button {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
@@ -101,36 +110,83 @@
   transition: border-color 0.2s, background-color 0.2s;
 }
 
-.header__theme:hover {
+.header__theme:hover,
+.header__menu-button:hover {
   border-color: var(--color-text);
   background: var(--color-gray-light);
 }
 
+.header__menu-button {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  /* The name does not fit beside the links and the theme button here. */
+  .header__user {
+    display: none;
+  }
+}
+
 @media screen and (max-width: 599px) {
-  /* An admin's extra link does not fit beside the logo on the narrowest phones: the links go
-     to a second line there. */
   .header {
-    flex-wrap: wrap;
     gap: 8px;
-    padding-top: 8px;
-    padding-bottom: 8px;
   }
 
   .header__logo {
     height: 40px;
   }
 
-  .header__controls,
-  .header__nav {
-    gap: 14px;
-  }
-
-  .header__user {
-    display: none;
+  .header__controls {
+    gap: 10px;
   }
 
   .header__button {
     padding: 0 16px;
+  }
+
+  .header__menu-button {
+    display: flex;
+  }
+
+  /* The account's links become a menu under the header, opened by the menu button, with the
+     user's name on top. */
+  .header__nav {
+    position: absolute;
+    /* Below the header's own line, which stays visible. */
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--side-padding) 20px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-background);
+    box-shadow: var(--shadow-menu);
+  }
+
+  .header__nav_open {
+    display: flex;
+  }
+
+  .header__user {
+    display: block;
+    max-width: none;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  .header__link {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 16px;
+  }
+
+  .header__nav .header__button {
+    align-self: flex-start;
+    margin-top: 16px;
   }
 }
 

@@ -1,9 +1,16 @@
 /* The home page's filters. Each choice is a radio button hidden behind its pill: one choice per
-   group, and the keyboard moves through a group with the arrow keys. */
-.filters {
+   group, and the keyboard moves through a group with the arrow keys. A column of pills beside
+   the cards; above them on smaller screens, the pills side by side; on phones, behind a button. */
+.filters,
+.filters__panel {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+/* The phones' button that shows and hides the groups (see the end of the file). */
+.filters__toggle {
+  display: none;
 }
 
 .filters__group {
@@ -102,8 +109,15 @@
 }
 
 @media screen and (max-width: 1023px) {
-  .filters {
+  .filters,
+  .filters__panel {
     gap: 14px;
+  }
+
+  /* Above the cards, the pills of a group go side by side, onto more lines when needed. */
+  .filters__option {
+    display: inline-block;
+    vertical-align: top;
   }
 
   .filters__summary {
@@ -127,5 +141,50 @@
     height: 34px;
     padding: 0 12px;
     font-size: 13px;
+  }
+
+  /* The groups wait behind this button, so the cards come right after the title. */
+  .filters__toggle {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px 0 16px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: 600 15px var(--font-text);
+    cursor: pointer;
+  }
+
+  /* Some filter is on: the same look as a chosen pill. */
+  .filters__toggle_active {
+    border-color: var(--color-blue);
+    background: var(--color-blue-light);
+    color: var(--color-blue);
+  }
+
+  .filters__toggle-icon {
+    transition: transform 0.2s;
+  }
+
+  .filters__toggle_open .filters__toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  .filters__panel {
+    display: none;
+  }
+
+  .filters__panel_open {
+    display: flex;
+  }
+
+  /* With the groups hidden, no line is needed between them and the count. */
+  .filters__panel:not(.filters__panel_open) + .filters__summary {
+    padding-top: 0;
+    border-top: 0;
   }
 }
