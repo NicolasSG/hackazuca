@@ -23,7 +23,10 @@ import {
 } from "../utils/api";
 import { getToken, removeToken, saveToken } from "../utils/token";
 import {
-  ADMIN_ROLE, HTTP_STATUS, MESSAGES, PATHS, POPUPS,
+  darkThemeMedia, getPageTheme, getSavedTheme, getSystemTheme, saveTheme, setPageTheme,
+} from "../utils/theme";
+import {
+  ADMIN_ROLE, HTTP_STATUS, MESSAGES, PATHS, POPUPS, THEMES,
 } from "../utils/config";
 import { getPublicFields, getReviewTab } from "../utils/review";
 
@@ -39,6 +42,8 @@ function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [notice, setNotice] = useState("");
+  // The color theme, a value of THEMES: it starts as the one index.html put on the page.
+  const [theme, setTheme] = useState(getPageTheme);
   // The public list, loaded once when the site opens; the home page filters and sorts it.
   const [hackathons, setHackathons] = useState([]);
   const [isLoadingHackathons, setIsLoadingHackathons] = useState(true);
@@ -77,6 +82,20 @@ function App() {
   // after signing in the user goes back to that page.
   const signinFrom = location.state?.signinFrom ?? null;
   const shownPopup = activePopup ?? (signinFrom && !currentUser ? POPUPS.signin : null);
+
+  useEffect(() => {
+    setPageTheme(theme);
+  }, [theme]);
+
+  // Until the header button is used, the site follows the system's theme, also when it changes
+  // with the site open.
+  useEffect(() => {
+    const followSystem = () => {
+      if (!getSavedTheme()) setTheme(getSystemTheme());
+    };
+    darkThemeMedia.addEventListener("change", followSystem);
+    return () => darkThemeMedia.removeEventListener("change", followSystem);
+  }, []);
 
   // When the site opens, a token saved by an earlier visit is checked with the API. If someone
   // signs in before the answer comes (the check can be slow), the answer is about a token that
@@ -339,13 +358,22 @@ function App() {
     navigate(PATHS.home);
   }
 
+  // The header button: the other theme, saved, so the next visits open with it too.
+  function handleThemeToggle() {
+    const nextTheme = theme === THEMES.dark ? THEMES.light : THEMES.dark;
+    setTheme(nextTheme);
+    saveTheme(nextTheme);
+  }
+
   return (
     <CurrentUserContext.Provider value={currentUser}>
       <div className="page">
         <Header
           isCheckingToken={isCheckingToken}
+          theme={theme}
           onSigninClick={() => openPopup(POPUPS.signin)}
           onSignout={handleSignout}
+          onThemeToggle={handleThemeToggle}
         />
         <Routes>
           <Route

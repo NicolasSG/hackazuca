@@ -34,6 +34,16 @@ export const HTTP_STATUS = {
 // Where the login token (JWT) is kept in localStorage.
 export const TOKEN_STORAGE_KEY = "hackazuca-token";
 
+// The color themes (data-theme on <html>, see index.css). The one chosen with the header button
+// is kept under THEME_STORAGE_KEY; with none saved, the site follows the system's. index.html
+// repeats the key and the query, because it runs before this file loads.
+export const THEMES = {
+  light: "light",
+  dark: "dark",
+};
+export const THEME_STORAGE_KEY = "hackazuca-theme";
+export const DARK_THEME_QUERY = "(prefers-color-scheme: dark)";
+
 // The API's own limits (backend/middlewares/validation.js), checked in the forms too, so most
 // mistakes are shown before anything is sent.
 export const NAME_LENGTH = { min: 2, max: 30 };

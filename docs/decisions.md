@@ -30,6 +30,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 7. Review against the front-end requirements in `docs/rubric.md` (a subagent) | done |
 | 8. GitHub repository and deploy (Vercel ×2, MongoDB Atlas) | done (see "Deploy") |
 | 9. Cards: the heart in the top right corner, an admin's pencil in the bottom left one on the home page; the same line above and below the blue band | done (see "After the deploy") |
+| 10. Dark theme with a header button, the choice saved in localStorage | done (see "Dark theme") |
 
 ## Status: first delivery (collector)
 
@@ -357,6 +358,25 @@ Asked by Nicolas after the site was published; he chose each option below.
   - **Saving** sends only the changed fields (`PATCH /admin/hackathons/:id`, the status stays). The home list and the favorites take the answer's public fields in place (`getPublicFields`, the names of `REVIEW_FIELDS`, which are the API's public fields), so nothing loads again; a notice says "Correções salvas". A failure stays in the form with the API's message. Sair closes the popup.
   - **A bug found on the way:** the popup kept the element that had the focus when its effect ran, to give the focus back on closing. The corrections form focuses its first field in its own effect, which runs first (a child's effects run before its parent's), so the popup kept that field and the focus was lost on closing. The popup now keeps the opener in a `useLayoutEffect`, which runs before every `useEffect` inside it.
 - **Checked:** lint and build clean; a new browser flow, 44 of 44: the heart has no text and no outline and sits in the corner, no pencil logged out or for a user, a pencil on every home card for the admin and none on `/favoritos`, the popup (values filled in, focus on the name, Salvar waits for a change, Cancelar and Escape close it and the focus goes back to the pencil), a saved prize sends only that field, shows on the card without a reload and the event stays approved, a corrected favorite on `/favoritos`, a failed save keeps the popup open with the message, and at 1280, 1100, 768, 390 and 320px no text under the heart or the pencil, every pencil in the bottom left corner level with the link, and no horizontal scroll. The other flows still pass: favorites 36, list 53 (one fewer duration check: three ranges now), login 31, admin 81.
+
+## Dark theme (2026-12-30)
+
+Asked by Nicolas with the card changes. He chose to follow the system's theme on a first visit, and a light version of the current logo.
+- **Colors:** `:root[data-theme="dark"]` in `index.css` gives the same variables dark values, so no block changed its rules. `color-scheme` follows the theme, so date pickers, selects and scrollbars turn dark too, and the root has the theme's background (seen before React draws the page). The last fixed colors became variables: the popup's overlay and shadow, the notice's shadow and its close button on hover. In the dark theme the popup gets a thin light ring, since a shadow does not show on a dark page; the notice stays inverted (light on the dark page).
+- **Contrast, checked by a script** (scratch; it reads both palettes from `index.css`): in the dark theme every text pair is at least 4.5:1 (the lowest is 5.78:1, muted text on the warning background), and the outline of tags, inputs and buttons is 3.66:1 on the page.
+  - **Found on the way, left as it is:** in the light theme, `--color-border-strong` (#a1a1aa, from the design) is 2.56:1 on white, under the 3:1 asked for the outline of an input.
+- **No light flash:** an inline script in `index.html` sets `data-theme` on `<html>` before anything is drawn: the saved choice, or else `prefers-color-scheme`. It repeats `THEME_STORAGE_KEY` and `DARK_THEME_QUERY` from `config.js`, because it runs before the bundle loads.
+- **State in App:** `theme` starts from that attribute (`getPageTheme`), an effect keeps the attribute in step, and the header button saves the choice (`utils/theme.js`, like `utils/token.js`). Nothing is saved before that click, so the site keeps following the system, also when the system changes with the site open (a `change` listener on the media query, ignored once a choice is saved).
+- **The header button** (`header__theme`, round, 40px, outlined): a moon in the light theme, a sun in the dark one. Its name and `title` say what a click does ("Ativar tema escuro" or "Ativar tema claro"), so it has no `aria-pressed`. It shows for everyone, as the last item on the right, after "Entrar" or the account (the plan had it before them; at the edge it reads as a setting of the page, apart from the account). The account and the button share a `header__controls` group, so on a phone they go below the logo together: without the group, a logged-in user's button dropped alone to a second line at 320px.
+- **Logo:** `logo-dark.png` was made from `logo.png` by a scratch script (a browser canvas). Every blue or colorless pixel became the dark theme's blue (#93b1ff) with its transparency kept; the yellow and green of the bulb stayed. The `</>` is cut out of the logo, so it shows the page's background in both themes. The header picks the image by theme.
+- **Checked:** lint and build clean. A new browser flow, 32 of 32:
+  - with nothing saved, the site follows the system (light and dark), already dark before any script of the site runs, and follows a system change with the site open;
+  - a click (and Enter) switches, saves and keeps the focus on the button; after a reload the saved theme wins over the system, also before the bundle runs, and a system change no longer moves it;
+  - the logo and the icon follow the theme;
+  - the header fits at 1280, 768, 390 and 320px, logged out, as a user and as an admin, with the button last at the right, on the line of "Entrar" or "Sair";
+  - dark screenshots of the home page, the cards, the signin popup with a field error, the corrections popup, `/favoritos`, `/admin` and the header on phones.
+  - The other flows still pass: cards 44, favorites 36, list 53, login 31, admin 81.
+- **The pills' outlines looked jagged to Nicolas** (a 1920×1080 screen at 100%, so one screen pixel per CSS pixel): checked enlarged, the curves are smoothed correctly. A 1px curve just has few pixels at that density, and shows more with strong contrast (the blue pill, light lines on the dark page). The 1.5px borders are drawn as 1px there. An inset shadow looked the same; a 2px outline or a fill without outline looked smoother. Nicolas kept the outlines as they are.
 
 ## First real collection (2026-12-09)
 

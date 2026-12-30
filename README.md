@@ -22,6 +22,7 @@ O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, fav
 
 - **Entrar e criar conta** abrem em popups, com validação nos campos. Criar a conta já faz o login.
 - **O login fica salvo:** o token vai para o `localStorage` e é conferido com a API (`/users/me`) sempre que o site abre. "Sair" apaga o token e volta para `/`.
+- **Tema claro e escuro:** o botão redondo no canto direito do cabeçalho troca o tema (lua no claro, sol no escuro). A escolha fica salva no `localStorage`; até a pessoa escolher, o site segue o tema do sistema, inclusive quando ele muda com o site aberto. Um script no `index.html` aplica o tema antes de a página aparecer, para o tema escuro não piscar claro ao abrir.
 - **Todas as chamadas à API** estão em `frontend/src/utils/api.js`, feitas com `fetch`. Quando uma falha, o site mostra a mensagem da API ou um aviso de conexão.
 - **Para ver a página de revisão,** crie uma conta no site, rode `npm run make-admin -- <seu e-mail>` em `backend/` e recarregue a página. O link "Revisão" aparece no cabeçalho.
 - **Localmente, o banco começa vazio:** os eventos aparecem depois de uma coleta (que gasta créditos do OpenRouter) e da aprovação em `/admin`. O site publicado já tem os eventos aprovados.

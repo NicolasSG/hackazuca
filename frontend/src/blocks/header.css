@@ -20,13 +20,21 @@
   height: 50px;
 }
 
-.header__nav {
+/* The account and the theme button. */
+.header__controls {
   display: flex;
   align-items: center;
   gap: 20px;
   min-width: 0;
   /* Stays on the right also when it wraps below the logo (see the narrow screens below). */
   margin-left: auto;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
 }
 
 .header__user {
@@ -76,6 +84,28 @@
   background: var(--color-blue-light);
 }
 
+/* The theme button: a round icon button, quieter than "Entrar" and "Sair". */
+.header__theme {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.header__theme:hover {
+  border-color: var(--color-text);
+  background: var(--color-gray-light);
+}
+
 @media screen and (max-width: 599px) {
   /* An admin's extra link does not fit beside the logo on the narrowest phones: the links go
      to a second line there. */
@@ -90,6 +120,7 @@
     height: 40px;
   }
 
+  .header__controls,
   .header__nav {
     gap: 14px;
   }
