@@ -1,10 +1,17 @@
 /* A hackathon in a list: the date that matters now, what the event is, and the link to its site.
    The layout follows the width the card gets (the "card" container on .catalog__item), not the
-   screen's: three columns when wide, two, then one. */
+   screen's: three columns when wide, two, then one. The heart sits in the top right corner in all
+   three, and each one keeps that corner free of text. An admin's pencil sits in the bottom left
+   corner. */
 .card {
+  position: relative;
   display: grid;
   /* 146px: "28 mar", the widest date, takes 143px in the 40px heading font. */
   grid-template-columns: 146px minmax(0, 1fr) 220px;
+  /* Wide, the date and an admin's pencil share the left column: the date in the first row, the
+     pencil at the end of the second, which takes the rest of the card's height. The text and the
+     link take both rows. */
+  grid-template-rows: auto 1fr;
   gap: 24px;
   align-items: start;
   padding: 22px 24px;
@@ -14,6 +21,8 @@
 }
 
 .card__date {
+  grid-row: 1;
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -48,6 +57,8 @@
 }
 
 .card__body {
+  grid-row: 1 / 3;
+  grid-column: 2;
   min-width: 0;
 }
 
@@ -159,10 +170,17 @@
   overflow-wrap: break-word;
 }
 
+/* The right column, as tall as the card: the link at the bottom, and the space above it left for
+   the heart. */
 .card__actions {
+  grid-row: 1 / 3;
+  grid-column: 3;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: 10px;
+  padding-top: 56px;
 }
 
 .card__link {
@@ -191,29 +209,32 @@
   flex-shrink: 0;
 }
 
+/* The heart: just the icon, filled when saved. The button stays 44px for a finger, and is placed
+   so the 26px icon lines up with the card's padding (22px from the top, 24px from the right). */
 .card__favorite {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--color-text);
-  font: 600 15px var(--font-text);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s, opacity 0.2s;
-}
-
-.card__favorite:hover {
-  background: var(--color-gray-light);
-}
-
-.card__favorite_saved {
   color: var(--color-blue);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.card__favorite-icon {
+  transition: transform 0.2s;
+}
+
+.card__favorite:hover .card__favorite-icon {
+  transform: scale(1.12);
 }
 
 .card__favorite_pending {
@@ -221,9 +242,30 @@
   cursor: progress;
 }
 
-.card__favorite-icon {
-  flex-shrink: 0;
-  color: var(--color-blue);
+/* The pencil (admins only): a round icon button with an outline, at the bottom of the left
+   column, level with the bottom of the link. */
+.card__edit {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: end;
+  justify-self: start;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.card__edit:hover {
+  border-color: var(--color-text);
+  background: var(--color-gray-light);
 }
 
 @container card (max-width: 759px) {
@@ -236,10 +278,29 @@
     font-size: 34px;
   }
 
+  /* The heart is above the title here: the top lines leave its corner free. */
+  .card__place,
+  .card__title {
+    padding-right: 48px;
+  }
+
+  .card__body {
+    grid-row: 1;
+  }
+
+  /* A row under the text for the link, with an admin's pencil on its left, under the date. */
   .card__actions {
+    grid-row: 2;
     grid-column: 2;
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .card__edit {
+    align-self: center;
   }
 }
 
@@ -250,10 +311,17 @@
     padding: 18px;
   }
 
+  /* The date comes first here, beside the heart. */
   .card__date {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: baseline;
+    padding-right: 48px;
+  }
+
+  .card__place,
+  .card__title {
+    padding-right: 0;
   }
 
   .card__date-label {
@@ -285,12 +353,26 @@
     margin-bottom: 6px;
   }
 
-  .card__actions {
-    grid-column: auto;
+  .card__body {
+    grid-row: 2;
+    grid-column: 1;
   }
 
-  .card__link,
-  .card__favorite {
+  /* The last row: an admin's pencil on the left and the link in the rest of the width. */
+  .card__actions {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .card_editable .card__actions {
+    padding-left: 54px;
+  }
+
+  .card__edit {
+    grid-row: 3;
+  }
+
+  .card__link {
     flex: 1 1 auto;
   }
 }

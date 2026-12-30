@@ -15,6 +15,7 @@ import Signin from "./Signin/Signin";
 import Signup from "./Signup/Signup";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
 import Notice from "./Notice/Notice";
+import ReviewEditForm from "./ReviewEditForm/ReviewEditForm";
 import CurrentUserContext from "../contexts/CurrentUserContext";
 import {
   addFavorite, getCurrentUser, getFavorites, getHackathons, getReviewList, removeFavorite,
@@ -24,7 +25,7 @@ import { getToken, removeToken, saveToken } from "../utils/token";
 import {
   ADMIN_ROLE, HTTP_STATUS, MESSAGES, PATHS, POPUPS,
 } from "../utils/config";
-import { getReviewTab } from "../utils/review";
+import { getPublicFields, getReviewTab } from "../utils/review";
 
 function App() {
   const navigate = useNavigate();
@@ -61,6 +62,8 @@ function App() {
   const [reviewListKey, setReviewListKey] = useState(null);
   const [reviewError, setReviewError] = useState("");
   const [reviewAttempt, setReviewAttempt] = useState(0); // a new value loads the tab again
+  // The event an admin is correcting in the popup opened from its card on the home page.
+  const [editingHackathon, setEditingHackathon] = useState(null);
 
   const isLoadingFavorites = Boolean(currentUser) && favoritesOwnerId !== currentUser._id;
   const savedHackathonIds = favorites.map((favorite) => favorite.hackathon._id);
@@ -209,6 +212,34 @@ function App() {
     });
   }
 
+  // The pencil on a card (home page, admins only): the corrections form opens in a popup.
+  function openEditPopup(hackathon) {
+    setEditingHackathon(hackathon);
+    openPopup(POPUPS.edit);
+  }
+
+  // Saves the corrections from that popup. The answer is the stored event with the admin's data
+  // too: the home list and the favorites take only its public fields, in place, so no list has
+  // to load again. A failure stays in the form, with the API's message.
+  function handleCardEdit(changes) {
+    const { _id: hackathonId } = editingHackathon;
+    setIsSubmitting(true);
+    setFormError("");
+    reviewHackathon(hackathonId, changes, getToken())
+      .then((updatedHackathon) => {
+        const publicFields = getPublicFields(updatedHackathon);
+        const update = (hackathon) => (hackathon._id === hackathonId
+          ? { ...hackathon, ...publicFields }
+          : hackathon);
+        setHackathons((list) => list.map(update));
+        setFavorites((list) => list.map((favorite) => ({ ...favorite, hackathon: update(favorite.hackathon) })));
+        closePopup();
+        setNotice(MESSAGES.editSaved(updatedHackathon.name));
+      })
+      .finally(() => setIsSubmitting(false))
+      .catch((err) => setFormError(err.message));
+  }
+
   // "Favoritar" on a card: saves the hackathon, or removes it when it is already saved. Logged
   // out, it opens the signin popup instead.
   function handleFavoriteClick(hackathon) {
@@ -252,6 +283,7 @@ function App() {
 
   const closePopup = useCallback(() => {
     setActivePopup(null);
+    setEditingHackathon(null);
     setFormError("");
     if (signinFrom) navigate(location.pathname, { replace: true, state: null });
   }, [signinFrom, navigate, location.pathname]);
@@ -296,6 +328,8 @@ function App() {
   function handleSignout() {
     removeToken();
     setCurrentUser(null);
+    setActivePopup(null); // an admin's corrections popup, if open
+    setEditingHackathon(null);
     setFavorites([]);
     setFavoritesOwnerId(null);
     setFavoritesError("");
@@ -325,6 +359,7 @@ function App() {
                 savedHackathonIds={savedHackathonIds}
                 pendingHackathonIds={pendingHackathonIds}
                 onFavoriteClick={handleFavoriteClick}
+                onEditClick={openEditPopup}
               />
             )}
           />
@@ -381,6 +416,19 @@ function App() {
               onSwitchToSignin={() => openPopup(POPUPS.signin)}
               isSubmitting={isSubmitting}
               serverError={formError}
+            />
+          </Popup>
+        )}
+        {shownPopup === POPUPS.edit && editingHackathon && (
+          <Popup title="Editar evento" isWide onClose={closePopup}>
+            <ReviewEditForm
+              id="card-edit-form"
+              hackathon={editingHackathon}
+              isSaving={isSubmitting}
+              serverError={formError}
+              onSubmit={handleCardEdit}
+              onCancel={closePopup}
+              isInPopup
             />
           </Popup>
         )}

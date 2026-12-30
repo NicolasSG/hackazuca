@@ -7,10 +7,11 @@ import {
 import { getEditChanges, getEditValues } from "../../utils/review";
 import { validateReviewDates, validateReviewEdit } from "../../utils/validation";
 
-// Opens under an event's "Corrigir dados" button, filled with the stored values. Only the fields
-// that changed are sent, so saving does not touch the rest; the status stays as it is.
+// Opens under an event's "Corrigir dados" button on /admin, or in a popup from a card on the home
+// page (`isInPopup`, without the gray box), filled with the stored values. Only the fields that
+// changed are sent, so saving does not touch the rest; the status stays as it is.
 function ReviewEditForm({
-  id, hackathon, isSaving, serverError, onSubmit, onCancel,
+  id, hackathon, isSaving, serverError, onSubmit, onCancel, isInPopup = false,
 }) {
   const {
     values, errors, isValid, handleChange, handleBlur, setFieldValue,
@@ -55,7 +56,7 @@ function ReviewEditForm({
   });
 
   return (
-    <form className="form review__form" id={id} aria-label={`Corrigir ${hackathon.name}`} noValidate onSubmit={handleSubmit}>
+    <form className={isInPopup ? "form" : "form review__form"} id={id} aria-label={`Corrigir ${hackathon.name}`} noValidate onSubmit={handleSubmit}>
       <FormField {...getFieldProps("name")} ref={nameRef} required />
       <FormField {...getFieldProps("link")} type="url" required />
       <FormField {...getFieldProps("organizer")} />

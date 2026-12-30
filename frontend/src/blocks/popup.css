@@ -19,6 +19,11 @@
   box-shadow: 0 24px 48px rgba(20, 54, 156, 0.18);
 }
 
+/* The corrections form has rows of three and four fields. */
+.popup__window_wide {
+  max-width: 760px;
+}
+
 .popup__close {
   position: absolute;
   top: 14px;

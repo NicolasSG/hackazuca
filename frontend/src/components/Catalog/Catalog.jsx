@@ -11,6 +11,7 @@ import { getToday, matchesFilters, sortHackathons } from "../../utils/hackathons
 // the sort order are applied here, in the browser.
 function Catalog({
   hackathons, isLoading, error, onRetry, savedHackathonIds, pendingHackathonIds, onFavoriteClick,
+  onEditClick,
 }) {
   const [filters, setFilters] = useState(NO_FILTERS);
   const [sortBy, setSortBy] = useState(DEFAULT_SORT);
@@ -70,6 +71,7 @@ function Catalog({
               savedHackathonIds={savedHackathonIds}
               pendingHackathonIds={pendingHackathonIds}
               onFavoriteClick={onFavoriteClick}
+              onEditClick={onEditClick}
             />
           ) : (
             <Message text="Nenhum hackathon com esses filtros.">

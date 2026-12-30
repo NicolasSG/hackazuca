@@ -29,6 +29,7 @@ Short log so any session can pick up where the last one stopped. First delivery:
 | 6. Admin page (`/admin`): review the events (AI verdict, quotes, suggested dates), approve, reject, fix fields | done |
 | 7. Review against the front-end requirements in `docs/rubric.md` (a subagent) | done |
 | 8. GitHub repository and deploy (Vercel ×2, MongoDB Atlas) | done (see "Deploy") |
+| 9. Cards: the heart in the top right corner, an admin's pencil in the bottom left one on the home page; the same line above and below the blue band | done (see "After the deploy") |
 
 ## Status: first delivery (collector)
 
@@ -342,6 +343,20 @@ Short log so any session can pick up where the last one stopped. First delivery:
   - **Checked:** `npm test` 155 of 155 (the allowed origin gets the header and `Vary: Origin`, another origin gets none, the preflight before a request with a token, the config cases), and in a browser against a local API with `ALLOWED_ORIGINS=http://localhost:5180`: the login flow 31 of 31 on 5180, and the same build on 5182 shows the connection message with a CORS error in the console.
   - **Published:** the site's origin gets the header and the 11 events, another origin gets none, the preflight for `POST /favorites` answers 204, and requests without an Origin still work.
 - **Done (2026-12-29):** Nicolas tested the published site (signing in, saving and removing favorites, `/favoritos`, `/admin` and a review action) and everything worked.
+
+## After the deploy: cards and lines (2026-12-29)
+
+Asked by Nicolas after the site was published; he chose each option below.
+- **The same line above and below the blue band:** `.catalog` has `1px solid var(--color-border)` on top, as the header has below it (and the footer above it). The design had a 1.5px near-black line under the hero; Nicolas found the two lines looked different.
+- **A heart, without the "Favoritar" text, in the card's top right corner:** only the blue icon (26px, filled when saved, a little bigger on hover), with no circle around it. Nicolas first had a round outlined star and asked for a heart without the circle. The button stays 44px for a finger and is absolutely placed (12px from the top, 14px from the right) so the icon lines up with the card's padding, in all three card sizes.
+  - **Each size keeps that corner free:** wide, the right column is as tall as the card and puts the link at the bottom, under 56px of room; medium, the place and the title leave 48px on the right; narrow, the date does.
+  - **Its name stays "Favoritar <event>"** and `aria-pressed` says whether it is saved (a toggle's name must not change); the `title` says "Favoritar" or "Remover dos favoritos" for the mouse.
+- **An admin's pencil on the home page cards** (a round outlined button, bottom left corner, level with the bottom of the link; Nicolas moved it there from the bottom right): it opens the corrections form of `/admin` (`ReviewEditForm`) in a wide popup ("Editar evento", 760px), without the gray box it has on `/admin` (`isInPopup`).
+  - **Placed by the card's grid, not absolutely:** the pencil is a child of the card (after the footer, so it stays last in the page order) and sits in the date's column. Wide, that column has a second row under the date that takes the rest of the card's height (`grid-template-rows: auto 1fr`; the text and the link take both rows), so a short card grows instead of putting the pencil over the year. Medium, it is in the link's row, under the date. Narrow (one column), it shares the link's row: `card_editable` gives the row 54px on the left.
+  - **Only the home page passes `onEditClick`,** and the card shows the pencil only to an admin (`CurrentUserContext`): `/favoritos` has none.
+  - **Saving** sends only the changed fields (`PATCH /admin/hackathons/:id`, the status stays). The home list and the favorites take the answer's public fields in place (`getPublicFields`, the names of `REVIEW_FIELDS`, which are the API's public fields), so nothing loads again; a notice says "Correções salvas". A failure stays in the form with the API's message. Sair closes the popup.
+  - **A bug found on the way:** the popup kept the element that had the focus when its effect ran, to give the focus back on closing. The corrections form focuses its first field in its own effect, which runs first (a child's effects run before its parent's), so the popup kept that field and the focus was lost on closing. The popup now keeps the opener in a `useLayoutEffect`, which runs before every `useEffect` inside it.
+- **Checked:** lint and build clean; a new browser flow, 44 of 44: the heart has no text and no outline and sits in the corner, no pencil logged out or for a user, a pencil on every home card for the admin and none on `/favoritos`, the popup (values filled in, focus on the name, Salvar waits for a change, Cancelar and Escape close it and the focus goes back to the pencil), a saved prize sends only that field, shows on the card without a reload and the event stays approved, a corrected favorite on `/favoritos`, a failed save keeps the popup open with the message, and at 1280, 1100, 768, 390 and 320px no text under the heart or the pencil, every pencil in the bottom left corner level with the link, and no horizontal scroll. The other flows still pass: favorites 36, list 53 (one fewer duration check: three ranges now), login 31, admin 81.
 
 ## First real collection (2026-12-09)
 

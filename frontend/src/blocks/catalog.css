@@ -5,7 +5,8 @@
   grid-template-columns: 220px minmax(0, 1fr);
   column-gap: 40px;
   padding: 0 var(--side-padding) 56px;
-  border-top: 1.5px solid var(--color-text);
+  /* The same line as below the header, so the blue band has the same edge above and below. */
+  border-top: 1px solid var(--color-border);
 }
 
 .catalog__title {

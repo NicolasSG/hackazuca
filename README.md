@@ -15,7 +15,7 @@ O projeto tem duas partes: o **back-end**, uma API REST com cadastro, login, fav
 
 | Página | Quem vê | O que tem |
 |---|---|---|
-| `/` | todos | Os hackathons aprovados, com filtros (Situação, Duração, Formato) e ordenação, feitos no navegador. Cada card mostra a data que importa agora, o local, a organização, os temas, as datas, quem pode participar, a premiação, o link para o site do evento e o botão "Favoritar". |
+| `/` | todos | Os hackathons aprovados, com filtros (Situação, Duração, Formato) e ordenação, feitos no navegador. Cada card mostra a data que importa agora, o local, a organização, os temas, as datas, quem pode participar, a premiação, o link para o site do evento e o coração de favoritar, no canto superior direito. Para o administrador, um lápis no canto inferior esquerdo abre a correção do evento ali mesmo, sem ir até `/admin`. |
 | `/favoritos` | quem entrou | Os eventos que a pessoa salvou. Sem login, a página leva para `/` com o popup "Entrar" aberto e, depois do login, volta para `/favoritos`. |
 | `/admin` | administrador | A revisão dos eventos coletados, separados em pendentes, aprovados e rejeitados. Cada evento mostra o parecer da IA, os trechos que comprovam cada campo, um possível evento repetido e as datas que mudaram na fonte. Dá para aprovar, rejeitar (com motivo) e corrigir os dados. |
 | `/como-conferimos` | todos | Como a coleta e a revisão funcionam |

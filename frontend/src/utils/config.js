@@ -18,6 +18,7 @@ export const PATHS = {
 export const POPUPS = {
   signin: "signin",
   signup: "signup",
+  edit: "edit", // an admin correcting an event from its card on the home page
 };
 
 // The role the API gives an admin (backend/scripts/makeAdmin.js), who can open PATHS.admin.
@@ -292,4 +293,5 @@ export const MESSAGES = {
   reviewEventOrder: "O fim do evento não pode vir antes do início.",
   reviewApproved: (name) => `“${name}” foi aprovado e já aparece no site.`,
   reviewRejected: (name) => `“${name}” foi rejeitado e não aparece no site.`,
+  editSaved: (name) => `Correções salvas: “${name}”.`,
 };

@@ -1,7 +1,8 @@
 // Pure functions for the /admin page: the open tab, how a stored field reads, and what the
 // admin's corrections change.
 import {
-  DATE_FIELDS, FORMAT_NAMES, REVIEW_OPTIONAL_TEXT_FIELDS, REVIEW_TABS, TIME_ZONE, TOPIC_NAMES,
+  DATE_FIELDS, FORMAT_NAMES, REVIEW_FIELDS, REVIEW_OPTIONAL_TEXT_FIELDS, REVIEW_TABS, TIME_ZONE,
+  TOPIC_NAMES,
 } from "./config";
 import { formatDate } from "./hackathons";
 
@@ -64,3 +65,9 @@ export function getEditChanges(values, hackathon) {
   }
   return changes;
 }
+
+// The public fields of a stored event (the ones the corrections form edits, the same as the API's
+// public list), for updating a card without the admin's review data.
+export const getPublicFields = (hackathon) => Object.fromEntries(
+  REVIEW_FIELDS.map(({ name }) => [name, hackathon[name]]),
+);
